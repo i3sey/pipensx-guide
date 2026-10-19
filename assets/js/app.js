@@ -1,10 +1,11 @@
 // ==========================================================================
-// pipensx Interactive Guide - JavaScript Logic
+// pipensx Technical Guide - JavaScript Logic
+// Clean, accessible, zero-slop implementation
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
-  initInstallationTabs();
+  initMethodTabs();
   initWizard();
   initModeSelector();
   initLightbox();
@@ -21,49 +22,55 @@ function initMobileMenu() {
   if (!toggleBtn || !navLinks) return;
 
   toggleBtn.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
     navLinks.classList.toggle('active');
   });
 
-  // Close menu when clicking any nav link
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
       navLinks.classList.remove('active');
     });
   });
 }
 
 /* --------------------------------------------------------------------------
-   2. Installation Method Tabs (Ultra Tuner vs Manual)
+   2. Installation Method Tabs
    -------------------------------------------------------------------------- */
-function initInstallationTabs() {
-  const tabButtons = document.querySelectorAll('.tab-btn');
-  const tabContents = document.querySelectorAll('.tab-content');
+function initMethodTabs() {
+  const tabs = document.querySelectorAll('.method-tab');
+  const panels = document.querySelectorAll('.method-panel');
 
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(p => p.classList.remove('active'));
 
-      tabButtons.forEach(b => b.classList.remove('active'));
-      tabContents.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
 
-      btn.classList.add('active');
-      const targetContent = document.getElementById(targetId);
-      if (targetContent) {
-        targetContent.classList.add('active');
+      const targetId = tab.getAttribute('aria-controls');
+      const targetPanel = document.getElementById(targetId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
       }
     });
   });
 }
 
 /* --------------------------------------------------------------------------
-   3. Interactive Installation Wizard (Ultra Tuner)
+   3. Installation Wizard (Step by step)
    -------------------------------------------------------------------------- */
 function initWizard() {
   let currentStep = 1;
   const totalSteps = 5;
 
-  const stepNodes = document.querySelectorAll('.wizard-step-node');
-  const slides = document.querySelectorAll('.wizard-slide');
+  const progressItems = document.querySelectorAll('.progress-step');
+  const slides = document.querySelectorAll('.slide');
   const prevBtn = document.querySelector('.wizard-prev-btn');
   const nextBtn = document.querySelector('.wizard-next-btn');
   const counterEl = document.getElementById('currentStepNum');
@@ -71,58 +78,45 @@ function initWizard() {
   function updateWizard(step) {
     currentStep = step;
 
-    // Update Step Nodes
-    stepNodes.forEach(node => {
-      const nodeStep = parseInt(node.getAttribute('data-step'), 10);
-      node.classList.remove('active', 'completed');
-      if (nodeStep === currentStep) {
-        node.classList.add('active');
-      } else if (nodeStep < currentStep) {
-        node.classList.add('completed');
+    progressItems.forEach(item => {
+      const s = parseInt(item.getAttribute('data-step'), 10);
+      item.classList.remove('active', 'completed');
+      if (s === currentStep) {
+        item.classList.add('active');
+      } else if (s < currentStep) {
+        item.classList.add('completed');
       }
     });
 
-    // Update Slides
     slides.forEach(slide => {
-      const slideStep = parseInt(slide.getAttribute('data-slide'), 10);
-      if (slideStep === currentStep) {
-        slide.classList.add('active');
-      } else {
-        slide.classList.remove('active');
-      }
+      const s = parseInt(slide.getAttribute('data-slide'), 10);
+      slide.classList.toggle('active', s === currentStep);
     });
 
-    // Update Buttons
     if (prevBtn) {
       prevBtn.disabled = currentStep === 1;
     }
     if (nextBtn) {
-      if (currentStep === totalSteps) {
-        nextBtn.textContent = 'Готово! 🎉';
-      } else {
-        nextBtn.textContent = 'Далее →';
-      }
+      nextBtn.textContent = currentStep === totalSteps ? 'К режимам загрузки' : 'Далее';
     }
-
     if (counterEl) {
-      counterEl.textContent = currentStep;
+      counterEl.textContent = String(currentStep);
     }
   }
 
-  // Click on step nodes
-  stepNodes.forEach(node => {
-    node.addEventListener('click', () => {
-      const step = parseInt(node.getAttribute('data-step'), 10);
-      updateWizard(step);
-    });
+  progressItems.forEach(item => {
+    const btn = item.querySelector('button');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const s = parseInt(item.getAttribute('data-step'), 10);
+        updateWizard(s);
+      });
+    }
   });
 
-  // Next / Prev button clicks
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      if (currentStep > 1) {
-        updateWizard(currentStep - 1);
-      }
+      if (currentStep > 1) updateWizard(currentStep - 1);
     });
   }
 
@@ -131,8 +125,7 @@ function initWizard() {
       if (currentStep < totalSteps) {
         updateWizard(currentStep + 1);
       } else {
-        // Scroll to next section
-        const nextSection = document.getElementById('first-launch');
+        const nextSection = document.getElementById('download-modes');
         if (nextSection) {
           nextSection.scrollIntoView({ behavior: 'smooth' });
         }
@@ -142,91 +135,90 @@ function initWizard() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Interactive Download Mode Selector
+   4. Download Modes Selector
    -------------------------------------------------------------------------- */
 const downloadModesData = {
   direct: {
     title: 'Напрямую из раздачи (Direct P2P)',
-    badge: 'Идеально для РФ и СНГ',
-    leftNode: 'Консоль Switch',
-    arrowLabel: 'торрент P2P (DHT / PEX)',
-    rightNode: 'Пиры раздачи',
-    description: 'Switch подключается к торрент-сети напрямую через протоколы DHT и PEX и качает файл собственными силами. Настройка не требуется — работает «из коробки». В РФ и большинстве стран СНГ это полностью комфортный и бесплатный способ без ограничений со стороны провайдера.',
-    features: [
-      '✅ 100% бесплатно и без регистрации',
-      '✅ Не требует внешних серверов, TorrServer или ПК',
-      'ℹ️ Ваш IP виден в торрент-рое (в Германии/Австрии лучше использовать Debrid)'
+    tag: 'Бесплатно • Без настройки',
+    schemeLeft: 'Switch',
+    schemeArrow: 'торрент P2P (DHT / PEX) →',
+    schemeRight: 'Пиры раздачи',
+    desc: 'Консоль самостоятельно подключается к торрент-рою через DHT и PEX и скачивает блоки. Не требует регистрации, аккаунтов или внешних устройств.',
+    points: [
+      'Работает автономно без стороннего оборудования.',
+      'IP-адрес виден другим участникам раздачи (в странах СНГ это стандартная практика, в ЕС рекомендуется Debrid).',
+      'Скорость загрузки зависит от количества доступных сидов и качества сигнала Wi-Fi.'
     ]
   },
   torrserver: {
-    title: 'Свой TorrServer (Локальный сервер)',
-    badge: 'Для продвинутых пользователей',
-    leftNode: 'Консоль Switch',
-    arrowLabel: 'HTTP-поток (LAN)',
-    rightNode: 'TorrServer (ПК/NAS)',
-    description: 'Если у вас в домашней сети есть ПК, роутер или домашний сервер (NAS/Raspberry Pi) с запущенным TorrServer, pipensx может делегировать скачивание ему, а консоль будет принимать готовый высокоскоростной HTTP-поток без нагрузки на Wi-Fi чип Switch.',
-    features: [
-      '✅ Бесплатно, без сторонних платных подписок',
-      '✅ Экономит заряд батареи и снижает нагрузку на процессор Switch',
-      'ℹ️ Требует заранее установленный TorrServer в локальной сети'
+    title: 'Свой TorrServer (Локальный стриминг)',
+    tag: 'Бесплатно • Нужен локальный сервер',
+    schemeLeft: 'Switch',
+    schemeArrow: 'HTTP поток по локальной сети →',
+    schemeRight: 'TorrServer (ПК / NAS)',
+    desc: 'Если у вас в локальной сети запущен TorrServer (на ПК, сервере или роутере), pipensx делегирует загрузку ему, получая готовый поток по протоколу HTTP.',
+    points: [
+      'Снижает нагрузку на Wi-Fi модуль и аккумулятор Nintendo Switch.',
+      'Торрент-трафик обрабатывается ПК или домашним сервером.',
+      'Требует указания IP-адреса и порта сервера в настройках pipensx.'
     ]
   },
   debrid: {
     title: 'Debrid-сервисы (Real-Debrid / TorBox / AllDebrid)',
-    badge: 'Максимальная скорость и приватность',
-    leftNode: 'Консоль Switch',
-    arrowLabel: 'Зашифрованный HTTPS / CDN',
-    rightNode: 'Debrid Облако',
-    description: 'Облачные дебрид-сервисы мгновенно скачивают торрент на свои высокоскоростные сервера (или берут из уже готового кэша) и отдают вашей консоли файл по защищённому HTTPS-каналу на максимальной скорости вашего интернета.',
-    features: [
-      '🚀 Мгновенный старт без поиска пиров для популярных раздач',
-      '🔒 Провайдер видит только обычный HTTPS-трафик (безопасно для ЕС/США)',
-      'ℹ️ Требуется платная подписка (API-токен вводится в настройках pipensx)'
+    tag: 'Подписка • Максимальная скорость',
+    schemeLeft: 'Switch',
+    schemeArrow: 'Зашифрованный HTTPS / CDN поток →',
+    schemeRight: 'Debrid серверы',
+    desc: 'Файлы загружаются через защищённое HTTPS-соединение с высокоскоростных кэширующих серверов Debrid без участия в P2P-раздаче.',
+    points: [
+      'Провайдер не фиксирует торрент-активность (актуально для регионов со строгим законодательством: Германия, Австрия).',
+      'Кэшированные релизы отдаются на полной скорости интернет-канала без ожидания пиров.',
+      'Требуется активный аккаунт и ввод API-ключа в настройках источника.'
     ]
   }
 };
 
 function initModeSelector() {
-  const modeTabs = document.querySelectorAll('.mode-tab');
-  const titleEl = document.getElementById('modeTitle');
-  const badgeEl = document.getElementById('modeRecBadge');
-  const descEl = document.getElementById('modeDesc');
-  const featuresEl = document.getElementById('modeFeatures');
-  const diagramEl = document.getElementById('modeDiagram');
+  const modeButtons = document.querySelectorAll('.mode-btn');
+  const titleEl = document.getElementById('modeCardTitle');
+  const tagEl = document.getElementById('modeCardTag');
+  const descEl = document.getElementById('modeCardDesc');
+  const pointsEl = document.getElementById('modeCardPoints');
+  const schemeEl = document.getElementById('modeScheme');
 
-  if (!modeTabs.length || !titleEl) return;
+  if (!modeButtons.length || !titleEl) return;
 
-  modeTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const modeKey = tab.getAttribute('data-mode');
+  modeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modeKey = btn.getAttribute('data-mode');
       const data = downloadModesData[modeKey];
       if (!data) return;
 
-      modeTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+      modeButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
 
       titleEl.textContent = data.title;
-      badgeEl.textContent = data.badge;
-      descEl.textContent = data.description;
+      tagEl.textContent = data.tag;
+      descEl.textContent = data.desc;
 
-      // Update diagram
-      diagramEl.innerHTML = `
-        <div class="diagram-node">${data.leftNode}</div>
-        <div class="diagram-arrow">
-          <span>${data.arrowLabel}</span>
-          <div class="arrow-line"></div>
-        </div>
-        <div class="diagram-node">${data.rightNode}</div>
+      schemeEl.innerHTML = `
+        <span class="scheme-node">${data.schemeLeft}</span>
+        <span class="scheme-arrow">${data.schemeArrow}</span>
+        <span class="scheme-node">${data.schemeRight}</span>
       `;
 
-      // Update features
-      featuresEl.innerHTML = data.features.map(f => `<div class="m-feat">${f}</div>`).join('');
+      pointsEl.innerHTML = data.points.map(p => `<li>${p}</li>`).join('');
     });
   });
 }
 
 /* --------------------------------------------------------------------------
-   5. Lightbox Modal for Screenshots
+   5. Lightbox Modal
    -------------------------------------------------------------------------- */
 function initLightbox() {
   const modal = document.getElementById('lightboxModal');
@@ -241,16 +233,18 @@ function initLightbox() {
     modalImg.src = src;
     modalCaption.textContent = caption || '';
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeLightbox() {
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
     modalImg.src = '';
     document.body.style.overflow = '';
   }
 
-  // Bind to all zoomable images
   document.querySelectorAll('.zoomable-img').forEach(img => {
     img.addEventListener('click', () => {
       const caption = img.getAttribute('data-caption') || img.alt;
@@ -261,7 +255,6 @@ function initLightbox() {
   if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
   if (backdrop) backdrop.addEventListener('click', closeLightbox);
 
-  // Close on ESC
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && modal.classList.contains('active')) {
       closeLightbox();
@@ -281,12 +274,10 @@ function initCopyButtons() {
       try {
         await navigator.clipboard.writeText(textToCopy);
         const originalText = btn.textContent;
-        btn.textContent = 'Скопировано! ✓';
-        btn.classList.add('copied');
+        btn.textContent = 'Скопировано';
 
         setTimeout(() => {
           btn.textContent = originalText;
-          btn.classList.remove('copied');
         }, 2000);
       } catch (err) {
         console.error('Ошибка копирования:', err);
@@ -294,21 +285,3 @@ function initCopyButtons() {
     });
   });
 }
-
-/* --------------------------------------------------------------------------
-   7. FAQ Accordion
-   -------------------------------------------------------------------------- */
-document.querySelectorAll('.faq-question').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const parent = btn.closest('.faq-item');
-    if (!parent) return;
-
-    const isActive = parent.classList.contains('active');
-    // Close other items
-    document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
-
-    if (!isActive) {
-      parent.classList.add('active');
-    }
-  });
-});
