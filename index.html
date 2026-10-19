@@ -7,6 +7,7 @@
   <meta name="description" data-i18n="metaDesc" content="Техническое руководство по установке, выбору источника загрузки и настройке pipensx для Nintendo Switch.">
   <link rel="icon" type="image/png" href="./assets/images/icon.png">
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/switch-ui.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -75,6 +76,306 @@
   </header>
 
   <main>
+    <!-- Switch OS Interactive Simulator Mode -->
+    <section class="section switch-container-section" style="padding-top: 24px; padding-bottom: 24px;">
+      <div class="container">
+        <!-- View Switcher -->
+        <div class="switch-mode-bar">
+          <div class="mode-badge-title">
+            <span>Режим просмотра:</span>
+          </div>
+          <div class="switch-view-toggles">
+            <button type="button" class="switch-view-btn active" data-view="switch">
+              🎮 Nintendo Switch (Horizon UI)
+            </button>
+            <button type="button" class="switch-view-btn" data-view="doc">
+              📄 Веб-документация
+            </button>
+          </div>
+        </div>
+
+        <!-- Authentic Switch UI Simulator Shell -->
+        <div class="switch-ui-shell" id="switchUiShell">
+          <!-- Top Horizon Bar -->
+          <div class="switch-top-bar">
+            <div class="switch-header-left">
+              <div class="switch-app-badge">
+                <img src="./assets/images/icon.png" alt="pipensx">
+                <span>pipensx</span>
+              </div>
+              <!-- Horizon Tabs -->
+              <div class="switch-nav-tabs">
+                <button type="button" class="switch-tab-btn active" data-switch-tab="sources">
+                  Как качать
+                </button>
+                <button type="button" class="switch-tab-btn" data-switch-tab="install">
+                  Установка
+                </button>
+                <button type="button" class="switch-tab-btn" data-switch-tab="network">
+                  Веб-сеть
+                </button>
+                <button type="button" class="switch-tab-btn" data-switch-tab="storage">
+                  Хранилище
+                </button>
+                <button type="button" class="switch-tab-btn" data-switch-tab="help">
+                  Помощь
+                </button>
+              </div>
+            </div>
+
+            <div class="switch-header-right">
+              <span class="switch-time" id="switchClock">10:48:12</span>
+              <div class="switch-status-icons">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"/>
+                </svg>
+                <span>100%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Workspace -->
+          <div class="switch-workspace">
+            <!-- 1. Tab: Как качать релизы (Exact replica of screenshot 2026101910481300.jpg) -->
+            <div class="switch-tab-pane" id="switchPane_sources" style="width: 100%;">
+              <div class="switch-pane-heading">Как качать релизы</div>
+              <div class="switch-pane-lead">pipensx может брать файлы прямо из раздачи или через сервер-посредник.</div>
+              
+              <div class="switch-layout-split">
+                <!-- Left List -->
+                <div class="switch-list-group">
+                  <div class="switch-row-item" data-source="torrserver">
+                    <div>
+                      <div class="switch-row-title">Свой TorrServer</div>
+                    </div>
+                    <div class="switch-row-right">
+                      <span class="switch-pill-free">Бесплатно</span>
+                    </div>
+                  </div>
+
+                  <div class="switch-row-item" data-source="realdebrid">
+                    <div>
+                      <div class="switch-row-title">Real-Debrid</div>
+                    </div>
+                    <div class="switch-row-right">
+                      <span class="switch-pill-paid">Платно</span>
+                    </div>
+                  </div>
+
+                  <div class="switch-row-item" data-source="alldebrid">
+                    <div>
+                      <div class="switch-row-title">AllDebrid</div>
+                    </div>
+                    <div class="switch-row-right">
+                      <span class="switch-pill-paid">Платно</span>
+                    </div>
+                  </div>
+
+                  <div class="switch-row-item" data-source="torbox">
+                    <div>
+                      <div class="switch-row-title">TorBox</div>
+                    </div>
+                    <div class="switch-row-right">
+                      <span class="switch-pill-paid">Платно</span>
+                    </div>
+                  </div>
+
+                  <div class="switch-row-item active" data-source="direct">
+                    <div>
+                      <div class="switch-row-title">Напрямую из раздачи</div>
+                      <div class="switch-row-subtitle">Для вашего региона обычно нормально</div>
+                    </div>
+                    <div class="switch-row-right">
+                      <span class="switch-pill-free">Бесплатно</span>
+                    </div>
+                  </div>
+
+                  <div style="font-size: 0.8rem; color: var(--switch-text-dim); margin-top: 6px;">
+                    Выбор можно поменять в настройках в любой момент.
+                  </div>
+                </div>
+
+                <!-- Right Details Card -->
+                <div class="switch-details-card">
+                  <div style="font-size: 0.82rem; color: var(--switch-text-dim);">Выбрано</div>
+                  <h4 id="switchDetailTitle">Напрямую из раздачи</h4>
+
+                  <div class="switch-network-box">
+                    <div class="switch-box-node" id="switchNodeLeft">Консоль</div>
+                    <div class="switch-box-stream" id="switchStreamText">торрент</div>
+                    <div class="switch-box-node" id="switchNodeRight">Раздача</div>
+                  </div>
+
+                  <p id="switchDetailDesc">
+                    Свич входит в раздачу напрямую и качает файлы сам. Ваш IP-адрес видят все участники раздачи. В России, Украине и остальных странах СНГ на это практически не реагируют. В Германии и Австрии провайдер может прислать претензию, иногда со счётом. Настройка не нужна.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Tab: Установка (Ultra Tuner Flow) -->
+            <div class="switch-tab-pane" id="switchPane_install" style="display: none; width: 100%;">
+              <div class="switch-pane-heading">Установка через Ultrahand / Ultra Tuner</div>
+              <div class="switch-pane-lead">Пошаговая установка прямо со Switch без использования компьютера.</div>
+              
+              <div class="switch-layout-split">
+                <div class="switch-sidebar">
+                  <div class="switch-sidebar-item active">1. Оверлей Ultrahand</div>
+                  <div class="switch-sidebar-item">2. Вкладка Packages</div>
+                  <div class="switch-sidebar-item">3. Ultra Tuner</div>
+                  <div class="switch-sidebar-item">4. Homebrews</div>
+                  <div class="switch-sidebar-item">5. pipensx (Latest)</div>
+                </div>
+                <div class="switch-details-card">
+                  <h4>Инструкция по установке</h4>
+                  <p>1. Откройте оверлей комбинацией: <code>L + D-Pad Вниз + R3</code>.</p>
+                  <p>2. Нажмите <code>R</code> для перехода в Packages, выберите <strong>Ultra Tuner</strong>.</p>
+                  <p>3. Откройте раздел <strong>Software</strong> -> <strong>Homebrews</strong>.</p>
+                  <p>4. Выберите <strong>pipensx (Latest)</strong> и подтвердите установку кнопкой <code>A</code>.</p>
+                  <div style="padding: 12px; background: #1a1e22; border-left: 3px solid #f39c12; border-radius: 4px; font-size: 0.88rem;">
+                    <strong>Запуск:</strong> Зажмите <code>R</code> при запуске любой игры для входа в Application Mode!
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Tab: Веб-сеть (Exact replica of screenshot 2026101910481600.jpg) -->
+            <div class="switch-tab-pane" id="switchPane_network" style="display: none; width: 100%;">
+              <div class="switch-pane-heading">Настройки: Сеть и Веб-компаньон</div>
+              <div class="switch-layout-split">
+                <div class="switch-sidebar">
+                  <div class="switch-sidebar-item">Общие</div>
+                  <div class="switch-sidebar-item">Загрузки</div>
+                  <div class="switch-sidebar-item">Источник</div>
+                  <div class="switch-sidebar-item active">Сеть</div>
+                  <div class="switch-sidebar-item">Каталог</div>
+                  <div class="switch-sidebar-item">Хранилище</div>
+                  <div class="switch-sidebar-item">Система</div>
+                </div>
+                <div class="switch-pane">
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #fff;">Веб-компаньон</div>
+                  <div class="switch-row-item">
+                    <span class="switch-row-title">Веб-компаньон</span>
+                    <span style="color: var(--switch-cyan); font-weight: 600;">Вкл.</span>
+                  </div>
+                  <div class="switch-row-item active">
+                    <span class="switch-row-title">Адрес</span>
+                    <span style="color: var(--switch-cyan); font-family: var(--font-mono);">http://192.168.1.143:8080</span>
+                  </div>
+                  <div class="switch-row-item">
+                    <span class="switch-row-title">PIN-код</span>
+                    <span style="color: var(--switch-cyan);">••••</span>
+                  </div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #fff; margin-top: 12px;">Прокси</div>
+                  <div class="switch-row-item">
+                    <span class="switch-row-title">Прокси</span>
+                    <span style="color: var(--switch-cyan);">Прямое подключение</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Tab: Хранилище (Exact replica of screenshot 2026101910482400.jpg) -->
+            <div class="switch-tab-pane" id="switchPane_storage" style="display: none; width: 100%;">
+              <div class="switch-pane-heading">Настройки: Хранилище</div>
+              <div class="switch-layout-split">
+                <div class="switch-sidebar">
+                  <div class="switch-sidebar-item">Общие</div>
+                  <div class="switch-sidebar-item">Загрузки</div>
+                  <div class="switch-sidebar-item">Источник</div>
+                  <div class="switch-sidebar-item">Сеть</div>
+                  <div class="switch-sidebar-item">Каталог</div>
+                  <div class="switch-sidebar-item active">Хранилище</div>
+                  <div class="switch-sidebar-item">Система</div>
+                </div>
+                <div class="switch-pane">
+                  <div style="font-size: 0.9rem; color: var(--switch-text-muted);">SD-карта: 65 GB свободно</div>
+                  <div class="switch-row-item active">
+                    <span class="switch-row-title">Удалить файлы завершённых загрузок</span>
+                    <span style="color: var(--switch-cyan);">Нечего освобождать</span>
+                  </div>
+                  <div class="switch-row-item">
+                    <span class="switch-row-title">Очистить кэш изображений</span>
+                    <span style="color: var(--switch-cyan);">Освободить 99.33 MB</span>
+                  </div>
+                  <div class="switch-row-item">
+                    <span class="switch-row-title">Очистить метаданные торрентов</span>
+                    <span style="color: var(--switch-cyan);">Нечего освобождать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Tab: Помощь (Exact replica of screenshot 2026101910483000.jpg) -->
+            <div class="switch-tab-pane" id="switchPane_help" style="display: none; width: 100%;">
+              <div class="switch-pane-heading">Помощь и Управление</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;">
+                <div class="switch-details-card">
+                  <h4>Главное</h4>
+                  <p>Вращающаяся подборка популярных и новых игр и портов: баннер и короткое описание. А открывает карточку.</p>
+                </div>
+                <div class="switch-details-card">
+                  <h4>L / R</h4>
+                  <p>Плечевые кнопки переключают вкладки.</p>
+                </div>
+                <div class="switch-details-card">
+                  <h4>Игры и Порты</h4>
+                  <p>Сетка из шести колонок. А открывает игру.</p>
+                </div>
+                <div class="switch-details-card">
+                  <h4>Y и ZR</h4>
+                  <p>Y открывает поиск. ZR добавляет или убирает игру в избранном.</p>
+                </div>
+                <div class="switch-details-card">
+                  <h4>Минус</h4>
+                  <p>Показывает QR-код веб-компаньона.</p>
+                </div>
+                <div class="switch-details-card">
+                  <h4>Плюс</h4>
+                  <p>Выход из pipensx.</p>
+                </div>
+              </div>
+              <button type="button" class="switch-cta-button">
+                Показать последние логи в виде QR-кодов
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Horizon Bar -->
+          <div class="switch-bottom-bar">
+            <div class="switch-bottom-left">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <rect x="2" y="7" width="18" height="10" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <rect x="4" y="9" width="12" height="6" fill="currentColor"/>
+                <path d="M22 11v2"/>
+              </svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"/>
+              </svg>
+              <div class="switch-storage-meter">
+                <div class="switch-meter-bar"><div class="switch-meter-fill"></div></div>
+                <span>SD: 65 GB</span>
+              </div>
+            </div>
+
+            <div class="switch-bottom-right">
+              <div class="switch-key-prompt">
+                <span class="switch-circle-btn">−</span>
+                <span>Веб QR</span>
+              </div>
+              <div class="switch-key-prompt">
+                <span class="switch-circle-btn">B</span>
+                <span>Назад</span>
+              </div>
+              <div class="switch-key-prompt">
+                <span class="switch-circle-btn">A</span>
+                <span>OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Hero Section -->
     <section class="hero-section" id="about">
       <div class="container hero-grid">
@@ -565,6 +866,7 @@
   </footer>
 
   <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/switch-ui.js"></script>
   <script src="./assets/js/app.js"></script>
 </body>
 </html>
