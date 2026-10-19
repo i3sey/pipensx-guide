@@ -3,870 +3,608 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="pageTitle">pipensx — Руководство по установке и настройке</title>
-  <meta name="description" data-i18n="metaDesc" content="Техническое руководство по установке, выбору источника загрузки и настройке pipensx для Nintendo Switch.">
+  <title>pipensx — Nintendo Switch Homebrew</title>
+  <meta name="description" content="Официальное интерактивное руководство по установке и настройке pipensx в стиле Nintendo Switch Horizon OS.">
   <link rel="icon" type="image/png" href="./assets/images/icon.png">
-  <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/switch-ui.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Header / Navigation -->
-  <header class="site-header">
-    <div class="container header-container">
-      <a href="#" class="logo-wrapper">
-        <img src="./assets/images/icon.png" alt="" class="logo-img" width="28" height="28">
-        <span class="logo-title">pipensx</span>
-        <span class="logo-version" data-i18n="docsBadge">гайд</span>
-      </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
-        <a href="#about" data-i18n="navAbout">Обзор</a>
-        <a href="#install" data-i18n="navInstall">Установка</a>
-        <a href="#download-modes" data-i18n="navModes">Источники</a>
-        <a href="#web-companion" data-i18n="navWeb">Веб-компаньон</a>
-        <a href="#controls" data-i18n="navControls">Управление</a>
-        <a href="#faq" data-i18n="navFaq">FAQ</a>
-      </nav>
+  <!-- Switch Horizon OS App Shell -->
+  <div class="switch-app-root">
 
-      <div class="header-actions">
-        <!-- Language Switcher -->
-        <div class="lang-toggle" role="group" aria-label="Language selection">
-          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+    <!-- 1. Top Horizon Status Bar -->
+    <header class="horizon-top-bar">
+      <div class="horizon-profile" id="topProfileBtn" title="pipensx Homebrew">
+        <div class="horizon-avatar-wrap">
+          <img src="./assets/images/icon.png" alt="pipensx icon">
+          <span class="horizon-avatar-status"></span>
         </div>
+        <span class="horizon-username" data-i18n="userName">pipensx</span>
+      </div>
 
-        <!-- Theme Toggle -->
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
-          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
+      <div class="horizon-top-controls">
+        <!-- Language Switch -->
+        <button type="button" class="horizon-system-btn" id="langToggleBtn" title="Язык / Language">
+          <span id="langLabel">RU</span>
         </button>
 
-        <a href="https://github.com/i3sey/pipensx/releases/latest" class="btn btn-outline btn-sm download-btn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span data-i18n="downloadNro">Скачать .NRO</span>
-        </a>
+        <!-- Theme Switch -->
+        <button type="button" class="horizon-system-btn" id="themeToggleBtn" title="Тема оформления">
+          <span id="themeLabel" data-i18n="themeNameDark">Базовая чёрная</span>
+        </button>
 
-        <a href="https://github.com/i3sey/pipensx" class="btn btn-ghost github-btn" target="_blank" rel="noopener" aria-label="GitHub">
+        <!-- Live Clock -->
+        <span class="horizon-clock" id="horizonClock">10:48</span>
+
+        <!-- System Status -->
+        <div class="horizon-status-group">
+          <!-- Wi-Fi Icon -->
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"/>
           </svg>
-        </a>
-
-        <button class="mobile-menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
-          <span></span><span></span><span></span>
-        </button>
+          <!-- Battery Icon -->
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="7" width="18" height="10" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="4" y="9" width="13" height="6" fill="currentColor"/>
+            <path d="M22 11v2"/>
+          </svg>
+          <span style="font-size: 0.85rem; font-weight: 600;">100%</span>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <!-- Switch OS Interactive Simulator Mode -->
-    <section class="section switch-container-section" style="padding-top: 24px; padding-bottom: 24px;">
-      <div class="container">
-        <!-- View Switcher -->
-        <div class="switch-mode-bar">
-          <div class="mode-badge-title">
-            <span>Режим просмотра:</span>
+    <!-- 2. Main Horizon Viewport Area -->
+    <main class="horizon-viewport">
+
+      <!-- ==================================================================
+           SCREEN: HOME (Horizon Games Carousel)
+           ================================================================== -->
+      <section class="horizon-screen horizon-home-screen active" id="home">
+        <!-- Horizontal Carousel -->
+        <div class="horizon-carousel-container" id="carouselTiles">
+          <!-- Tile 1: Overview -->
+          <div class="horizon-game-tile active" id="tile-overview" tabindex="0">
+            <span class="horizon-tile-badge">App</span>
+            <img src="./assets/images/catalog_view.jpg" alt="Каталог pipensx">
           </div>
-          <div class="switch-view-toggles">
-            <button type="button" class="switch-view-btn active" data-view="switch">
-              🎮 Nintendo Switch (Horizon UI)
-            </button>
-            <button type="button" class="switch-view-btn" data-view="doc">
-              📄 Веб-документация
-            </button>
+
+          <!-- Tile 2: Installation -->
+          <div class="horizon-game-tile" id="tile-install" tabindex="0">
+            <span class="horizon-tile-badge">Setup</span>
+            <img src="./assets/images/step5_pipensx_install.jpg" alt="Установка Ultra Tuner">
+          </div>
+
+          <!-- Tile 3: Download Modes -->
+          <div class="horizon-game-tile" id="tile-sources" tabindex="0">
+            <span class="horizon-tile-badge">Source</span>
+            <img src="./assets/images/guide_download_mode.jpg" alt="Как качать релизы">
+          </div>
+
+          <!-- Tile 4: Web Companion -->
+          <div class="horizon-game-tile" id="tile-network" tabindex="0">
+            <span class="horizon-tile-badge">Network</span>
+            <img src="./assets/images/guide_web_companion.jpg" alt="Веб-компаньон">
+          </div>
+
+          <!-- Tile 5: Storage -->
+          <div class="horizon-game-tile" id="tile-storage" tabindex="0">
+            <span class="horizon-tile-badge">System</span>
+            <img src="./assets/images/guide_storage.jpg" alt="Хранилище">
+          </div>
+
+          <!-- Tile 6: FAQ & Controls -->
+          <div class="horizon-game-tile" id="tile-faq" tabindex="0">
+            <span class="horizon-tile-badge">Help</span>
+            <img src="./assets/images/guide_controls_help.jpg" alt="Помощь">
           </div>
         </div>
 
-        <!-- Authentic Switch UI Simulator Shell -->
-        <div class="switch-ui-shell" id="switchUiShell">
-          <!-- Top Horizon Bar -->
-          <div class="switch-top-bar">
-            <div class="switch-header-left">
-              <div class="switch-app-badge">
-                <img src="./assets/images/icon.png" alt="pipensx">
-                <span>pipensx</span>
-              </div>
-              <!-- Horizon Tabs -->
-              <div class="switch-nav-tabs">
-                <button type="button" class="switch-tab-btn active" data-switch-tab="sources">
-                  Как качать
-                </button>
-                <button type="button" class="switch-tab-btn" data-switch-tab="install">
-                  Установка
-                </button>
-                <button type="button" class="switch-tab-btn" data-switch-tab="network">
-                  Веб-сеть
-                </button>
-                <button type="button" class="switch-tab-btn" data-switch-tab="storage">
-                  Хранилище
-                </button>
-                <button type="button" class="switch-tab-btn" data-switch-tab="help">
-                  Помощь
-                </button>
-              </div>
-            </div>
+        <!-- Active Tile Meta Heading -->
+        <div class="horizon-home-info">
+          <h1 class="horizon-active-title" id="activeTileTitle" data-i18n="tile1Title">pipensx</h1>
+          <p class="horizon-active-subtitle" id="activeTileSubtitle" data-i18n="tile1Subtitle">Главный каталог и потоковая установка</p>
+        </div>
 
-            <div class="switch-header-right">
-              <span class="switch-time" id="switchClock">10:48:12</span>
-              <div class="switch-status-icons">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"/>
-                </svg>
-                <span>100%</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Main Workspace -->
-          <div class="switch-workspace">
-            <!-- 1. Tab: Как качать релизы (Exact replica of screenshot 2026101910481300.jpg) -->
-            <div class="switch-tab-pane" id="switchPane_sources" style="width: 100%;">
-              <div class="switch-pane-heading">Как качать релизы</div>
-              <div class="switch-pane-lead">pipensx может брать файлы прямо из раздачи или через сервер-посредник.</div>
-              
-              <div class="switch-layout-split">
-                <!-- Left List -->
-                <div class="switch-list-group">
-                  <div class="switch-row-item" data-source="torrserver">
-                    <div>
-                      <div class="switch-row-title">Свой TorrServer</div>
-                    </div>
-                    <div class="switch-row-right">
-                      <span class="switch-pill-free">Бесплатно</span>
-                    </div>
-                  </div>
-
-                  <div class="switch-row-item" data-source="realdebrid">
-                    <div>
-                      <div class="switch-row-title">Real-Debrid</div>
-                    </div>
-                    <div class="switch-row-right">
-                      <span class="switch-pill-paid">Платно</span>
-                    </div>
-                  </div>
-
-                  <div class="switch-row-item" data-source="alldebrid">
-                    <div>
-                      <div class="switch-row-title">AllDebrid</div>
-                    </div>
-                    <div class="switch-row-right">
-                      <span class="switch-pill-paid">Платно</span>
-                    </div>
-                  </div>
-
-                  <div class="switch-row-item" data-source="torbox">
-                    <div>
-                      <div class="switch-row-title">TorBox</div>
-                    </div>
-                    <div class="switch-row-right">
-                      <span class="switch-pill-paid">Платно</span>
-                    </div>
-                  </div>
-
-                  <div class="switch-row-item active" data-source="direct">
-                    <div>
-                      <div class="switch-row-title">Напрямую из раздачи</div>
-                      <div class="switch-row-subtitle">Для вашего региона обычно нормально</div>
-                    </div>
-                    <div class="switch-row-right">
-                      <span class="switch-pill-free">Бесплатно</span>
-                    </div>
-                  </div>
-
-                  <div style="font-size: 0.8rem; color: var(--switch-text-dim); margin-top: 6px;">
-                    Выбор можно поменять в настройках в любой момент.
-                  </div>
-                </div>
-
-                <!-- Right Details Card -->
-                <div class="switch-details-card">
-                  <div style="font-size: 0.82rem; color: var(--switch-text-dim);">Выбрано</div>
-                  <h4 id="switchDetailTitle">Напрямую из раздачи</h4>
-
-                  <div class="switch-network-box">
-                    <div class="switch-box-node" id="switchNodeLeft">Консоль</div>
-                    <div class="switch-box-stream" id="switchStreamText">торрент</div>
-                    <div class="switch-box-node" id="switchNodeRight">Раздача</div>
-                  </div>
-
-                  <p id="switchDetailDesc">
-                    Свич входит в раздачу напрямую и качает файлы сам. Ваш IP-адрес видят все участники раздачи. В России, Украине и остальных странах СНГ на это практически не реагируют. В Германии и Австрии провайдер может прислать претензию, иногда со счётом. Настройка не нужна.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2. Tab: Установка (Ultra Tuner Flow) -->
-            <div class="switch-tab-pane" id="switchPane_install" style="display: none; width: 100%;">
-              <div class="switch-pane-heading">Установка через Ultrahand / Ultra Tuner</div>
-              <div class="switch-pane-lead">Пошаговая установка прямо со Switch без использования компьютера.</div>
-              
-              <div class="switch-layout-split">
-                <div class="switch-sidebar">
-                  <div class="switch-sidebar-item active">1. Оверлей Ultrahand</div>
-                  <div class="switch-sidebar-item">2. Вкладка Packages</div>
-                  <div class="switch-sidebar-item">3. Ultra Tuner</div>
-                  <div class="switch-sidebar-item">4. Homebrews</div>
-                  <div class="switch-sidebar-item">5. pipensx (Latest)</div>
-                </div>
-                <div class="switch-details-card">
-                  <h4>Инструкция по установке</h4>
-                  <p>1. Откройте оверлей комбинацией: <code>L + D-Pad Вниз + R3</code>.</p>
-                  <p>2. Нажмите <code>R</code> для перехода в Packages, выберите <strong>Ultra Tuner</strong>.</p>
-                  <p>3. Откройте раздел <strong>Software</strong> -> <strong>Homebrews</strong>.</p>
-                  <p>4. Выберите <strong>pipensx (Latest)</strong> и подтвердите установку кнопкой <code>A</code>.</p>
-                  <div style="padding: 12px; background: #1a1e22; border-left: 3px solid #f39c12; border-radius: 4px; font-size: 0.88rem;">
-                    <strong>Запуск:</strong> Зажмите <code>R</code> при запуске любой игры для входа в Application Mode!
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3. Tab: Веб-сеть (Exact replica of screenshot 2026101910481600.jpg) -->
-            <div class="switch-tab-pane" id="switchPane_network" style="display: none; width: 100%;">
-              <div class="switch-pane-heading">Настройки: Сеть и Веб-компаньон</div>
-              <div class="switch-layout-split">
-                <div class="switch-sidebar">
-                  <div class="switch-sidebar-item">Общие</div>
-                  <div class="switch-sidebar-item">Загрузки</div>
-                  <div class="switch-sidebar-item">Источник</div>
-                  <div class="switch-sidebar-item active">Сеть</div>
-                  <div class="switch-sidebar-item">Каталог</div>
-                  <div class="switch-sidebar-item">Хранилище</div>
-                  <div class="switch-sidebar-item">Система</div>
-                </div>
-                <div class="switch-pane">
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #fff;">Веб-компаньон</div>
-                  <div class="switch-row-item">
-                    <span class="switch-row-title">Веб-компаньон</span>
-                    <span style="color: var(--switch-cyan); font-weight: 600;">Вкл.</span>
-                  </div>
-                  <div class="switch-row-item active">
-                    <span class="switch-row-title">Адрес</span>
-                    <span style="color: var(--switch-cyan); font-family: var(--font-mono);">http://192.168.1.143:8080</span>
-                  </div>
-                  <div class="switch-row-item">
-                    <span class="switch-row-title">PIN-код</span>
-                    <span style="color: var(--switch-cyan);">••••</span>
-                  </div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #fff; margin-top: 12px;">Прокси</div>
-                  <div class="switch-row-item">
-                    <span class="switch-row-title">Прокси</span>
-                    <span style="color: var(--switch-cyan);">Прямое подключение</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. Tab: Хранилище (Exact replica of screenshot 2026101910482400.jpg) -->
-            <div class="switch-tab-pane" id="switchPane_storage" style="display: none; width: 100%;">
-              <div class="switch-pane-heading">Настройки: Хранилище</div>
-              <div class="switch-layout-split">
-                <div class="switch-sidebar">
-                  <div class="switch-sidebar-item">Общие</div>
-                  <div class="switch-sidebar-item">Загрузки</div>
-                  <div class="switch-sidebar-item">Источник</div>
-                  <div class="switch-sidebar-item">Сеть</div>
-                  <div class="switch-sidebar-item">Каталог</div>
-                  <div class="switch-sidebar-item active">Хранилище</div>
-                  <div class="switch-sidebar-item">Система</div>
-                </div>
-                <div class="switch-pane">
-                  <div style="font-size: 0.9rem; color: var(--switch-text-muted);">SD-карта: 65 GB свободно</div>
-                  <div class="switch-row-item active">
-                    <span class="switch-row-title">Удалить файлы завершённых загрузок</span>
-                    <span style="color: var(--switch-cyan);">Нечего освобождать</span>
-                  </div>
-                  <div class="switch-row-item">
-                    <span class="switch-row-title">Очистить кэш изображений</span>
-                    <span style="color: var(--switch-cyan);">Освободить 99.33 MB</span>
-                  </div>
-                  <div class="switch-row-item">
-                    <span class="switch-row-title">Очистить метаданные торрентов</span>
-                    <span style="color: var(--switch-cyan);">Нечего освобождать</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 5. Tab: Помощь (Exact replica of screenshot 2026101910483000.jpg) -->
-            <div class="switch-tab-pane" id="switchPane_help" style="display: none; width: 100%;">
-              <div class="switch-pane-heading">Помощь и Управление</div>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;">
-                <div class="switch-details-card">
-                  <h4>Главное</h4>
-                  <p>Вращающаяся подборка популярных и новых игр и портов: баннер и короткое описание. А открывает карточку.</p>
-                </div>
-                <div class="switch-details-card">
-                  <h4>L / R</h4>
-                  <p>Плечевые кнопки переключают вкладки.</p>
-                </div>
-                <div class="switch-details-card">
-                  <h4>Игры и Порты</h4>
-                  <p>Сетка из шести колонок. А открывает игру.</p>
-                </div>
-                <div class="switch-details-card">
-                  <h4>Y и ZR</h4>
-                  <p>Y открывает поиск. ZR добавляет или убирает игру в избранном.</p>
-                </div>
-                <div class="switch-details-card">
-                  <h4>Минус</h4>
-                  <p>Показывает QR-код веб-компаньона.</p>
-                </div>
-                <div class="switch-details-card">
-                  <h4>Плюс</h4>
-                  <p>Выход из pipensx.</p>
-                </div>
-              </div>
-              <button type="button" class="switch-cta-button">
-                Показать последние логи в виде QR-кодов
-              </button>
-            </div>
-          </div>
-
-          <!-- Bottom Horizon Bar -->
-          <div class="switch-bottom-bar">
-            <div class="switch-bottom-left">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <rect x="2" y="7" width="18" height="10" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>
-                <rect x="4" y="9" width="12" height="6" fill="currentColor"/>
-                <path d="M22 11v2"/>
+        <!-- Switch Quick System Circles Row -->
+        <div class="horizon-quick-actions">
+          <a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" class="horizon-circle-tool" title="Скачать .NRO">
+            <div class="tool-icon-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"/>
+            </div>
+            <span class="tool-label" data-i18n="btnDownloadNro">Скачать .NRO</span>
+          </a>
+
+          <div class="horizon-circle-tool" data-open-screen="screen-network" title="Веб-компаньон">
+            <div class="tool-icon-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
               </svg>
-              <div class="switch-storage-meter">
-                <div class="switch-meter-bar"><div class="switch-meter-fill"></div></div>
-                <span>SD: 65 GB</span>
-              </div>
+            </div>
+            <span class="tool-label" data-i18n="tile4Title">Веб-сеть</span>
+          </div>
+
+          <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" class="horizon-circle-tool" title="GitHub Репозиторий">
+            <div class="tool-icon-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <span class="tool-label" data-i18n="btnGithub">GitHub</span>
+          </a>
+
+          <div class="horizon-circle-tool" data-open-screen="screen-faq" title="Помощь">
+            <div class="tool-icon-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <span class="tool-label" data-i18n="tile6Title">Помощь</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN: 1. OVERVIEW
+           ================================================================== -->
+      <section class="horizon-screen" id="screen-overview">
+        <div class="horizon-split-layout">
+          <div class="horizon-sidebar">
+            <button class="horizon-sidebar-btn active">
+              <span class="sidebar-bullet"></span>
+              <span data-i18n="tile1Title">Обзор</span>
+            </button>
+            <button class="horizon-sidebar-btn" onclick="showScreen('screen-install')">
+              <span class="sidebar-bullet"></span>
+              <span data-i18n="tile2Title">Установка</span>
+            </button>
+            <button class="horizon-sidebar-btn" onclick="showScreen('screen-sources')">
+              <span class="sidebar-bullet"></span>
+              <span data-i18n="tile3Title">Источники</span>
+            </button>
+          </div>
+
+          <div class="horizon-pane-body">
+            <h2 class="horizon-section-title" data-i18n="overviewHeading">pipensx — BitTorrent-клиент для Nintendo Switch</h2>
+            <p class="horizon-section-desc" data-i18n="overviewLead">
+              Нативное homebrew-приложение с графическим интерфейсом на базе Borealis.
+            </p>
+
+            <div class="horizon-screenshot-wrap">
+              <img src="./assets/images/catalog_view.jpg" alt="Главный каталог pipensx" class="zoomable-screen">
             </div>
 
-            <div class="switch-bottom-right">
-              <div class="switch-key-prompt">
-                <span class="switch-circle-btn">−</span>
-                <span>Веб QR</span>
-              </div>
-              <div class="switch-key-prompt">
-                <span class="switch-circle-btn">B</span>
-                <span>Назад</span>
-              </div>
-              <div class="switch-key-prompt">
-                <span class="switch-circle-btn">A</span>
-                <span>OK</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Hero Section -->
-    <section class="hero-section" id="about">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <h1 class="hero-title" data-i18n="heroTitle">BitTorrent-клиент и менеджер установки для Nintendo Switch</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            pipensx — нативное homebrew-приложение с графическим интерфейсом на базе Borealis.
-            Поддерживает последовательную установку NSP/NSZ пакетов по мере загрузки блоков (sequential streaming install),
-            прямое P2P-соединение (DHT/PEX), удалённый веб-интерфейс и работу через TorrServer или Debrid-сервисы.
-          </p>
-          <div class="hero-actions">
-            <a href="#install" class="btn btn-primary" data-i18n="btnInstallGuide">Инструкция по установке</a>
-            <a href="#download-modes" class="btn btn-secondary" data-i18n="btnCompareSources">Сравнение источников</a>
-          </div>
-          <div class="requirements-inline">
-            <span class="req-label" data-i18n="reqLabel">Требования:</span>
-            <span data-i18n="reqValue">Nintendo Switch с Atmosphere • Запуск только в Title Override (Application Mode)</span>
-          </div>
-        </div>
-        <div class="hero-figure">
-          <figure class="screenshot-frame">
-            <img src="./assets/images/catalog_view.jpg" alt="Каталог pipensx" class="zoomable-img" data-caption="Главный каталог pipensx: навигация, обложки и описания">
-            <figcaption data-i18n="heroCaption">Главный экран каталога pipensx</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Specs Row -->
-    <section class="section section-bordered">
-      <div class="container">
-        <div class="specs-grid">
-          <div class="spec-card">
-            <h3 data-i18n="spec1Title">Потоковая установка</h3>
-            <p data-i18n="spec1Desc">Пакеты устанавливаются в память консоли или на SD-карту одновременно с получением фрагментов из торрент-сети, без двойного расхода свободного места.</p>
-          </div>
-          <div class="spec-card">
-            <h3 data-i18n="spec2Title">Управление по сети</h3>
-            <p data-i18n="spec2Desc">Встроенный веб-сервер позволяет открывать интерфейс управления в браузере смартфона или ПК в одной локальной сети, добавляя ссылки и отслеживая очередь.</p>
-          </div>
-          <div class="spec-card">
-            <h3 data-i18n="spec3Title">Гибкая маршрутизация</h3>
-            <p data-i18n="spec3Desc">Прямой P2P-трафик через встроенный BitTorrent-стек, проксирование через SOCKS5/HTTP, вынос загрузки на домашний TorrServer или скачивание через Debrid CDN.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Installation Guide -->
-    <section class="section" id="install">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="installHeading">Установка приложения</h2>
-          <p data-i18n="installSubheading">Доступны два метода: автоматическая установка через оверлей Ultra Tuner прямо с консоли или ручное копирование файла на SD-карту.</p>
-        </div>
-
-        <div class="method-selector" role="tablist" aria-label="Методы установки">
-          <button class="method-tab active" id="tab-btn-ultratuner" role="tab" aria-selected="true" aria-controls="tab-content-ultratuner" data-i18n="tabUltraTuner">
-            Через Ultra Tuner (с консоли по Wi-Fi)
-          </button>
-          <button class="method-tab" id="tab-btn-manual" role="tab" aria-selected="false" aria-controls="tab-content-manual" data-i18n="tabManual">
-            Вручную (через ПК / DBI)
-          </button>
-        </div>
-
-        <!-- Method 1: Ultra Tuner -->
-        <div class="method-panel active" id="tab-content-ultratuner" role="tabpanel" aria-labelledby="tab-btn-ultratuner">
-          <div class="wizard-wrap">
-            <div class="wizard-header">
-              <span class="wizard-step-label"><span data-i18n="wizardStepLabel">Шаг</span> <span id="currentStepNum">1</span> <span data-i18n="wizardStepOf">из</span> 5</span>
-              <div class="wizard-controls">
-                <button class="btn btn-secondary btn-sm wizard-prev-btn" disabled data-i18n="btnBack">Назад</button>
-                <button class="btn btn-primary btn-sm wizard-next-btn" data-i18n="btnNext">Далее</button>
-              </div>
+            <div class="horizon-details-card">
+              <h4 data-i18n="spec1Title">Потоковая установка на лету</h4>
+              <p data-i18n="spec1Desc">Пакеты монтируются и устанавливаются в память консоли одновременно со скачиванием блоков, исключая необходимость двойного свободного места.</p>
             </div>
 
-            <!-- Steps Progress Bar -->
-            <ol class="wizard-progress" aria-label="Шаги установки">
-              <li class="progress-step active" data-step="1"><button type="button" data-i18n="step1Nav">1. Оверлей</button></li>
-              <li class="progress-step" data-step="2"><button type="button" data-i18n="step2Nav">2. Packages</button></li>
-              <li class="progress-step" data-step="3"><button type="button" data-i18n="step3Nav">3. Software</button></li>
-              <li class="progress-step" data-step="4"><button type="button" data-i18n="step4Nav">4. Homebrews</button></li>
-              <li class="progress-step" data-step="5"><button type="button" data-i18n="step5Nav">5. Установка</button></li>
-            </ol>
+            <div class="horizon-details-card">
+              <h4 data-i18n="spec2Title">Встроенный веб-сервер</h4>
+              <p data-i18n="spec2Desc">Управляйте загрузками, просматривайте каталог и отправляйте magnet-ссылки прямо из браузера смартфона или ПК в одной локальной сети.</p>
+            </div>
 
-            <!-- Slides -->
-            <div class="slides-container">
-              <!-- Step 1 -->
-              <article class="slide active" data-slide="1">
-                <div class="slide-layout">
-                  <div class="slide-media">
-                    <img src="./assets/images/step1_ultrahand.jpg" alt="Главное меню Ultrahand" class="zoomable-img" data-caption="Шаг 1: Оверлей Ultrahand с вкладками Overlays и Packages">
-                  </div>
-                  <div class="slide-content">
-                    <h3 data-i18n="step1Title">1. Вызов Ultrahand Overlay</h3>
-                    <p data-i18n="step1Desc">Находясь на домашнем экране Switch или в запущенной игре, вызовите меню Ultrahand Overlay назначенной комбинацией кнопок:</p>
-                    <div class="hotkey-box">
-                      <kbd>L</kbd> + <kbd>D-Pad Вниз</kbd> + <kbd>R3</kbd>
-                    </div>
-                    <p class="slide-tip" data-i18n="step1Tip">Внизу экрана обратите внимание на подсказку перехода между вкладками: кнопка R открывает раздел Packages.</p>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Step 2 -->
-              <article class="slide" data-slide="2">
-                <div class="slide-layout">
-                  <div class="slide-media">
-                    <img src="./assets/images/step2_packages.jpg" alt="Вкладка Packages" class="zoomable-img" data-caption="Шаг 2: Вкладка Packages и выбор Ultra Tuner">
-                  </div>
-                  <div class="slide-content">
-                    <h3 data-i18n="step2Title">2. Переход во вкладку Packages</h3>
-                    <p data-i18n="step2Desc1">Нажмите R, чтобы переключиться на вкладку Packages.</p>
-                    <p data-i18n="step2Desc2">Выберите в списке пакет Ultra Tuner и подтвердите выбор кнопкой A.</p>
-                    <p class="slide-tip" data-i18n="step2Tip">Ultra Tuner содержит каталог системных твиков и список проверенных homebrew-приложений.</p>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Step 3 -->
-              <article class="slide" data-slide="3">
-                <div class="slide-layout">
-                  <div class="slide-media">
-                    <img src="./assets/images/step3_ultratuner.jpg" alt="Раздел Software" class="zoomable-img" data-caption="Шаг 3: Меню Ultra Tuner -> Downloads -> Software">
-                  </div>
-                  <div class="slide-content">
-                    <h3 data-i18n="step3Title">3. Раздел Software</h3>
-                    <p data-i18n="step3Desc1">В меню Ultra Tuner перейдите к блоку Downloads.</p>
-                    <p data-i18n="step3Desc2">Выберите пункт Software и нажмите клавишу A.</p>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Step 4 -->
-              <article class="slide" data-slide="4">
-                <div class="slide-layout">
-                  <div class="slide-media">
-                    <img src="./assets/images/step4_homebrews.jpg" alt="Категория Homebrews" class="zoomable-img" data-caption="Шаг 4: Выбор подкатегории Homebrews в меню Downloads">
-                  </div>
-                  <div class="slide-content">
-                    <h3 data-i18n="step4Title">4. Категория Homebrews</h3>
-                    <p data-i18n="step4Desc1">В открывшемся перечне категорий выберите пункт Homebrews и нажмите A.</p>
-                    <p class="slide-tip" data-i18n="step4Tip">Консоль должна иметь активное подключение к сети Wi-Fi для обновления списка и скачивания файлов.</p>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Step 5 -->
-              <article class="slide" data-slide="5">
-                <div class="slide-layout">
-                  <div class="slide-media">
-                    <img src="./assets/images/step5_pipensx_install.jpg" alt="Список приложений с pipensx" class="zoomable-img" data-caption="Шаг 5: Выбор pipensx Latest и установка">
-                  </div>
-                  <div class="slide-content">
-                    <h3 data-i18n="step5Title">5. Установка и запуск</h3>
-                    <p data-i18n="step5Desc1">Найдите в списке pipensx со статусом Latest и нажмите A. Файл pipensx.nro будет автоматически загружен и помещён в директорию sdmc:/switch/pipensx/.</p>
-                    
-                    <div class="notice-callout">
-                      <h4 data-i18n="noticeTitle">Обязательное условие запуска: Title Override</h4>
-                      <p data-i18n="noticeText1">Не запускайте pipensx через значок «Альбом» (Applet Mode). В этом режиме операционная система ограничивает объём доступной оперативной памяти, что приведёт к аварийному завершению работы торрент-движка.</p>
-                      <p data-i18n="noticeText2">Как запустить корректно: зажмите и удерживайте кнопку R на контроллере и запустите любую установленную игру на главном экране Switch. Откроется hbmenu в полнопамятном режиме (Application Mode).</p>
-                    </div>
-                  </div>
-                </div>
-              </article>
+            <div class="horizon-notice-box">
+              <h5 data-i18n="reqWarningTitle">Обязательное требование к запуску</h5>
+              <p data-i18n="reqWarningText">Запускайте pipensx только в режиме Title Override (Application Mode) — удерживайте кнопку R на геймпаде при запуске любой игры.</p>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Method 2: Manual -->
-        <div class="method-panel" id="tab-content-manual" role="tabpanel" aria-labelledby="tab-btn-manual">
-          <div class="manual-guide">
-            <ol class="ordered-steps">
-              <li>
-                <h4 data-i18n="manual1Title">Скачивание исполняемого файла</h4>
-                <p data-i18n="manual1Desc">Скачайте последнюю версию pipensx.nro со страницы официальных релизов:</p>
-                <div class="path-copy-box">
-                  <code>https://github.com/i3sey/pipensx/releases/latest/download/pipensx.nro</code>
-                  <button class="btn btn-secondary btn-sm copy-btn" data-copy="https://github.com/i3sey/pipensx/releases/latest/download/pipensx.nro" data-i18n="btnCopyLink">Скопировать ссылку</button>
-                </div>
-              </li>
-              <li>
-                <h4 data-i18n="manual2Title">Подключение к SD-карте</h4>
-                <p data-i18n="manual2Desc">Подключите microSD к компьютеру через картридер или запустите на Switch homebrew DBI в режиме Run MTP Responder и соедините консоль с ПК через кабель USB-C.</p>
-              </li>
-              <li>
-                <h4 data-i18n="manual3Title">Копирование файла</h4>
-                <p data-i18n="manual3Desc">Поместите файл pipensx.nro строго по пути:</p>
-                <div class="path-copy-box">
-                  <code>SD:/switch/pipensx/pipensx.nro</code>
-                  <button class="btn btn-secondary btn-sm copy-btn" data-copy="SD:/switch/pipensx/pipensx.nro" data-i18n="btnCopyPath">Скопировать путь</button>
-                </div>
-              </li>
-              <li>
-                <h4 data-i18n="manual4Title">Запуск в режиме Title Override</h4>
-                <p data-i18n="manual4Desc">Отключите консоль от ПК. На главном экране Switch зажмите R и запустите любую установленную игру для перехода в Homebrew Menu с полным объёмом RAM.</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download Modes / First Launch -->
-    <section class="section section-bordered" id="download-modes">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="modesHeading">Первый запуск: выбор режима загрузки</h2>
-          <p data-i18n="modesSubheading">При первом входе приложение предлагает определить способ получения данных. Этот параметр можно изменить в любой момент в настройках источника.</p>
-        </div>
-
-        <div class="modes-grid">
-          <div class="modes-visual">
-            <figure class="screenshot-frame">
-              <img src="./assets/images/guide_download_mode.jpg" alt="Выбор источника" class="zoomable-img" data-caption="Первый запуск: меню выбора источника загрузки">
-              <figcaption data-i18n="modesCaption">Экран настройки источника загрузок в pipensx</figcaption>
-            </figure>
+      <!-- ==================================================================
+           SCREEN: 2. INSTALLATION
+           ================================================================== -->
+      <section class="horizon-screen" id="screen-install">
+        <div class="horizon-split-layout">
+          <div class="horizon-sidebar">
+            <button class="horizon-sidebar-btn active">
+              <span class="sidebar-bullet"></span>
+              <span>Ultra Tuner (Wi-Fi)</span>
+            </button>
+            <button class="horizon-sidebar-btn">
+              <span class="sidebar-bullet"></span>
+              <span>ПК / DBI (SD)</span>
+            </button>
           </div>
 
-          <div class="modes-detail">
-            <div class="mode-tabs" role="tablist" aria-label="Варианты источников">
-              <button class="mode-btn active" data-mode="direct" role="tab" aria-selected="true" data-i18n="modeDirectBtn">Напрямую из раздачи</button>
-              <button class="mode-btn" data-mode="torrserver" role="tab" aria-selected="false" data-i18n="modeTorrserverBtn">Свой TorrServer</button>
-              <button class="mode-btn" data-mode="debrid" role="tab" aria-selected="false" data-i18n="modeDebridBtn">Debrid-сервисы</button>
+          <div class="horizon-pane-body">
+            <h2 class="horizon-section-title" data-i18n="installHeading">Установка приложения</h2>
+
+            <div class="horizon-screenshot-wrap">
+              <img src="./assets/images/step5_pipensx_install.jpg" alt="Установка pipensx" class="zoomable-screen">
             </div>
 
-            <div class="mode-card" id="modeCard">
-              <header class="mode-card-header">
-                <h3 id="modeCardTitle">Напрямую из раздачи (Direct P2P)</h3>
-                <span class="mode-status-tag" id="modeCardTag">Бесплатно • Без настройки</span>
-              </header>
-              <div class="mode-scheme" id="modeScheme">
-                <span class="scheme-node">Switch</span>
-                <span class="scheme-arrow">торрент P2P (DHT / PEX) →</span>
-                <span class="scheme-node">Пиры раздачи</span>
+            <div class="horizon-list-group">
+              <div class="horizon-row-card">
+                <div>
+                  <div class="horizon-row-title" data-i18n="step1Title">1. Вызов Ultrahand Overlay</div>
+                  <div class="horizon-row-sub" data-i18n="step1Desc">L + D-Pad Вниз + R3</div>
+                </div>
               </div>
-              <p class="mode-text" id="modeCardDesc">
-                Консоль самостоятельно подключается к торрент-рою через DHT и PEX и скачивает блоки. Не требует регистрации, аккаунтов или внешних устройств.
+
+              <div class="horizon-row-card">
+                <div>
+                  <div class="horizon-row-title" data-i18n="step2Title">2. Переход во вкладку Packages</div>
+                  <div class="horizon-row-sub" data-i18n="step2Desc">Нажмите R для перехода на вкладку Packages. Выберите Ultra Tuner.</div>
+                </div>
+              </div>
+
+              <div class="horizon-row-card">
+                <div>
+                  <div class="horizon-row-title" data-i18n="step3Title">3. Раздел Software</div>
+                  <div class="horizon-row-sub" data-i18n="step3Desc">В меню Downloads выберите пункт Software.</div>
+                </div>
+              </div>
+
+              <div class="horizon-row-card">
+                <div>
+                  <div class="horizon-row-title" data-i18n="step4Title">4. Категория Homebrews</div>
+                  <div class="horizon-row-sub" data-i18n="step4Desc">Выберите подраздел Homebrews.</div>
+                </div>
+              </div>
+
+              <div class="horizon-row-card active">
+                <div>
+                  <div class="horizon-row-title" data-i18n="step5Title">5. Установка pipensx</div>
+                  <div class="horizon-row-sub" data-i18n="step5Desc">Выберите pipensx (Latest) и нажмите A.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="horizon-notice-box">
+              <h5 data-i18n="reqWarningTitle">Запуск в Application Mode</h5>
+              <p data-i18n="reqWarningText">Зажмите R и запустите любую установленную игру для входа в Homebrew Menu с полным объёмом RAM.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN: 3. SOURCES (DOWNLOAD MODES)
+           ================================================================== -->
+      <section class="horizon-screen" id="screen-sources">
+        <div class="horizon-split-layout">
+          <!-- Left List (Exact replica of Switch screenshot 2026101910481300.jpg) -->
+          <div class="horizon-list-group">
+            <h2 class="horizon-section-title" data-i18n="sourcesHeading" style="margin-bottom: 6px;">Как качать релизы</h2>
+            <p class="horizon-section-desc" data-i18n="sourcesLead" style="margin-bottom: 12px;">pipensx может брать файлы прямо из раздачи или через сервер-посредник.</p>
+
+            <div class="horizon-row-card" data-source="torrserver">
+              <div>
+                <div class="horizon-row-title">Свой TorrServer</div>
+              </div>
+              <div>
+                <span class="horizon-row-badge-free" data-i18n="badgeFree">Бесплатно</span>
+              </div>
+            </div>
+
+            <div class="horizon-row-card" data-source="realdebrid">
+              <div>
+                <div class="horizon-row-title">Real-Debrid</div>
+              </div>
+              <div>
+                <span class="horizon-row-badge-paid" data-i18n="badgePaid">Платно</span>
+              </div>
+            </div>
+
+            <div class="horizon-row-card" data-source="alldebrid">
+              <div>
+                <div class="horizon-row-title">AllDebrid</div>
+              </div>
+              <div>
+                <span class="horizon-row-badge-paid" data-i18n="badgePaid">Платно</span>
+              </div>
+            </div>
+
+            <div class="horizon-row-card" data-source="torbox">
+              <div>
+                <div class="horizon-row-title">TorBox</div>
+              </div>
+              <div>
+                <span class="horizon-row-badge-paid" data-i18n="badgePaid">Платно</span>
+              </div>
+            </div>
+
+            <div class="horizon-row-card active" data-source="direct">
+              <div>
+                <div class="horizon-row-title">Напрямую из раздачи</div>
+                <div class="horizon-row-sub">Для вашего региона обычно нормально</div>
+              </div>
+              <div>
+                <span class="horizon-row-badge-free" data-i18n="badgeFree">Бесплатно</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Details Card -->
+          <div class="horizon-pane-body">
+            <div class="horizon-details-card">
+              <span style="font-size: 0.8rem; color: var(--sw-text-dim);">Выбрано</span>
+              <h4 id="sourceDetailTitle">Напрямую из раздачи</h4>
+
+              <div class="horizon-stream-box">
+                <span class="stream-node" id="sourceNodeLeft">Консоль</span>
+                <span class="stream-line" id="sourceStreamText">торрент P2P</span>
+                <span class="stream-node" id="sourceNodeRight">Раздача</span>
+              </div>
+
+              <p id="sourceDetailDesc">
+                Свич входит в раздачу напрямую и качает файлы сам. Ваш IP-адрес видят все участники раздачи. В России, Украине и остальных странах СНГ на это практически не реагируют. В Германии и Австрии провайдер может прислать претензию, иногда со счётом. Настройка не нужна.
               </p>
-              <ul class="mode-points" id="modeCardPoints">
-                <li>Работает автономно без стороннего оборудования.</li>
-                <li>IP-адрес виден другим участникам раздачи (в странах СНГ это стандартная практика, в ЕС рекомендуется Debrid).</li>
-                <li>Скорость загрузки зависит от количества доступных сидов и качества сигнала Wi-Fi.</li>
-              </ul>
+            </div>
+
+            <div class="horizon-screenshot-wrap">
+              <img src="./assets/images/guide_download_mode.jpg" alt="Выбор источника" class="zoomable-screen">
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Web Companion -->
-    <section class="section" id="web-companion">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="wcHeading">Веб-компаньон: удалённое управление</h2>
-          <p data-i18n="wcSubheading">Встроенный HTTP-сервер pipensx позволяет работать с очередью и каталогом со смартфона или компьютера через обычный браузер.</p>
+      <!-- ==================================================================
+           SCREEN: 4. WEB COMPANION (NETWORK)
+           ================================================================== -->
+      <section class="horizon-screen" id="screen-network">
+        <div class="horizon-split-layout">
+          <div class="horizon-sidebar">
+            <div class="horizon-sidebar-btn">Общие</div>
+            <div class="horizon-sidebar-btn">Загрузки</div>
+            <div class="horizon-sidebar-btn">Источник</div>
+            <div class="horizon-sidebar-btn active">Сеть</div>
+            <div class="horizon-sidebar-btn">Каталог</div>
+            <div class="horizon-sidebar-btn">Хранилище</div>
+            <div class="horizon-sidebar-btn">Система</div>
+          </div>
+
+          <div class="horizon-pane-body">
+            <h2 class="horizon-section-title" data-i18n="wcHeading">Настройки: Сеть и Веб-компаньон</h2>
+
+            <div class="horizon-list-group">
+              <div class="horizon-row-card">
+                <span class="horizon-row-title" data-i18n="wcStatusLabel">Веб-компаньон</span>
+                <span style="color: var(--sw-cyan); font-weight: 600;" data-i18n="wcStatusVal">Вкл.</span>
+              </div>
+
+              <div class="horizon-row-card active">
+                <div>
+                  <span class="horizon-row-title" data-i18n="wcAddressLabel">Адрес</span>
+                </div>
+                <div>
+                  <span style="color: var(--sw-cyan); font-family: var(--sw-font-mono);">http://192.168.1.143:8080</span>
+                </div>
+              </div>
+
+              <div class="horizon-row-card">
+                <span class="horizon-row-title" data-i18n="wcPinLabel">PIN-код</span>
+                <span style="color: var(--sw-cyan);">••••</span>
+              </div>
+
+              <div class="horizon-row-card">
+                <span class="horizon-row-title" data-i18n="wcProxyLabel">Прокси</span>
+                <span style="color: var(--sw-cyan);" data-i18n="wcProxyVal">Прямое подключение</span>
+              </div>
+            </div>
+
+            <div class="horizon-screenshot-wrap">
+              <img src="./assets/images/guide_web_companion.jpg" alt="Веб-компаньон" class="zoomable-screen">
+            </div>
+
+            <p style="font-size: 0.88rem; color: var(--sw-text-muted);" data-i18n="wcHint">
+              Нажмите кнопку Минус (-) на консоли в любой момент, чтобы вывести QR-код со ссылкой на экран.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div class="web-companion-grid">
-          <div class="wc-instructions">
-            <ol class="ordered-steps">
-              <li>
-                <h4 data-i18n="wc1Title">Вызов QR-кода на консоли</h4>
-                <p data-i18n="wc1Desc">Находясь в любом разделе pipensx, нажмите клавишу - (Минус). На экране отобразится QR-код и локальный IP-адрес интерфейса.</p>
-              </li>
-              <li>
-                <h4 data-i18n="wc2Title">Подключение с устройства</h4>
-                <p data-i18n="wc2Desc">Убедитесь, что телефон или ПК подключён к той же Wi-Fi сети. Отсканируйте QR-код камерой или введите адрес вручную в браузере (например, http://192.168.1.143:8080).</p>
-              </li>
-              <li>
-                <h4 data-i18n="wc3Title">Управление и отправка торрентов</h4>
-                <p data-i18n="wc3Desc">В веб-интерфейсе доступен поиск по каталогу, мониторинг скорости, пауза и отправка .torrent файлов или magnet-ссылок напрямую на Switch.</p>
-              </li>
-            </ol>
-            <div class="path-copy-box">
-              <span data-i18n="wcPortNote">Порт по умолчанию: 8080 (защита PIN-кодом настраивается в меню «Сеть»)</span>
+      <!-- ==================================================================
+           SCREEN: 5. STORAGE
+           ================================================================== -->
+      <section class="horizon-screen" id="screen-storage">
+        <div class="horizon-split-layout">
+          <div class="horizon-sidebar">
+            <div class="horizon-sidebar-btn">Общие</div>
+            <div class="horizon-sidebar-btn">Загрузки</div>
+            <div class="horizon-sidebar-btn">Источник</div>
+            <div class="horizon-sidebar-btn">Сеть</div>
+            <div class="horizon-sidebar-btn">Каталог</div>
+            <div class="horizon-sidebar-btn active">Хранилище</div>
+            <div class="horizon-sidebar-btn">Система</div>
+          </div>
+
+          <div class="horizon-pane-body">
+            <h2 class="horizon-section-title" data-i18n="storageHeading">Настройки: Хранилище</h2>
+            <div style="font-size: 0.92rem; color: var(--sw-text-muted); margin-bottom: 8px;" data-i18n="storageFreeText">SD-карта: 65 GB свободно</div>
+
+            <div class="horizon-list-group">
+              <div class="horizon-row-card active">
+                <span class="horizon-row-title" data-i18n="storageCleanDownloads">Удалить файлы завершённых загрузок</span>
+                <span style="color: var(--sw-cyan);" data-i18n="storageNothing">Нечего освобождать</span>
+              </div>
+
+              <div class="horizon-row-card">
+                <span class="horizon-row-title" data-i18n="storageCleanImages">Очистить кэш изображений</span>
+                <span style="color: var(--sw-cyan);">Освободить 99.33 MB</span>
+              </div>
+
+              <div class="horizon-row-card">
+                <span class="horizon-row-title" data-i18n="storageCleanMeta">Очистить метаданные торрентов</span>
+                <span style="color: var(--sw-cyan);" data-i18n="storageNothing">Нечего освобождать</span>
+              </div>
+            </div>
+
+            <div class="horizon-screenshot-wrap">
+              <img src="./assets/images/guide_storage.jpg" alt="Хранилище" class="zoomable-screen">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN: 6. FAQ & CONTROLS
+           ================================================================== -->
+      <section class="horizon-screen" id="screen-faq">
+        <div class="horizon-pane-body" style="width: 100%; max-width: 980px; margin: 0 auto;">
+          <h2 class="horizon-section-title" data-i18n="controlsHeading">Помощь и Управление</h2>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
+            <div class="horizon-details-card">
+              <h4 data-i18n="cardMainTitle">Главное</h4>
+              <p data-i18n="cardMainDesc">Вращающаяся подборка популярных и новых игр и портов. Кнопка А открывает карточку.</p>
+            </div>
+            <div class="horizon-details-card">
+              <h4 data-i18n="cardLrTitle">L / R</h4>
+              <p data-i18n="cardLrDesc">Плечевые кнопки переключают вкладки верхнего меню.</p>
+            </div>
+            <div class="horizon-details-card">
+              <h4 data-i18n="cardGamesTitle">Игры и Порты</h4>
+              <p data-i18n="cardGamesDesc">Сетка из шести колонок. Кнопка А открывает страницу игры.</p>
+            </div>
+            <div class="horizon-details-card">
+              <h4 data-i18n="cardYzrTitle">Y и ZR</h4>
+              <p data-i18n="cardYzrDesc">Кнопка Y открывает глобальный поиск. Кнопка ZR добавляет или удаляет тайтл из избранного.</p>
+            </div>
+            <div class="horizon-details-card">
+              <h4 data-i18n="cardMinusTitle">Минус (-)</h4>
+              <p data-i18n="cardMinusDesc">Показывает полноэкранный QR-код веб-компаньона.</p>
+            </div>
+            <div class="horizon-details-card">
+              <h4 data-i18n="cardPlusTitle">Плюс (+)</h4>
+              <p data-i18n="cardPlusDesc">Безопасный выход из pipensx с сохранением состояния очереди.</p>
             </div>
           </div>
 
-          <div class="wc-screenshot">
-            <figure class="screenshot-frame">
-              <img src="./assets/images/guide_web_companion.jpg" alt="Настройки сети" class="zoomable-img" data-caption="Меню Настройки -> Сеть: статус веб-компаньона и QR-код">
-              <figcaption data-i18n="wcCaption">Настройки сети и адрес веб-компаньона</figcaption>
-            </figure>
+          <div class="horizon-screenshot-wrap" style="margin-top: 10px;">
+            <img src="./assets/images/guide_controls_help.jpg" alt="Помощь" class="zoomable-screen">
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 3. Bottom Horizon Controller Prompt Bar -->
+    <footer class="horizon-bottom-bar">
+      <!-- Left Info -->
+      <div class="horizon-bottom-left">
+        <!-- Joy-Con Grip Icon -->
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <rect x="4" y="4" width="6" height="16" rx="3" ry="3"/>
+          <rect x="14" y="4" width="6" height="16" rx="3" ry="3"/>
+          <circle cx="7" cy="8" r="1.5" fill="#282a2d"/>
+          <circle cx="17" cy="16" r="1.5" fill="#282a2d"/>
+        </svg>
+
+        <div class="horizon-storage-indicator">
+          <div class="horizon-meter-bar"><div class="horizon-meter-fill"></div></div>
+          <span>SD: 65 GB</span>
+        </div>
+      </div>
+
+      <!-- Right Controller Key Prompts -->
+      <div class="horizon-bottom-right">
+        <!-- Home State Buttons -->
+        <div id="promptsHome" style="display: flex; gap: 16px;">
+          <a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" class="horizon-btn-prompt">
+            <span class="circle-cap">Y</span>
+            <span data-i18n="btnDownloadNro">Скачать .NRO</span>
+          </a>
+          <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" class="horizon-btn-prompt">
+            <span class="circle-cap">+</span>
+            <span data-i18n="btnGithub">GitHub</span>
+          </a>
+          <div class="horizon-btn-prompt" id="btnActionLaunch">
+            <span class="circle-cap">A</span>
+            <span data-i18n="btnLaunch">Запустить</span>
+          </div>
+        </div>
+
+        <!-- Sub-Screen State Buttons -->
+        <div id="promptsSub" style="display: none; gap: 16px;">
+          <div class="horizon-btn-prompt" id="btnActionQr">
+            <span class="circle-cap">−</span>
+            <span data-i18n="btnWebQr">Веб QR</span>
+          </div>
+          <div class="horizon-btn-prompt" id="btnActionBack">
+            <span class="circle-cap">B</span>
+            <span data-i18n="btnBackHome">Главный экран</span>
+          </div>
+          <div class="horizon-btn-prompt">
+            <span class="circle-cap">A</span>
+            <span data-i18n="btnSelect">Выбрать</span>
           </div>
         </div>
       </div>
-    </section>
+    </footer>
 
-    <!-- Application Features & Storage -->
-    <section class="section section-bordered">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="showcaseHeading">Обзор интерфейса и структуры данных</h2>
-          <p data-i18n="showcaseSubheading">Основные экраны приложения: каталог, детальная карточка релиза, статус очередей и управление местом на карте памяти.</p>
+  </div>
+
+  <!-- QR Code Modal (Web companion & logs) -->
+  <div class="horizon-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR Код">
+    <div class="horizon-modal-backdrop" id="qrModalBackdrop"></div>
+    <div class="horizon-modal-dialog">
+      <div class="horizon-modal-box">
+        <button type="button" class="horizon-modal-close" id="qrModalClose">✕</button>
+        <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--sw-cyan);" data-i18n="tile4Title">Веб-компаньон</h4>
+        <div style="background: #ffffff; padding: 18px; border-radius: 6px; display: inline-block;">
+          <!-- SVG QR Code Illustration -->
+          <svg viewBox="0 0 100 100" width="180" height="180" fill="#000000">
+            <rect width="100" height="100" fill="#ffffff"/>
+            <!-- Corner 1 -->
+            <rect x="10" y="10" width="25" height="25" fill="#000000"/>
+            <rect x="14" y="14" width="17" height="17" fill="#ffffff"/>
+            <rect x="18" y="18" width="9" height="9" fill="#000000"/>
+            <!-- Corner 2 -->
+            <rect x="65" y="10" width="25" height="25" fill="#000000"/>
+            <rect x="69" y="14" width="17" height="17" fill="#ffffff"/>
+            <rect x="73" y="18" width="9" height="9" fill="#000000"/>
+            <!-- Corner 3 -->
+            <rect x="10" y="65" width="25" height="25" fill="#000000"/>
+            <rect x="14" y="69" width="17" height="17" fill="#ffffff"/>
+            <rect x="18" y="73" width="9" height="9" fill="#000000"/>
+            <!-- Data pattern -->
+            <rect x="42" y="12" width="6" height="6"/>
+            <rect x="52" y="18" width="6" height="6"/>
+            <rect x="42" y="32" width="6" height="6"/>
+            <rect x="52" y="42" width="6" height="6"/>
+            <rect x="22" y="45" width="6" height="6"/>
+            <rect x="32" y="52" width="6" height="6"/>
+            <rect x="65" y="45" width="6" height="6"/>
+            <rect x="75" y="55" width="6" height="6"/>
+            <rect x="45" y="65" width="6" height="6"/>
+            <rect x="55" y="75" width="6" height="6"/>
+            <rect x="70" y="70" width="8" height="8"/>
+            <rect x="82" y="82" width="8" height="8"/>
+          </svg>
         </div>
-
-        <div class="features-showcase-grid">
-          <figure class="showcase-card">
-            <div class="showcase-img-wrap">
-              <img src="./assets/images/game_details.jpg" alt="Карточка игры" class="zoomable-img" data-caption="Карточка игры: описание, состав релиза, выбор обновлений и DLC">
-            </div>
-            <figcaption>
-              <h4 data-i18n="sc1Title">Карточка игры и выбор компонентов</h4>
-              <p data-i18n="sc1Desc">Позволяет отмечать отдельные дополнения и патчи для избирательной установки без скачивания лишних файлов.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-card">
-            <div class="showcase-img-wrap">
-              <img src="./assets/images/downloads_queue.jpg" alt="Очередь загрузок" class="zoomable-img" data-caption="Экран очереди: прогресс скачивания, скорость и статус потоковой установки">
-            </div>
-            <figcaption>
-              <h4 data-i18n="sc2Title">Очередь и статус установки</h4>
-              <p data-i18n="sc2Desc">Отображает текущую скорость, график передачи данных, число пиров и статус sequential streaming установки пакета.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-card">
-            <div class="showcase-img-wrap">
-              <img src="./assets/images/guide_storage.jpg" alt="Хранилище" class="zoomable-img" data-caption="Настройки -> Хранилище: детальная разбивка занятого места и функции очистки">
-            </div>
-            <figcaption>
-              <h4 data-i18n="sc3Title">Управление хранилищем</h4>
-              <p data-i18n="sc3Desc">Отображает распределение занятого пространства и позволяет в один клик удалить завершённые инсталляторы или очистить кэш.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-card">
-            <div class="showcase-img-wrap">
-              <img src="./assets/images/guide_controls_help.jpg" alt="Помощь" class="zoomable-img" data-caption="Раздел Помощь: назначение клавиш и отправка логов через QR-код">
-            </div>
-            <figcaption>
-              <h4 data-i18n="sc4Title">Справка и диагностика</h4>
-              <p data-i18n="sc4Desc">Встроенная шпаргалка по управлению и инструмент генерации QR-кодов с логами для отправки разработчикам при сбоях.</p>
-            </figcaption>
-          </figure>
-        </div>
+        <p style="font-family: var(--sw-font-mono); font-size: 0.95rem; color: var(--sw-cyan);">http://192.168.1.143:8080</p>
+        <p style="font-size: 0.85rem; color: var(--sw-text-muted); text-align: center;" data-i18n="wcHint">
+          Отсканируйте камерой смартфона в одной Wi-Fi сети для перехода в веб-интерфейс.
+        </p>
       </div>
-    </section>
-
-    <!-- Controls Cheatsheet -->
-    <section class="section" id="controls">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="controlsHeading">Схема управления</h2>
-          <p data-i18n="controlsSubheading">Назначение аппаратных клавиш Nintendo Switch в интерфейсе pipensx.</p>
-        </div>
-
-        <div class="controls-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="colButton">Кнопка</th>
-                <th scope="col" data-i18n="colAction">Действие</th>
-                <th scope="col" data-i18n="colContext">Контекст</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><kbd>L</kbd> / <kbd>R</kbd></td>
-                <td data-i18n="c1Action">Переключение основных вкладок</td>
-                <td data-i18n="c1Context">Верхняя панель навигации (Каталог, Очередь, Настройки, Помощь)</td>
-              </tr>
-              <tr>
-                <td><kbd>Y</kbd></td>
-                <td data-i18n="c2Action">Поиск по каталогу</td>
-                <td data-i18n="c2Context">Открывает клавиатуру для поиска по названию игры или порта</td>
-              </tr>
-              <tr>
-                <td><kbd>ZR</kbd></td>
-                <td data-i18n="c3Action">Добавить / убрать из Избранного</td>
-                <td data-i18n="c3Context">В списке игр или на карточке конкретного тайтла</td>
-              </tr>
-              <tr>
-                <td><kbd>A</kbd></td>
-                <td data-i18n="c4Action">Подтверждение / Открыть карточку</td>
-                <td data-i18n="c4Context">Выбор элемента в меню или списке</td>
-              </tr>
-              <tr>
-                <td><kbd>B</kbd></td>
-                <td data-i18n="c5Action">Назад / Закрыть диалог</td>
-                <td data-i18n="c5Context">Возврат на предыдущий экран</td>
-              </tr>
-              <tr>
-                <td><kbd>- (Минус)</kbd></td>
-                <td data-i18n="c6Action">QR-код веб-компаньона</td>
-                <td data-i18n="c6Context">Отображение экрана быстрого подключения смартфона</td>
-              </tr>
-              <tr>
-                <td><kbd>+ (Плюс)</kbd></td>
-                <td data-i18n="c7Action">Выход из программы</td>
-                <td data-i18n="c7Context">Корректная остановка фоновых потоков и сохранение очереди</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section-bordered" id="faq">
-      <div class="container">
-        <div class="section-heading">
-          <h2 data-i18n="faqHeading">Часто задаваемые вопросы</h2>
-          <p data-i18n="faqSubheading">Решение технических сложностей при запуске и загрузке.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span data-i18n="faq1Q">Приложение закрывается с ошибкой нехватки памяти или сообщает об Applet Mode</span>
-            </summary>
-            <div class="faq-body">
-              <p data-i18n="faq1A1">Homebrew Menu было открыто через ярлык Галереи (Альбом). В этом режиме Horizon OS выделяет приложению строгий лимит памяти (около 32-40 МБ), которого недостаточно для декодирования торрент-пакетов и распаковки.</p>
-              <p data-i18n="faq1A2">Решение: зажмите кнопку R и запустите любую установленную игру с главного экрана Switch. Запустится hbmenu в режиме Title Override с доступом ко всей свободной оперативной памяти.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span data-i18n="faq2Q">Где на SD-карте сохраняются очереди, кэш и логи?</span>
-            </summary>
-            <div class="faq-body">
-              <p data-i18n="faq2A">Все рабочие данные изолированы в папке SD:/switch/pipensx/:</p>
-              <ul>
-                <li><code>queue.bencode</code></li>
-                <li><code>downloads/</code></li>
-                <li><code>catalog/</code></li>
-                <li><code>pipensx.log</code></li>
-              </ul>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span data-i18n="faq3Q">Скорость загрузки равна 0 КБ/с или поиск пиров не завершается</span>
-            </summary>
-            <div class="faq-body">
-              <p data-i18n="faq3A1">1. Убедитесь в стабильности сигнала Wi-Fi в системных настройках Switch.</p>
-              <p data-i18n="faq3A2">2. Некоторые домашние роутеры и интернет-провайдеры блокируют DHT/P2P трафик. В этом случае переключите источник в pipensx на локальный TorrServer или настройте Debrid-провайдера (Real-Debrid / TorBox), где скачивание происходит по стандартному HTTPS-порту.</p>
-              <p data-i18n="faq3A3">3. В разделе «Сеть» можно указать адрес персонального SOCKS5 или HTTP прокси-сервера.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span data-i18n="faq4Q">Содержит ли приложение пиратские ключи или базы игр?</span>
-            </summary>
-            <div class="faq-body">
-              <p data-i18n="faq4A">Нет. pipensx не распространяет ключи Nintendo, прошивки, игровые архивы или закрытые базы. Это клиентское программное обеспечение с открытым исходным кодом под лицензией GPL-3.0 для взаимодействия с легальными torrent-ресурсами и домашними серверами.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр скриншота">
-    <div class="lightbox-overlay" id="lightboxBackdrop"></div>
-    <div class="lightbox-dialog">
-      <button class="lightbox-close-btn" id="lightboxClose" aria-label="Закрыть" data-i18n="lightboxClose">Закрыть ✕</button>
-      <div class="lightbox-viewport">
-        <img src="" alt="" id="lightboxImg">
-      </div>
-      <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-layout">
-      <div class="footer-info">
-        <div class="footer-title">pipensx</div>
-        <p data-i18n="footerDesc">Нативный BitTorrent-клиент и менеджер установки для Nintendo Switch homebrew.</p>
-        <p class="footer-meta" data-i18n="footerMeta">Лицензия GPL-3.0 • Разработка: i3sey</p>
-      </div>
-      <div class="footer-links-col">
-        <span class="footer-col-title" data-i18n="footerColTitle">Ресурсы</span>
-        <ul>
-          <li><a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" data-i18n="footerGhSource">Исходный код на GitHub</a></li>
-          <li><a href="https://github.com/i3sey/pipensx/releases" target="_blank" rel="noopener" data-i18n="footerGhReleases">Страница релизов (.nro)</a></li>
-          <li><a href="https://github.com/i3sey/pipensx/issues" target="_blank" rel="noopener" data-i18n="footerGhIssues">Отслеживание ошибок</a></li>
-        </ul>
+  <!-- Fullscreen Image Zoom Modal -->
+  <div class="horizon-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Скриншот">
+    <div class="horizon-modal-backdrop" id="imgModalBackdrop"></div>
+    <div class="horizon-modal-dialog">
+      <button type="button" class="horizon-modal-close" id="imgModalClose">Закрыть ✕</button>
+      <div style="border-radius: 6px; overflow: hidden; border: 2px solid var(--sw-border); max-width: 88vw; max-height: 82vh;">
+        <img src="" alt="" id="modalImageEl" style="max-width: 88vw; max-height: 82vh; object-fit: contain; display: block;">
       </div>
     </div>
-  </footer>
+  </div>
 
   <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/switch-ui.js"></script>
-  <script src="./assets/js/app.js"></script>
 </body>
 </html>

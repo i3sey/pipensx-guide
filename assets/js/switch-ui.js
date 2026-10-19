@@ -1,207 +1,339 @@
 // ==========================================================================
-// pipensx - Switch Horizon OS Interactive Logic
-// Exact Switch UI Navigation, Sound effects, Keyboard & Gamepad Support
+// pipensx - Nintendo Switch Horizon OS Native Logic
 // ==========================================================================
 
-const switchData = {
+let currentLang = 'ru';
+let activeScreen = 'home';
+let activeTileId = 'tile-overview';
+let activeSourceKey = 'direct';
+
+const tilesMetadata = {
+  'tile-overview': {
+    screenId: 'screen-overview',
+    titleKey: 'tile1Title',
+    subtitleKey: 'tile1Subtitle'
+  },
+  'tile-install': {
+    screenId: 'screen-install',
+    titleKey: 'tile2Title',
+    subtitleKey: 'tile2Subtitle'
+  },
+  'tile-sources': {
+    screenId: 'screen-sources',
+    titleKey: 'tile3Title',
+    subtitleKey: 'tile3Subtitle'
+  },
+  'tile-network': {
+    screenId: 'screen-network',
+    titleKey: 'tile4Title',
+    subtitleKey: 'tile4Subtitle'
+  },
+  'tile-storage': {
+    screenId: 'screen-storage',
+    titleKey: 'tile5Title',
+    subtitleKey: 'tile5Subtitle'
+  },
+  'tile-faq': {
+    screenId: 'screen-faq',
+    titleKey: 'tile6Title',
+    subtitleKey: 'tile6Subtitle'
+  }
+};
+
+const sourcesData = {
   ru: {
-    tabs: {
-      install: 'Установка',
-      sources: 'Как качать',
-      network: 'Веб-сеть',
-      storage: 'Хранилище',
-      help: 'Помощь'
+    direct: {
+      title: 'Напрямую из раздачи',
+      desc: 'Свич входит в раздачу напрямую и качает файлы сам. Ваш IP-адрес видят все участники раздачи. В России, Украине и остальных странах СНГ на это практически не реагируют. В Германии и Австрии провайдер может прислать претензию, иногда со счётом. Настройка не нужна.',
+      nodeLeft: 'Консоль',
+      stream: 'торрент P2P',
+      nodeRight: 'Раздача'
     },
-    sources: {
-      torrserver: {
-        title: 'Свой TorrServer',
-        badge: 'Бесплатно',
-        badgeType: 'free',
-        desc: 'Консоль подключается к вашему локальному серверу TorrServer по HTTP и принимает стриминговый поток, снижая нагрузку на процессор и Wi-Fi модуль Switch.',
-        nodeLeft: 'Консоль',
-        stream: 'HTTP стрим (LAN)',
-        nodeRight: 'TorrServer'
-      },
-      realdebrid: {
-        title: 'Real-Debrid',
-        badge: 'Платно',
-        badgeType: 'paid',
-        desc: 'Высокоскоростное облачное скачивание через HTTPS/CDN. Раздачи кэшируются на серверах провайдера, обеспечивая максимальную скорость интернет-канала.',
-        nodeLeft: 'Консоль',
-        stream: 'HTTPS CDN',
-        nodeRight: 'Real-Debrid'
-      },
-      alldebrid: {
-        title: 'AllDebrid',
-        badge: 'Платно',
-        badgeType: 'paid',
-        desc: 'Популярный дебрид-провайдер с поддержкой шифрования трафика и мгновенного кэша для популярных релизов.',
-        nodeLeft: 'Консоль',
-        stream: 'HTTPS CDN',
-        nodeRight: 'AllDebrid'
-      },
-      torbox: {
-        title: 'TorBox',
-        badge: 'Платно',
-        badgeType: 'paid',
-        desc: 'Специализированный облачный сервис загрузки торрентов с возможностью стриминга напрямую на игровые консоли.',
-        nodeLeft: 'Консоль',
-        stream: 'HTTPS CDN',
-        nodeRight: 'TorBox'
-      },
-      direct: {
-        title: 'Напрямую из раздачи',
-        sub: 'Для вашего региона обычно нормально',
-        badge: 'Бесплатно',
-        badgeType: 'free',
-        desc: 'Свич входит в раздачу напрямую и качает файлы сам. Ваш IP-адрес видят все участники раздачи. В России, Украине и остальных странах СНГ на это практически не реагируют. В Германии и Австрии провайдер может прислать претензию, иногда со счётом. Настройка не нужна.',
-        nodeLeft: 'Консоль',
-        stream: 'торрент P2P',
-        nodeRight: 'Раздача'
-      }
+    torrserver: {
+      title: 'Свой TorrServer',
+      desc: 'Консоль подключается к вашему локальному серверу TorrServer по HTTP и принимает стриминговый поток, снижая нагрузку на процессор и Wi-Fi модуль Switch.',
+      nodeLeft: 'Консоль',
+      stream: 'HTTP стрим (LAN)',
+      nodeRight: 'TorrServer'
+    },
+    realdebrid: {
+      title: 'Real-Debrid',
+      desc: 'Высокоскоростное облачное скачивание через HTTPS/CDN. Раздачи кэшируются на серверах провайдера, обеспечивая максимальную скорость интернет-канала.',
+      nodeLeft: 'Консоль',
+      stream: 'HTTPS CDN',
+      nodeRight: 'Real-Debrid'
+    },
+    alldebrid: {
+      title: 'AllDebrid',
+      desc: 'Популярный дебрид-провайдер с поддержкой шифрования трафика и мгновенного кэша для популярных релизов.',
+      nodeLeft: 'Консоль',
+      stream: 'HTTPS CDN',
+      nodeRight: 'AllDebrid'
+    },
+    torbox: {
+      title: 'TorBox',
+      desc: 'Специализированный облачный сервис загрузки торрентов с возможностью стриминга напрямую на игровые консоли.',
+      nodeLeft: 'Консоль',
+      stream: 'HTTPS CDN',
+      nodeRight: 'TorBox'
     }
   },
   en: {
-    tabs: {
-      install: 'Install',
-      sources: 'Download Mode',
-      network: 'Web Network',
-      storage: 'Storage',
-      help: 'Help'
+    direct: {
+      title: 'Direct from Swarm',
+      desc: 'Switch joins the swarm directly via DHT/PEX and fetches pieces. Your IP is visible to peers. Completely free and zero configuration required.',
+      nodeLeft: 'Console',
+      stream: 'torrent P2P',
+      nodeRight: 'Swarm Peers'
     },
-    sources: {
-      torrserver: {
-        title: 'Local TorrServer',
-        badge: 'Free',
-        badgeType: 'free',
-        desc: 'The console connects to your home TorrServer instance over HTTP, offloading BitTorrent piece processing from the Switch.',
-        nodeLeft: 'Console',
-        stream: 'HTTP stream (LAN)',
-        nodeRight: 'TorrServer'
-      },
-      realdebrid: {
-        title: 'Real-Debrid',
-        badge: 'Paid',
-        badgeType: 'paid',
-        desc: 'High-speed cloud downloads through HTTPS/CDN. Content is cached on provider servers, saturating your internet connection.',
-        nodeLeft: 'Console',
-        stream: 'HTTPS CDN',
-        nodeRight: 'Real-Debrid'
-      },
-      alldebrid: {
-        title: 'AllDebrid',
-        badge: 'Paid',
-        badgeType: 'paid',
-        desc: 'Encrypted cloud torrent fetcher providing instant cached access to popular titles.',
-        nodeLeft: 'Console',
-        stream: 'HTTPS CDN',
-        nodeRight: 'AllDebrid'
-      },
-      torbox: {
-        title: 'TorBox',
-        badge: 'Paid',
-        badgeType: 'paid',
-        desc: 'Specialized cloud seedbox service optimized for media streaming directly to homebrew devices.',
-        nodeLeft: 'Console',
-        stream: 'HTTPS CDN',
-        nodeRight: 'TorBox'
-      },
-      direct: {
-        title: 'Direct from Swarm',
-        sub: 'Recommended for CIS / Unrestricted regions',
-        badge: 'Free',
-        badgeType: 'free',
-        desc: 'Switch joins the swarm directly via DHT/PEX and fetches pieces. Your IP is visible to peers. Completely free and zero configuration required.',
-        nodeLeft: 'Console',
-        stream: 'torrent P2P',
-        nodeRight: 'Swarm Peers'
-      }
+    torrserver: {
+      title: 'Local TorrServer',
+      desc: 'The console connects to your home TorrServer instance over HTTP, offloading BitTorrent piece processing from the Switch.',
+      nodeLeft: 'Console',
+      stream: 'HTTP stream (LAN)',
+      nodeRight: 'TorrServer'
+    },
+    realdebrid: {
+      title: 'Real-Debrid',
+      desc: 'High-speed cloud downloads through HTTPS/CDN. Content is cached on provider servers, saturating your internet connection.',
+      nodeLeft: 'Console',
+      stream: 'HTTPS CDN',
+      nodeRight: 'Real-Debrid'
+    },
+    alldebrid: {
+      title: 'AllDebrid',
+      desc: 'Encrypted cloud torrent fetcher providing instant cached access to popular titles.',
+      nodeLeft: 'Console',
+      stream: 'HTTPS CDN',
+      nodeRight: 'AllDebrid'
+    },
+    torbox: {
+      title: 'TorBox',
+      desc: 'Specialized cloud seedbox service optimized for media streaming directly to homebrew devices.',
+      nodeLeft: 'Console',
+      stream: 'HTTPS CDN',
+      nodeRight: 'TorBox'
     }
   }
 };
 
-let activeSwitchTab = 'sources';
-let activeSourceKey = 'direct';
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initI18n();
+  initClock();
+  initCarousel();
+  initScreenNavigation();
+  initSourcesList();
+  initModals();
+});
 
-function initSwitchUI() {
-  const switchShell = document.getElementById('switchUiShell');
-  if (!switchShell) return;
+/* --------------------------------------------------------------------------
+   1. Theme Management (Basic Black / Basic White)
+   -------------------------------------------------------------------------- */
+function initTheme() {
+  const savedTheme = localStorage.getItem('pipensx_theme') || 'dark';
+  setTheme(savedTheme);
 
-  // View mode switcher: Switch UI vs Web Document
-  const viewBtns = document.querySelectorAll('.switch-view-btn');
-  const webGuideSections = document.querySelectorAll('main > section:not(.switch-container-section)');
+  const themeToggle = document.getElementById('themeToggleBtn');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const active = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = active === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      localStorage.setItem('pipensx_theme', next);
+    });
+  }
+}
 
-  viewBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-view');
-      viewBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const themeLabel = document.getElementById('themeLabel');
+  if (themeLabel) {
+    themeLabel.textContent = theme === 'dark' ? i18n[currentLang].themeNameDark : i18n[currentLang].themeNameLight;
+  }
+}
 
-      if (mode === 'switch') {
-        switchShell.style.display = 'flex';
-        webGuideSections.forEach(s => s.style.display = 'none');
-      } else {
-        switchShell.style.display = 'none';
-        webGuideSections.forEach(s => s.style.display = '');
+/* --------------------------------------------------------------------------
+   2. Internationalization (RU / EN)
+   -------------------------------------------------------------------------- */
+function initI18n() {
+  const savedLang = localStorage.getItem('pipensx_lang') || 'ru';
+  setLanguage(savedLang);
+
+  const langBtn = document.getElementById('langToggleBtn');
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      const nextLang = currentLang === 'ru' ? 'en' : 'ru';
+      setLanguage(nextLang);
+      localStorage.setItem('pipensx_lang', nextLang);
+    });
+  }
+}
+
+function setLanguage(lang) {
+  if (!i18n[lang]) return;
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  const langLabel = document.getElementById('langLabel');
+  if (langLabel) {
+    langLabel.textContent = lang.toUpperCase();
+  }
+
+  // Update data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang][key]) {
+      el.textContent = i18n[lang][key];
+    }
+  });
+
+  // Update theme label text
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  const themeLabel = document.getElementById('themeLabel');
+  if (themeLabel) {
+    themeLabel.textContent = currentTheme === 'dark' ? i18n[currentLang].themeNameDark : i18n[currentLang].themeNameLight;
+  }
+
+  // Update carousel active title
+  updateCarouselLabel();
+
+  // Update download sources detail
+  renderSourceDetails(activeSourceKey);
+}
+
+/* --------------------------------------------------------------------------
+   3. Clock
+   -------------------------------------------------------------------------- */
+function initClock() {
+  function updateTime() {
+    const clockEl = document.getElementById('horizonClock');
+    if (!clockEl) return;
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    clockEl.textContent = `${h}:${m}`;
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+}
+
+/* --------------------------------------------------------------------------
+   4. Carousel Logic
+   -------------------------------------------------------------------------- */
+function initCarousel() {
+  const tiles = document.querySelectorAll('.horizon-game-tile');
+  tiles.forEach(tile => {
+    tile.addEventListener('click', () => {
+      tiles.forEach(t => t.classList.remove('active'));
+      tile.classList.add('active');
+      activeTileId = tile.id;
+      updateCarouselLabel();
+
+      // Scroll tile into center view
+      tile.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+
+    // Double click or enter directly opens screen
+    tile.addEventListener('dblclick', () => {
+      const targetScreen = tilesMetadata[tile.id].screenId;
+      showScreen(targetScreen);
+    });
+  });
+
+  updateCarouselLabel();
+}
+
+function updateCarouselLabel() {
+  const titleEl = document.getElementById('activeTileTitle');
+  const subEl = document.getElementById('activeTileSubtitle');
+  const meta = tilesMetadata[activeTileId];
+
+  if (meta && titleEl && subEl) {
+    titleEl.textContent = i18n[currentLang][meta.titleKey];
+    subEl.textContent = i18n[currentLang][meta.subtitleKey];
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Screen Navigation
+   -------------------------------------------------------------------------- */
+function initScreenNavigation() {
+  // Bottom launch button
+  const launchBtn = document.getElementById('btnActionLaunch');
+  if (launchBtn) {
+    launchBtn.addEventListener('click', () => {
+      if (activeScreen === 'home') {
+        const targetScreen = tilesMetadata[activeTileId].screenId;
+        showScreen(targetScreen);
+      }
+    });
+  }
+
+  // Bottom back button
+  const backBtn = document.getElementById('btnActionBack');
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      showScreen('home');
+    });
+  }
+
+  // Quick Action circle tools on home
+  document.querySelectorAll('.horizon-circle-tool').forEach(tool => {
+    tool.addEventListener('click', () => {
+      const target = tool.getAttribute('data-open-screen');
+      if (target) {
+        showScreen(target);
       }
     });
   });
-
-  // Tab switching in Horizon Top Bar
-  const tabBtns = document.querySelectorAll('.switch-tab-btn');
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tabId = btn.getAttribute('data-switch-tab');
-      selectSwitchTab(tabId);
-    });
-  });
-
-  // Source selection in "Как качать релизы"
-  initSwitchSourceRows();
-
-  // Keyboard navigation (Arrow keys, Enter, Esc)
-  window.addEventListener('keydown', handleSwitchKeydown);
-
-  // Live Switch Clock
-  updateSwitchClock();
-  setInterval(updateSwitchClock, 1000);
 }
 
-function selectSwitchTab(tabId) {
-  activeSwitchTab = tabId;
-  document.querySelectorAll('.switch-tab-btn').forEach(b => {
-    b.classList.toggle('active', b.getAttribute('data-switch-tab') === tabId);
+function showScreen(screenId) {
+  activeScreen = screenId;
+
+  document.querySelectorAll('.horizon-screen').forEach(screen => {
+    screen.classList.toggle('active', screen.id === screenId);
   });
 
-  document.querySelectorAll('.switch-tab-pane').forEach(p => {
-    p.style.display = p.id === `switchPane_${tabId}` ? 'block' : 'none';
-  });
+  // Update Bottom Horizon prompt bar
+  const isHome = screenId === 'home';
+  const homePrompts = document.getElementById('promptsHome');
+  const subPrompts = document.getElementById('promptsSub');
+
+  if (homePrompts && subPrompts) {
+    homePrompts.style.display = isHome ? 'flex' : 'none';
+    subPrompts.style.display = isHome ? 'none' : 'flex';
+  }
 }
 
-function initSwitchSourceRows() {
-  const rows = document.querySelectorAll('.switch-row-item');
-  rows.forEach(row => {
+/* --------------------------------------------------------------------------
+   6. Download Modes List
+   -------------------------------------------------------------------------- */
+function initSourcesList() {
+  const rowItems = document.querySelectorAll('.horizon-row-card');
+  rowItems.forEach(row => {
     row.addEventListener('click', () => {
-      rows.forEach(r => r.classList.remove('active'));
+      rowItems.forEach(r => r.classList.remove('active'));
       row.classList.add('active');
       activeSourceKey = row.getAttribute('data-source');
-      renderSwitchSourceDetails(activeSourceKey);
+      renderSourceDetails(activeSourceKey);
     });
   });
 
-  renderSwitchSourceDetails(activeSourceKey);
+  renderSourceDetails(activeSourceKey);
 }
 
-function renderSwitchSourceDetails(key) {
-  const dict = switchData[currentLang] || switchData.ru;
-  const data = dict.sources[key];
+function renderSourceDetails(key) {
+  const dict = sourcesData[currentLang] || sourcesData.ru;
+  const data = dict[key];
   if (!data) return;
 
-  const titleEl = document.getElementById('switchDetailTitle');
-  const descEl = document.getElementById('switchDetailDesc');
-  const nodeLeft = document.getElementById('switchNodeLeft');
-  const streamText = document.getElementById('switchStreamText');
-  const nodeRight = document.getElementById('switchNodeRight');
+  const titleEl = document.getElementById('sourceDetailTitle');
+  const descEl = document.getElementById('sourceDetailDesc');
+  const nodeLeft = document.getElementById('sourceNodeLeft');
+  const streamText = document.getElementById('sourceStreamText');
+  const nodeRight = document.getElementById('sourceNodeRight');
 
   if (titleEl) titleEl.textContent = data.title;
   if (descEl) descEl.textContent = data.desc;
@@ -210,42 +342,62 @@ function renderSwitchSourceDetails(key) {
   if (nodeRight) nodeRight.textContent = data.nodeRight;
 }
 
-function updateSwitchClock() {
-  const clockEl = document.getElementById('switchClock');
-  if (!clockEl) return;
-  const now = new Date();
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
-  const seconds = String(now.getSeconds()).padStart(2, '0');
-  clockEl.textContent = `${hours}:${minutes}:${seconds}`;
-}
+/* --------------------------------------------------------------------------
+   7. Modals: Web QR & Lightbox
+   -------------------------------------------------------------------------- */
+function initModals() {
+  // Web QR modal trigger
+  const qrBtn = document.getElementById('btnActionQr');
+  const qrModal = document.getElementById('qrModal');
+  const qrClose = document.getElementById('qrModalClose');
+  const qrBackdrop = document.getElementById('qrModalBackdrop');
 
-function handleSwitchKeydown(e) {
-  const switchShell = document.getElementById('switchUiShell');
-  if (!switchShell || switchShell.style.display === 'none') return;
-
-  // Q/E or PageUp/PageDown to switch top tabs
-  if (e.code === 'KeyQ' || e.code === 'PageUp') {
-    switchPrevTab();
-  } else if (e.code === 'KeyE' || e.code === 'PageDown') {
-    switchNextTab();
+  function openQrModal() {
+    if (qrModal) qrModal.classList.add('active');
   }
+
+  function closeQrModal() {
+    if (qrModal) qrModal.classList.remove('active');
+  }
+
+  if (qrBtn) qrBtn.addEventListener('click', openQrModal);
+  if (qrClose) qrClose.addEventListener('click', closeQrModal);
+  if (qrBackdrop) qrBackdrop.addEventListener('click', closeQrModal);
+
+  // Lightbox modal for image zooms
+  const imgModal = document.getElementById('imgModal');
+  const imgModalEl = document.getElementById('modalImageEl');
+  const imgClose = document.getElementById('imgModalClose');
+  const imgBackdrop = document.getElementById('imgModalBackdrop');
+
+  function openImage(src) {
+    if (imgModal && imgModalEl) {
+      imgModalEl.src = src;
+      imgModal.classList.add('active');
+    }
+  }
+
+  function closeImage() {
+    if (imgModal && imgModalEl) {
+      imgModal.classList.remove('active');
+      imgModalEl.src = '';
+    }
+  }
+
+  document.querySelectorAll('.zoomable-screen').forEach(img => {
+    img.addEventListener('click', () => {
+      openImage(img.src);
+    });
+  });
+
+  if (imgClose) imgClose.addEventListener('click', closeImage);
+  if (imgBackdrop) imgBackdrop.addEventListener('click', closeImage);
+
+  // ESC to close
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeQrModal();
+      closeImage();
+    }
+  });
 }
-
-const tabOrder = ['sources', 'install', 'network', 'storage', 'help'];
-
-function switchPrevTab() {
-  const idx = tabOrder.indexOf(activeSwitchTab);
-  const nextIdx = (idx - 1 + tabOrder.length) % tabOrder.length;
-  selectSwitchTab(tabOrder[nextIdx]);
-}
-
-function switchNextTab() {
-  const idx = tabOrder.indexOf(activeSwitchTab);
-  const nextIdx = (idx + 1) % tabOrder.length;
-  selectSwitchTab(tabOrder[nextIdx]);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  initSwitchUI();
-});
