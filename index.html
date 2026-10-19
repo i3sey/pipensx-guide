@@ -3,606 +3,668 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>pipensx — Nintendo Switch Homebrew</title>
-  <meta name="description" content="Официальное интерактивное руководство по установке и настройке pipensx в стиле Nintendo Switch Horizon OS.">
+  <title>pipensx — руководство по установке</title>
+  <meta name="description" content="Интерактивное руководство по установке и настройке pipensx на Nintendo Switch: Ultra Tuner, режимы загрузки, веб-компаньон, хранилище и управление.">
   <link rel="icon" type="image/png" href="./assets/images/icon.png">
   <link rel="stylesheet" href="./assets/css/switch-ui.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    // Apply the saved theme and language before first paint to avoid a flash of the wrong one
+    try {
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('pipensx_theme') || 'dark');
+      document.documentElement.lang = localStorage.getItem('pipensx_lang') || 'ru';
+    } catch (error) { /* storage can be blocked */ }
+  </script>
 </head>
 <body>
 
-  <!-- Switch Horizon OS App Shell -->
+  <a class="skip-link" href="#mainViewport" data-i18n="skipToContent">Перейти к содержимому</a>
+
   <div class="switch-app-root">
 
-    <!-- 1. Top Horizon Status Bar -->
+    <!-- ==================================================================
+         TOP BAR: home link, current section, language, theme, clock
+         ================================================================== -->
     <header class="horizon-top-bar">
-      <div class="horizon-profile" id="topProfileBtn" title="pipensx Homebrew">
-        <div class="horizon-avatar-wrap">
-          <img src="./assets/images/icon.png" alt="pipensx icon">
-          <span class="horizon-avatar-status"></span>
-        </div>
-        <span class="horizon-username" data-i18n="userName">pipensx</span>
-      </div>
+      <a class="horizon-brand" href="#overview" id="brandLink">
+        <span class="horizon-avatar-wrap">
+          <img src="./assets/images/icon.png" alt="" width="40" height="40">
+          <span class="horizon-avatar-status" aria-hidden="true"></span>
+        </span>
+        <span class="horizon-brand-text">
+          <span class="horizon-username" data-i18n="appName">pipensx</span>
+          <span class="horizon-location" id="locationLabel">Главный экран</span>
+        </span>
+      </a>
 
       <div class="horizon-top-controls">
-        <!-- Language Switch -->
-        <button type="button" class="horizon-system-btn" id="langToggleBtn" title="Язык / Language">
+        <button type="button" class="horizon-system-btn" id="langToggleBtn" data-i18n-aria="langToggleLabel" aria-label="Switch language">
           <span id="langLabel">RU</span>
         </button>
 
-        <!-- Theme Switch -->
-        <button type="button" class="horizon-system-btn" id="themeToggleBtn" title="Тема оформления">
-          <span id="themeLabel" data-i18n="themeNameDark">Базовая чёрная</span>
+        <button type="button" class="horizon-system-btn" id="themeToggleBtn" data-i18n-aria="themeToggleLabel" aria-label="Переключить оформление">
+          <svg class="icon-theme-dark" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-theme-light" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <span id="themeLabel">Базовая чёрная</span>
         </button>
 
-        <!-- Live Clock -->
-        <span class="horizon-clock" id="horizonClock">10:48</span>
-
-        <!-- System Status -->
-        <div class="horizon-status-group">
-          <!-- Wi-Fi Icon -->
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"/>
-          </svg>
-          <!-- Battery Icon -->
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <rect x="2" y="7" width="18" height="10" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>
-            <rect x="4" y="9" width="13" height="6" fill="currentColor"/>
-            <path d="M22 11v2"/>
-          </svg>
-          <span style="font-size: 0.85rem; font-weight: 600;">100%</span>
-        </div>
+        <span class="horizon-clock" id="horizonClock">--:--</span>
       </div>
     </header>
 
-    <!-- 2. Main Horizon Viewport Area -->
-    <main class="horizon-viewport">
+    <!-- ==================================================================
+         VIEWPORT: one shared sidebar + the screens
+         ================================================================== -->
+    <div class="horizon-viewport" id="mainViewport" tabindex="-1">
 
-      <!-- ==================================================================
-           SCREEN: HOME (Horizon Games Carousel)
-           ================================================================== -->
-      <section class="horizon-screen horizon-home-screen active" id="home">
-        <!-- Horizontal Carousel -->
-        <div class="horizon-carousel-container" id="carouselTiles">
-          <!-- Tile 1: Overview -->
-          <div class="horizon-game-tile active" id="tile-overview" tabindex="0">
-            <span class="horizon-tile-badge">App</span>
-            <img src="./assets/images/catalog_view.jpg" alt="Каталог pipensx">
-          </div>
+      <nav class="horizon-sidebar" id="sidebar" data-i18n-aria="sectionsNavLabel" aria-label="Разделы руководства">
+        <a class="horizon-nav-btn" href="#overview" data-route="overview">
+          <span class="sidebar-bullet" aria-hidden="true"></span>
+          <span data-i18n="navOverview">Обзор</span>
+        </a>
+        <a class="horizon-nav-btn" href="#install" data-route="install">
+          <span class="sidebar-bullet" aria-hidden="true"></span>
+          <span data-i18n="navInstall">Установка</span>
+        </a>
+        <a class="horizon-nav-btn" href="#sources" data-route="sources">
+          <span class="sidebar-bullet" aria-hidden="true"></span>
+          <span data-i18n="navSources">Источники</span>
+        </a>
+        <a class="horizon-nav-btn" href="#network" data-route="network">
+          <span class="sidebar-bullet" aria-hidden="true"></span>
+          <span data-i18n="navNetwork">Сеть</span>
+        </a>
+        <a class="horizon-nav-btn" href="#storage" data-route="storage">
+          <span class="sidebar-bullet" aria-hidden="true"></span>
+          <span data-i18n="navStorage">Хранилище</span>
+        </a>
+        <a class="horizon-nav-btn" href="#help" data-route="help">
+          <span class="sidebar-bullet" aria-hidden="true"></span>
+          <span data-i18n="navHelp">Помощь</span>
+        </a>
+      </nav>
 
-          <!-- Tile 2: Installation -->
-          <div class="horizon-game-tile" id="tile-install" tabindex="0">
-            <span class="horizon-tile-badge">Setup</span>
-            <img src="./assets/images/step5_pipensx_install.jpg" alt="Установка Ultra Tuner">
-          </div>
+      <div class="horizon-screens">
 
-          <!-- Tile 3: Download Modes -->
-          <div class="horizon-game-tile" id="tile-sources" tabindex="0">
-            <span class="horizon-tile-badge">Source</span>
-            <img src="./assets/images/guide_download_mode.jpg" alt="Как качать релизы">
-          </div>
+        <!-- ============================================================
+             OVERVIEW
+             ============================================================ -->
+        <section class="horizon-screen is-active" id="screen-overview" data-section="overview">
+          <div class="horizon-pane">
+            <header class="horizon-section-head">
+              <div class="horizon-section-head-row">
+                <h2 class="horizon-section-title" id="heading-overview" tabindex="-1" data-i18n="overviewHeading">pipensx — BitTorrent-клиент для Nintendo Switch</h2>
 
-          <!-- Tile 4: Web Companion -->
-          <div class="horizon-game-tile" id="tile-network" tabindex="0">
-            <span class="horizon-tile-badge">Network</span>
-            <img src="./assets/images/guide_web_companion.jpg" alt="Веб-компаньон">
-          </div>
+              <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l2.12-2.12a5 5 0 0 0-7.07-7.07L11 6"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54L4.34 12.6a5 5 0 0 0 7.07 7.07L13 18"></path>
+                </svg>
+                <span data-i18n="copyLink">Ссылка</span>
+              </button>
+              </div>
+              <p class="horizon-section-desc" data-i18n="overviewLead">Нативное homebrew-приложение с интерфейсом на Borealis.</p>
+            </header>
 
-          <!-- Tile 5: Storage -->
-          <div class="horizon-game-tile" id="tile-storage" tabindex="0">
-            <span class="horizon-tile-badge">System</span>
-            <img src="./assets/images/guide_storage.jpg" alt="Хранилище">
-          </div>
-
-          <!-- Tile 6: FAQ & Controls -->
-          <div class="horizon-game-tile" id="tile-faq" tabindex="0">
-            <span class="horizon-tile-badge">Help</span>
-            <img src="./assets/images/guide_controls_help.jpg" alt="Помощь">
-          </div>
-        </div>
-
-        <!-- Active Tile Meta Heading -->
-        <div class="horizon-home-info">
-          <h1 class="horizon-active-title" id="activeTileTitle" data-i18n="tile1Title">pipensx</h1>
-          <p class="horizon-active-subtitle" id="activeTileSubtitle" data-i18n="tile1Subtitle">Главный каталог и потоковая установка</p>
-        </div>
-
-        <!-- Switch Quick System Circles Row -->
-        <div class="horizon-quick-actions">
-          <a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" class="horizon-circle-tool" title="Скачать .NRO">
-            <div class="tool-icon-circle">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </div>
-            <span class="tool-label" data-i18n="btnDownloadNro">Скачать .NRO</span>
-          </a>
-
-          <div class="horizon-circle-tool" data-open-screen="screen-network" title="Веб-компаньон">
-            <div class="tool-icon-circle">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-              </svg>
-            </div>
-            <span class="tool-label" data-i18n="tile4Title">Веб-сеть</span>
-          </div>
-
-          <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" class="horizon-circle-tool" title="GitHub Репозиторий">
-            <div class="tool-icon-circle">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </div>
-            <span class="tool-label" data-i18n="btnGithub">GitHub</span>
-          </a>
-
-          <div class="horizon-circle-tool" data-open-screen="screen-faq" title="Помощь">
-            <div class="tool-icon-circle">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-            </div>
-            <span class="tool-label" data-i18n="tile6Title">Помощь</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           SCREEN: 1. OVERVIEW
-           ================================================================== -->
-      <section class="horizon-screen" id="screen-overview">
-        <div class="horizon-split-layout">
-          <div class="horizon-sidebar">
-            <button class="horizon-sidebar-btn active">
-              <span class="sidebar-bullet"></span>
-              <span data-i18n="tile1Title">Обзор</span>
-            </button>
-            <button class="horizon-sidebar-btn" onclick="showScreen('screen-install')">
-              <span class="sidebar-bullet"></span>
-              <span data-i18n="tile2Title">Установка</span>
-            </button>
-            <button class="horizon-sidebar-btn" onclick="showScreen('screen-sources')">
-              <span class="sidebar-bullet"></span>
-              <span data-i18n="tile3Title">Источники</span>
-            </button>
-          </div>
-
-          <div class="horizon-pane-body">
-            <h2 class="horizon-section-title" data-i18n="overviewHeading">pipensx — BitTorrent-клиент для Nintendo Switch</h2>
-            <p class="horizon-section-desc" data-i18n="overviewLead">
-              Нативное homebrew-приложение с графическим интерфейсом на базе Borealis.
-            </p>
-
-            <div class="horizon-screenshot-wrap">
-              <img src="./assets/images/catalog_view.jpg" alt="Главный каталог pipensx" class="zoomable-screen">
+            <div class="horizon-notice-box">
+              <h3 class="horizon-notice-title" data-i18n="reqWarningTitle">Обязательное требование к запуску</h3>
+              <p class="horizon-notice-text" data-i18n="reqWarningText">Запускайте pipensx только в режиме Title Override.</p>
             </div>
 
-            <div class="horizon-details-card">
-              <h4 data-i18n="spec1Title">Потоковая установка на лету</h4>
-              <p data-i18n="spec1Desc">Пакеты монтируются и устанавливаются в память консоли одновременно со скачиванием блоков, исключая необходимость двойного свободного места.</p>
+            <figure class="horizon-figure">
+              <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/game_details.jpg" aria-label="Открыть изображение">
+                <img src="./assets/images/game_details.jpg" alt="" data-i18n-alt="figCatalogAlt" loading="lazy">
+              </button>
+              <figcaption data-i18n="figCatalogCap">Каталог</figcaption>
+            </figure>
+
+            <div class="horizon-panel-grid">
+              <article class="horizon-panel">
+                <h3 class="horizon-panel-title" data-i18n="spec1Title">Потоковая установка</h3>
+                <p class="horizon-panel-text" data-i18n="spec1Desc">Пакет устанавливается одновременно со скачиванием.</p>
+              </article>
+              <article class="horizon-panel">
+                <h3 class="horizon-panel-title" data-i18n="spec2Title">Встроенный веб-сервер</h3>
+                <p class="horizon-panel-text" data-i18n="spec2Desc">Очередь доступна из браузера телефона.</p>
+              </article>
+              <article class="horizon-panel">
+                <h3 class="horizon-panel-title" data-i18n="spec3Title">Три маршрута загрузки</h3>
+                <p class="horizon-panel-text" data-i18n="spec3Desc">Прямой P2P, TorrServer или Debrid.</p>
+              </article>
             </div>
 
-            <div class="horizon-details-card">
-              <h4 data-i18n="spec2Title">Встроенный веб-сервер</h4>
-              <p data-i18n="spec2Desc">Управляйте загрузками, просматривайте каталог и отправляйте magnet-ссылки прямо из браузера смартфона или ПК в одной локальной сети.</p>
+            <figure class="horizon-figure">
+              <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/catalog_view.jpg" aria-label="Открыть изображение">
+                <img src="./assets/images/catalog_view.jpg" alt="" data-i18n-alt="figInstallAlt" loading="lazy">
+              </button>
+              <figcaption data-i18n="figInstallCap">Очередь установки</figcaption>
+            </figure>
+
+            <div class="horizon-panel">
+              <h3 class="horizon-panel-title" data-i18n="aboutTitle">Где следить за обновлениями</h3>
+              <ul class="horizon-link-list">
+                <li><a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" data-i18n="aboutReleases">Последний релиз</a></li>
+                <li><a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" data-i18n="aboutGithub">Репозиторий</a></li>
+                <li><a href="https://t.me/pipensx" target="_blank" rel="noopener" data-i18n="aboutTelegram">Telegram @pipensx</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             INSTALLATION
+             ============================================================ -->
+        <section class="horizon-screen" id="screen-install" data-section="install">
+          <div class="horizon-pane">
+            <header class="horizon-section-head">
+              <div class="horizon-section-head-row">
+                <h2 class="horizon-section-title" id="heading-install" tabindex="-1" data-i18n="installHeading">Установка приложения</h2>
+
+              <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l2.12-2.12a5 5 0 0 0-7.07-7.07L11 6"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54L4.34 12.6a5 5 0 0 0 7.07 7.07L13 18"></path>
+                </svg>
+                <span data-i18n="copyLink">Ссылка</span>
+              </button>
+              </div>
+              <p class="horizon-section-desc" data-i18n="installLead">Два способа поставить pipensx на консоль.</p>
+            </header>
+
+            <div class="horizon-tabs" role="tablist" data-i18n-aria="installTabsLabel" aria-label="Способ установки">
+              <button type="button" class="horizon-tab is-active" role="tab" id="tabWifi" aria-controls="panelWifi" aria-selected="true" data-tab="wifi" data-i18n="installTabWifi">По Wi-Fi (Ultra Tuner)</button>
+              <button type="button" class="horizon-tab" role="tab" id="tabPc" aria-controls="panelPc" aria-selected="false" data-tab="pc" data-i18n="installTabPc">С ПК (DBI / SD)</button>
+            </div>
+
+            <div class="horizon-install-grid" role="tabpanel" id="panelWifi" aria-labelledby="tabWifi">
+              <ol class="horizon-step-list">
+                <li>
+                  <button type="button" class="horizon-step is-active" data-step="1" aria-pressed="true">
+                    <span class="step-index" aria-hidden="true">1</span>
+                    <span class="step-body">
+                      <span class="horizon-row-title" data-i18n="step1Title">Открыть Ultrahand Overlay</span>
+                      <span class="horizon-row-sub" data-i18n="step1Desc">Комбинация L + R + D-Pad Вверх.</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="horizon-step" data-step="2" aria-pressed="false">
+                    <span class="step-index" aria-hidden="true">2</span>
+                    <span class="step-body">
+                      <span class="horizon-row-title" data-i18n="step2Title">Перейти на вкладку Packages</span>
+                      <span class="horizon-row-sub" data-i18n="step2Desc">Нажмите R и выберите Ultra Tuner.</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="horizon-step" data-step="3" aria-pressed="false">
+                    <span class="step-index" aria-hidden="true">3</span>
+                    <span class="step-body">
+                      <span class="horizon-row-title" data-i18n="step3Title">Открыть Software</span>
+                      <span class="horizon-row-sub" data-i18n="step3Desc">В блоке Downloads выберите Software.</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="horizon-step" data-step="4" aria-pressed="false">
+                    <span class="step-index" aria-hidden="true">4</span>
+                    <span class="step-body">
+                      <span class="horizon-row-title" data-i18n="step4Title">Открыть Homebrews</span>
+                      <span class="horizon-row-sub" data-i18n="step4Desc">Выберите подраздел Homebrews.</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="horizon-step" data-step="5" aria-pressed="false">
+                    <span class="step-index" aria-hidden="true">5</span>
+                    <span class="step-body">
+                      <span class="horizon-row-title" data-i18n="step5Title">Установить pipensx</span>
+                      <span class="horizon-row-sub" data-i18n="step5Desc">Найдите pipensx со статусом Latest и нажмите A.</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+
+              <figure class="horizon-figure horizon-figure-step">
+                <button type="button" class="horizon-figure-btn" id="stepFigureBtn" data-zoom="./assets/images/step1_ultrahand.jpg" aria-label="Открыть изображение">
+                  <img src="./assets/images/step1_ultrahand.jpg" alt="" id="stepFigureImg" data-i18n-alt="step1Cap" loading="lazy">
+                </button>
+                <figcaption id="stepFigureCap" data-i18n="step1Cap">Меню Ultrahand</figcaption>
+              </figure>
+            </div>
+
+            <div class="horizon-install-pc" role="tabpanel" id="panelPc" aria-labelledby="tabPc" hidden>
+              <div class="horizon-install-pc-steps">
+                <h3 class="horizon-block-title" data-i18n="manualHeading">Установка с ПК</h3>
+                <p class="horizon-note" data-i18n="manualLead">Файл .nro не устанавливается, а просто копируется на карту памяти.</p>
+                <ol class="horizon-plain-list">
+                  <li data-i18n="manualStep1">Скачайте свежий pipensx.nro со страницы релизов.</li>
+                  <li data-i18n="manualStep2">Подключите microSD через картридер.</li>
+                  <li data-i18n="manualStep3">Положите файл по пути SD:/switch/pipensx/pipensx.nro.</li>
+                  <li data-i18n="manualStep4">Откройте hbmenu с удержанием R.</li>
+                </ol>
+              </div>
+
+              <div class="horizon-install-pc-links">
+                <h3 class="horizon-block-title" data-i18n="manualLinksTitle">Ссылки для установки с ПК</h3>
+                <div class="horizon-link-cards">
+                  <a class="horizon-link-card is-primary" href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener">
+                    <span class="link-card-icon">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                    </span>
+                    <span class="link-card-text">
+                      <span class="link-card-title" data-i18n="manualDownloadTitle">Скачать pipensx.nro</span>
+                      <span class="link-card-sub" data-i18n="manualDownloadSub">github.com/i3sey/pipensx/releases/latest</span>
+                    </span>
+                  </a>
+                  <a class="horizon-link-card" href="https://github.com/rashevskyv/dbi" target="_blank" rel="noopener">
+                    <span class="link-card-icon">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        <path d="M8 8h5a3 3 0 0 1 0 6H8z"></path>
+                        <line x1="8" y1="14" x2="8" y2="18"></line>
+                      </svg>
+                    </span>
+                    <span class="link-card-text">
+                      <span class="link-card-title" data-i18n="manualDbiTitle">DBI</span>
+                      <span class="link-card-sub" data-i18n="manualDbiSub">github.com/rashevskyv/dbi</span>
+                    </span>
+                  </a>
+                  <a class="horizon-link-card" href="https://github.com/switchbrew/nx-hbmenu" target="_blank" rel="noopener">
+                    <span class="link-card-icon">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                        <line x1="7" y1="14" x2="10" y2="14"></line>
+                      </svg>
+                    </span>
+                    <span class="link-card-text">
+                      <span class="link-card-title" data-i18n="manualHbmenuTitle">hbmenu</span>
+                      <span class="link-card-sub" data-i18n="manualHbmenuSub">github.com/switchbrew/nx-hbmenu</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
             </div>
 
             <div class="horizon-notice-box">
-              <h5 data-i18n="reqWarningTitle">Обязательное требование к запуску</h5>
-              <p data-i18n="reqWarningText">Запускайте pipensx только в режиме Title Override (Application Mode) — удерживайте кнопку R на геймпаде при запуске любой игры.</p>
+              <h3 class="horizon-notice-title" data-i18n="reqWarningTitle">Обязательное требование к запуску</h3>
+              <p class="horizon-notice-text" data-i18n="reqWarningText">Запускайте pipensx только в режиме Title Override.</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ==================================================================
-           SCREEN: 2. INSTALLATION
-           ================================================================== -->
-      <section class="horizon-screen" id="screen-install">
-        <div class="horizon-split-layout">
-          <div class="horizon-sidebar">
-            <button class="horizon-sidebar-btn active">
-              <span class="sidebar-bullet"></span>
-              <span>Ultra Tuner (Wi-Fi)</span>
-            </button>
-            <button class="horizon-sidebar-btn">
-              <span class="sidebar-bullet"></span>
-              <span>ПК / DBI (SD)</span>
-            </button>
-          </div>
+        <!-- ============================================================
+             SOURCES
+             ============================================================ -->
+        <section class="horizon-screen" id="screen-sources" data-section="sources">
+          <div class="horizon-pane">
+            <header class="horizon-section-head">
+              <div class="horizon-section-head-row">
+                <h2 class="horizon-section-title" id="heading-sources" tabindex="-1" data-i18n="sourcesHeading">Как качать релизы</h2>
 
-          <div class="horizon-pane-body">
-            <h2 class="horizon-section-title" data-i18n="installHeading">Установка приложения</h2>
+              <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l2.12-2.12a5 5 0 0 0-7.07-7.07L11 6"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54L4.34 12.6a5 5 0 0 0 7.07 7.07L13 18"></path>
+                </svg>
+                <span data-i18n="copyLink">Ссылка</span>
+              </button>
+              </div>
+              <p class="horizon-section-desc" data-i18n="sourcesLead">pipensx берёт файлы прямо из раздачи или через сервер-посредник.</p>
+            </header>
 
-            <div class="horizon-screenshot-wrap">
-              <img src="./assets/images/step5_pipensx_install.jpg" alt="Установка pipensx" class="zoomable-screen">
+            <div class="horizon-two-col">
+              <div class="horizon-choice-list" role="radiogroup" data-i18n-aria="sourcesListLabel" aria-label="Режим загрузки">
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="torrserver">
+                  <span class="horizon-row-title" data-i18n="srcTorrserverTitle">Свой TorrServer</span>
+                  <span class="horizon-badge horizon-badge-free" data-i18n="badgeFree">Бесплатно</span>
+                </button>
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="realdebrid">
+                  <span class="horizon-row-title" data-i18n="srcRealdebridTitle">Real-Debrid</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid">Платно</span>
+                </button>
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="alldebrid">
+                  <span class="horizon-row-title" data-i18n="srcAlldebridTitle">AllDebrid</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid">Платно</span>
+                </button>
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="torbox">
+                  <span class="horizon-row-title" data-i18n="srcTorboxTitle">TorBox</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid">Платно</span>
+                </button>
+                <button type="button" class="horizon-row-card is-active" role="radio" aria-checked="true" data-source="direct">
+                  <span class="horizon-row-title" data-i18n="srcDirectTitle">Напрямую из раздачи</span>
+                  <span class="horizon-badge horizon-badge-free" data-i18n="badgeFree">Бесплатно</span>
+                </button>
+              </div>
+
+              <aside class="horizon-detail">
+                <p class="horizon-detail-label" data-i18n="sourcesSelected">Выбрано</p>
+                <h3 class="horizon-detail-title" id="sourceDetailTitle">Напрямую из раздачи</h3>
+                <div class="horizon-stream">
+                  <div class="stream-row">
+                    <span class="stream-node" data-i18n="nodeConsole">Консоль</span>
+                    <span class="stream-line" aria-hidden="true"></span>
+                    <span class="stream-node" id="sourceNodeRight">Раздача</span>
+                  </div>
+                  <span class="stream-label" id="sourceStreamText">торрент P2P</span>
+                </div>
+                <p class="horizon-detail-desc" id="sourceDetailDesc">Консоль входит в раздачу и качает файлы сама.</p>
+              </aside>
             </div>
 
-            <div class="horizon-list-group">
-              <div class="horizon-row-card">
-                <div>
-                  <div class="horizon-row-title" data-i18n="step1Title">1. Вызов Ultrahand Overlay</div>
-                  <div class="horizon-row-sub" data-i18n="step1Desc">L + D-Pad Вниз + R3</div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             NETWORK
+             ============================================================ -->
+        <section class="horizon-screen" id="screen-network" data-section="network">
+          <div class="horizon-pane">
+            <header class="horizon-section-head">
+              <div class="horizon-section-head-row">
+                <h2 class="horizon-section-title" id="heading-network" tabindex="-1" data-i18n="networkHeading">Веб-компаньон</h2>
+
+              <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l2.12-2.12a5 5 0 0 0-7.07-7.07L11 6"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54L4.34 12.6a5 5 0 0 0 7.07 7.07L13 18"></path>
+                </svg>
+                <span data-i18n="copyLink">Ссылка</span>
+              </button>
+              </div>
+              <p class="horizon-section-desc" data-i18n="networkLead">Встроенный сервер отдаёт очередь загрузок в браузер.</p>
+            </header>
+
+            <figure class="horizon-figure is-wide">
+              <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/guide_web_companion.jpg" aria-label="Открыть изображение">
+                <img src="./assets/images/guide_web_companion.jpg" alt="" data-i18n-alt="figNetworkAlt" loading="lazy">
+              </button>
+              <figcaption data-i18n="figNetworkCap">Настройки → Сеть</figcaption>
+            </figure>
+
+            <p class="horizon-note" data-i18n="wcHint">Кнопка Минус на консоли выводит QR-код со ссылкой.</p>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             STORAGE
+             ============================================================ -->
+        <section class="horizon-screen" id="screen-storage" data-section="storage">
+          <div class="horizon-pane">
+            <header class="horizon-section-head">
+              <div class="horizon-section-head-row">
+                <h2 class="horizon-section-title" id="heading-storage" tabindex="-1" data-i18n="storageHeading">Хранилище</h2>
+
+              <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l2.12-2.12a5 5 0 0 0-7.07-7.07L11 6"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54L4.34 12.6a5 5 0 0 0 7.07 7.07L13 18"></path>
+                </svg>
+                <span data-i18n="copyLink">Ссылка</span>
+              </button>
+              </div>
+              <p class="horizon-section-desc" data-i18n="storageLead">Установка идёт на SD-карту, кэши и метаданные копятся отдельно от неё.</p>
+            </header>
+
+            <figure class="horizon-figure is-wide">
+              <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/guide_storage.jpg" aria-label="Открыть изображение">
+                <img src="./assets/images/guide_storage.jpg" alt="" data-i18n-alt="figStorageAlt" loading="lazy">
+              </button>
+              <figcaption data-i18n="figStorageCap">Настройки → Хранилище</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             HELP
+             ============================================================ -->
+        <section class="horizon-screen" id="screen-help" data-section="help">
+          <div class="horizon-pane">
+            <header class="horizon-section-head">
+              <div class="horizon-section-head-row">
+                <h2 class="horizon-section-title" id="heading-help" tabindex="-1" data-i18n="helpHeading">Управление и помощь</h2>
+                <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l2.12-2.12a5 5 0 0 0-7.07-7.07L11 6"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54L4.34 12.6a5 5 0 0 0 7.07 7.07L13 18"></path>
+                  </svg>
+                  <span data-i18n="copyLink">Ссылка</span>
+                </button>
+              </div>
+              <p class="horizon-section-desc" data-i18n="helpLead">Кнопки, частые проблемы и куда писать, если что-то сломалось.</p>
+            </header>
+
+            <section class="horizon-block" id="help-keys" aria-labelledby="help-keys-title">
+              <h3 class="horizon-block-title" id="help-keys-title" data-i18n="helpKeysTitle">Кнопки</h3>
+              <div class="horizon-key-grid">
+                <div class="horizon-key-row">
+                  <span class="keycap keycap-round" aria-hidden="true">A</span>
+                  <span class="key-text">
+                    <span class="key-title" data-i18n="keyOpenTitle">keyOpenTitle</span>
+                    <span class="key-sub" data-i18n="keyOpenDesc">keyOpenDesc</span>
+                  </span>
+                </div>
+                <div class="horizon-key-row">
+                  <span class="keycap keycap-round" aria-hidden="true">B</span>
+                  <span class="key-text">
+                    <span class="key-title" data-i18n="keyBackTitle">keyBackTitle</span>
+                    <span class="key-sub" data-i18n="keyBackDesc">keyBackDesc</span>
+                  </span>
+                </div>
+                <div class="horizon-key-row">
+                  <span class="keycap keycap-wide" aria-hidden="true">L / R</span>
+                  <span class="key-text">
+                    <span class="key-title" data-i18n="keyLrTitle">keyLrTitle</span>
+                    <span class="key-sub" data-i18n="keyLrDesc">keyLrDesc</span>
+                  </span>
+                </div>
+                <div class="horizon-key-row">
+                  <span class="keycap keycap-round" aria-hidden="true">Y</span>
+                  <span class="key-text">
+                    <span class="key-title" data-i18n="keySearchTitle">keySearchTitle</span>
+                    <span class="key-sub" data-i18n="keySearchDesc">keySearchDesc</span>
+                  </span>
+                </div>
+                <div class="horizon-key-row">
+                  <span class="keycap keycap-wide" aria-hidden="true">ZR</span>
+                  <span class="key-text">
+                    <span class="key-title" data-i18n="keyFavTitle">keyFavTitle</span>
+                    <span class="key-sub" data-i18n="keyFavDesc">keyFavDesc</span>
+                  </span>
+                </div>
+                <div class="horizon-key-row">
+                  <span class="keycap keycap-wide" aria-hidden="true">−</span>
+                  <span class="key-text">
+                    <span class="key-title" data-i18n="keyQrTitle">keyQrTitle</span>
+                    <span class="key-sub" data-i18n="keyQrDesc">keyQrDesc</span>
+                  </span>
+                </div>
+                <div class="horizon-key-row">
+                  <span class="keycap keycap-wide" aria-hidden="true">+</span>
+                  <span class="key-text">
+                    <span class="key-title" data-i18n="keyExitTitle">keyExitTitle</span>
+                    <span class="key-sub" data-i18n="keyExitDesc">keyExitDesc</span>
+                  </span>
                 </div>
               </div>
+            </section>
 
-              <div class="horizon-row-card">
-                <div>
-                  <div class="horizon-row-title" data-i18n="step2Title">2. Переход во вкладку Packages</div>
-                  <div class="horizon-row-sub" data-i18n="step2Desc">Нажмите R для перехода на вкладку Packages. Выберите Ultra Tuner.</div>
+            <section class="horizon-block" id="help-faq" aria-labelledby="help-faq-title">
+              <h3 class="horizon-block-title" id="help-faq-title" data-i18n="helpFaqTitle">Если что-то не работает</h3>
+              <div class="horizon-faq-list">
+              <details class="horizon-faq" id="faq-applet">
+                <summary>
+                  <span data-i18n="faqAppletTitle">faqAppletTitle</span>
+                  <span class="faq-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="horizon-faq-body">
+                  <p data-i18n="faqAppletText">faqAppletText</p>
                 </div>
-              </div>
-
-              <div class="horizon-row-card">
-                <div>
-                  <div class="horizon-row-title" data-i18n="step3Title">3. Раздел Software</div>
-                  <div class="horizon-row-sub" data-i18n="step3Desc">В меню Downloads выберите пункт Software.</div>
+              </details>
+              <details class="horizon-faq" id="faq-source">
+                <summary>
+                  <span data-i18n="faqSourceTitle">faqSourceTitle</span>
+                  <span class="faq-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="horizon-faq-body">
+                  <p data-i18n="faqSourceText">faqSourceText</p>
                 </div>
-              </div>
-
-              <div class="horizon-row-card">
-                <div>
-                  <div class="horizon-row-title" data-i18n="step4Title">4. Категория Homebrews</div>
-                  <div class="horizon-row-sub" data-i18n="step4Desc">Выберите подраздел Homebrews.</div>
+              </details>
+              <details class="horizon-faq" id="faq-web">
+                <summary>
+                  <span data-i18n="faqWebTitle">faqWebTitle</span>
+                  <span class="faq-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="horizon-faq-body">
+                  <p data-i18n="faqWebText">faqWebText</p>
                 </div>
-              </div>
-
-              <div class="horizon-row-card active">
-                <div>
-                  <div class="horizon-row-title" data-i18n="step5Title">5. Установка pipensx</div>
-                  <div class="horizon-row-sub" data-i18n="step5Desc">Выберите pipensx (Latest) и нажмите A.</div>
+              </details>
+              <details class="horizon-faq" id="faq-storage">
+                <summary>
+                  <span data-i18n="faqStorageTitle">faqStorageTitle</span>
+                  <span class="faq-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="horizon-faq-body">
+                  <p data-i18n="faqStorageText">faqStorageText</p>
                 </div>
-              </div>
-            </div>
-
-            <div class="horizon-notice-box">
-              <h5 data-i18n="reqWarningTitle">Запуск в Application Mode</h5>
-              <p data-i18n="reqWarningText">Зажмите R и запустите любую установленную игру для входа в Homebrew Menu с полным объёмом RAM.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           SCREEN: 3. SOURCES (DOWNLOAD MODES)
-           ================================================================== -->
-      <section class="horizon-screen" id="screen-sources">
-        <div class="horizon-split-layout">
-          <!-- Left List (Exact replica of Switch screenshot 2026101910481300.jpg) -->
-          <div class="horizon-list-group">
-            <h2 class="horizon-section-title" data-i18n="sourcesHeading" style="margin-bottom: 6px;">Как качать релизы</h2>
-            <p class="horizon-section-desc" data-i18n="sourcesLead" style="margin-bottom: 12px;">pipensx может брать файлы прямо из раздачи или через сервер-посредник.</p>
-
-            <div class="horizon-row-card" data-source="torrserver">
-              <div>
-                <div class="horizon-row-title">Свой TorrServer</div>
-              </div>
-              <div>
-                <span class="horizon-row-badge-free" data-i18n="badgeFree">Бесплатно</span>
-              </div>
-            </div>
-
-            <div class="horizon-row-card" data-source="realdebrid">
-              <div>
-                <div class="horizon-row-title">Real-Debrid</div>
-              </div>
-              <div>
-                <span class="horizon-row-badge-paid" data-i18n="badgePaid">Платно</span>
-              </div>
-            </div>
-
-            <div class="horizon-row-card" data-source="alldebrid">
-              <div>
-                <div class="horizon-row-title">AllDebrid</div>
-              </div>
-              <div>
-                <span class="horizon-row-badge-paid" data-i18n="badgePaid">Платно</span>
-              </div>
-            </div>
-
-            <div class="horizon-row-card" data-source="torbox">
-              <div>
-                <div class="horizon-row-title">TorBox</div>
-              </div>
-              <div>
-                <span class="horizon-row-badge-paid" data-i18n="badgePaid">Платно</span>
-              </div>
-            </div>
-
-            <div class="horizon-row-card active" data-source="direct">
-              <div>
-                <div class="horizon-row-title">Напрямую из раздачи</div>
-                <div class="horizon-row-sub">Для вашего региона обычно нормально</div>
-              </div>
-              <div>
-                <span class="horizon-row-badge-free" data-i18n="badgeFree">Бесплатно</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Details Card -->
-          <div class="horizon-pane-body">
-            <div class="horizon-details-card">
-              <span style="font-size: 0.8rem; color: var(--sw-text-dim);">Выбрано</span>
-              <h4 id="sourceDetailTitle">Напрямую из раздачи</h4>
-
-              <div class="horizon-stream-box">
-                <span class="stream-node" id="sourceNodeLeft">Консоль</span>
-                <span class="stream-line" id="sourceStreamText">торрент P2P</span>
-                <span class="stream-node" id="sourceNodeRight">Раздача</span>
-              </div>
-
-              <p id="sourceDetailDesc">
-                Свич входит в раздачу напрямую и качает файлы сам. Ваш IP-адрес видят все участники раздачи. В России, Украине и остальных странах СНГ на это практически не реагируют. В Германии и Австрии провайдер может прислать претензию, иногда со счётом. Настройка не нужна.
-              </p>
-            </div>
-
-            <div class="horizon-screenshot-wrap">
-              <img src="./assets/images/guide_download_mode.jpg" alt="Выбор источника" class="zoomable-screen">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           SCREEN: 4. WEB COMPANION (NETWORK)
-           ================================================================== -->
-      <section class="horizon-screen" id="screen-network">
-        <div class="horizon-split-layout">
-          <div class="horizon-sidebar">
-            <div class="horizon-sidebar-btn">Общие</div>
-            <div class="horizon-sidebar-btn">Загрузки</div>
-            <div class="horizon-sidebar-btn">Источник</div>
-            <div class="horizon-sidebar-btn active">Сеть</div>
-            <div class="horizon-sidebar-btn">Каталог</div>
-            <div class="horizon-sidebar-btn">Хранилище</div>
-            <div class="horizon-sidebar-btn">Система</div>
-          </div>
-
-          <div class="horizon-pane-body">
-            <h2 class="horizon-section-title" data-i18n="wcHeading">Настройки: Сеть и Веб-компаньон</h2>
-
-            <div class="horizon-list-group">
-              <div class="horizon-row-card">
-                <span class="horizon-row-title" data-i18n="wcStatusLabel">Веб-компаньон</span>
-                <span style="color: var(--sw-cyan); font-weight: 600;" data-i18n="wcStatusVal">Вкл.</span>
-              </div>
-
-              <div class="horizon-row-card active">
-                <div>
-                  <span class="horizon-row-title" data-i18n="wcAddressLabel">Адрес</span>
+              </details>
+              <details class="horizon-faq" id="faq-updates">
+                <summary>
+                  <span data-i18n="faqUpdatesTitle">faqUpdatesTitle</span>
+                  <span class="faq-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="horizon-faq-body">
+                  <p data-i18n="faqUpdatesText">faqUpdatesText</p>
                 </div>
-                <div>
-                  <span style="color: var(--sw-cyan); font-family: var(--sw-font-mono);">http://192.168.1.143:8080</span>
+              </details>
+              <details class="horizon-faq" id="faq-logs">
+                <summary>
+                  <span data-i18n="faqLogsTitle">faqLogsTitle</span>
+                  <span class="faq-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="horizon-faq-body">
+                  <p data-i18n="faqLogsText">faqLogsText</p>
                 </div>
+              </details>
               </div>
+            </section>
 
-              <div class="horizon-row-card">
-                <span class="horizon-row-title" data-i18n="wcPinLabel">PIN-код</span>
-                <span style="color: var(--sw-cyan);">••••</span>
+            <section class="horizon-block" id="help-contact" aria-labelledby="help-contact-title">
+              <h3 class="horizon-block-title" id="help-contact-title" data-i18n="helpContactTitle">Куда писать</h3>
+              <div class="horizon-link-cards">
+                <a class="horizon-link-card" href="https://t.me/pipensx" target="_blank" rel="noopener">
+                  <span class="link-card-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 4 3 11l6 2 2 6z"></path>
+                      <path d="M9 13 21 4"></path>
+                    </svg>
+                  </span>
+                  <span class="link-card-text">
+                    <span class="link-card-title" data-i18n="aboutTelegram">Telegram @pipensx</span>
+                    <span class="link-card-sub" data-i18n="contactTelegramSub">вопросы, баг-репорты, анонсы релизов</span>
+                  </span>
+                </a>
+                <a class="horizon-link-card" href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener">
+                  <span class="link-card-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                  </span>
+                  <span class="link-card-text">
+                    <span class="link-card-title" data-i18n="aboutGithub">Репозиторий</span>
+                    <span class="link-card-sub" data-i18n="contactGithubSub">исходники, changelog, трекер задач</span>
+                  </span>
+                </a>
+                <a class="horizon-link-card" href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener">
+                  <span class="link-card-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                  </span>
+                  <span class="link-card-text">
+                    <span class="link-card-title" data-i18n="aboutReleases">Последний релиз</span>
+                    <span class="link-card-sub" data-i18n="contactReleasesSub">свежий pipensx.nro и история версий</span>
+                  </span>
+                </a>
               </div>
-
-              <div class="horizon-row-card">
-                <span class="horizon-row-title" data-i18n="wcProxyLabel">Прокси</span>
-                <span style="color: var(--sw-cyan);" data-i18n="wcProxyVal">Прямое подключение</span>
-              </div>
-            </div>
-
-            <div class="horizon-screenshot-wrap">
-              <img src="./assets/images/guide_web_companion.jpg" alt="Веб-компаньон" class="zoomable-screen">
-            </div>
-
-            <p style="font-size: 0.88rem; color: var(--sw-text-muted);" data-i18n="wcHint">
-              Нажмите кнопку Минус (-) на консоли в любой момент, чтобы вывести QR-код со ссылкой на экран.
-            </p>
+            </section>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ==================================================================
-           SCREEN: 5. STORAGE
-           ================================================================== -->
-      <section class="horizon-screen" id="screen-storage">
-        <div class="horizon-split-layout">
-          <div class="horizon-sidebar">
-            <div class="horizon-sidebar-btn">Общие</div>
-            <div class="horizon-sidebar-btn">Загрузки</div>
-            <div class="horizon-sidebar-btn">Источник</div>
-            <div class="horizon-sidebar-btn">Сеть</div>
-            <div class="horizon-sidebar-btn">Каталог</div>
-            <div class="horizon-sidebar-btn active">Хранилище</div>
-            <div class="horizon-sidebar-btn">Система</div>
-          </div>
-
-          <div class="horizon-pane-body">
-            <h2 class="horizon-section-title" data-i18n="storageHeading">Настройки: Хранилище</h2>
-            <div style="font-size: 0.92rem; color: var(--sw-text-muted); margin-bottom: 8px;" data-i18n="storageFreeText">SD-карта: 65 GB свободно</div>
-
-            <div class="horizon-list-group">
-              <div class="horizon-row-card active">
-                <span class="horizon-row-title" data-i18n="storageCleanDownloads">Удалить файлы завершённых загрузок</span>
-                <span style="color: var(--sw-cyan);" data-i18n="storageNothing">Нечего освобождать</span>
-              </div>
-
-              <div class="horizon-row-card">
-                <span class="horizon-row-title" data-i18n="storageCleanImages">Очистить кэш изображений</span>
-                <span style="color: var(--sw-cyan);">Освободить 99.33 MB</span>
-              </div>
-
-              <div class="horizon-row-card">
-                <span class="horizon-row-title" data-i18n="storageCleanMeta">Очистить метаданные торрентов</span>
-                <span style="color: var(--sw-cyan);" data-i18n="storageNothing">Нечего освобождать</span>
-              </div>
-            </div>
-
-            <div class="horizon-screenshot-wrap">
-              <img src="./assets/images/guide_storage.jpg" alt="Хранилище" class="zoomable-screen">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           SCREEN: 6. FAQ & CONTROLS
-           ================================================================== -->
-      <section class="horizon-screen" id="screen-faq">
-        <div class="horizon-pane-body" style="width: 100%; max-width: 980px; margin: 0 auto;">
-          <h2 class="horizon-section-title" data-i18n="controlsHeading">Помощь и Управление</h2>
-
-          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
-            <div class="horizon-details-card">
-              <h4 data-i18n="cardMainTitle">Главное</h4>
-              <p data-i18n="cardMainDesc">Вращающаяся подборка популярных и новых игр и портов. Кнопка А открывает карточку.</p>
-            </div>
-            <div class="horizon-details-card">
-              <h4 data-i18n="cardLrTitle">L / R</h4>
-              <p data-i18n="cardLrDesc">Плечевые кнопки переключают вкладки верхнего меню.</p>
-            </div>
-            <div class="horizon-details-card">
-              <h4 data-i18n="cardGamesTitle">Игры и Порты</h4>
-              <p data-i18n="cardGamesDesc">Сетка из шести колонок. Кнопка А открывает страницу игры.</p>
-            </div>
-            <div class="horizon-details-card">
-              <h4 data-i18n="cardYzrTitle">Y и ZR</h4>
-              <p data-i18n="cardYzrDesc">Кнопка Y открывает глобальный поиск. Кнопка ZR добавляет или удаляет тайтл из избранного.</p>
-            </div>
-            <div class="horizon-details-card">
-              <h4 data-i18n="cardMinusTitle">Минус (-)</h4>
-              <p data-i18n="cardMinusDesc">Показывает полноэкранный QR-код веб-компаньона.</p>
-            </div>
-            <div class="horizon-details-card">
-              <h4 data-i18n="cardPlusTitle">Плюс (+)</h4>
-              <p data-i18n="cardPlusDesc">Безопасный выход из pipensx с сохранением состояния очереди.</p>
-            </div>
-          </div>
-
-          <div class="horizon-screenshot-wrap" style="margin-top: 10px;">
-            <img src="./assets/images/guide_controls_help.jpg" alt="Помощь" class="zoomable-screen">
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- 3. Bottom Horizon Controller Prompt Bar -->
-    <footer class="horizon-bottom-bar">
-      <!-- Left Info -->
-      <div class="horizon-bottom-left">
-        <!-- Joy-Con Grip Icon -->
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <rect x="4" y="4" width="6" height="16" rx="3" ry="3"/>
-          <rect x="14" y="4" width="6" height="16" rx="3" ry="3"/>
-          <circle cx="7" cy="8" r="1.5" fill="#282a2d"/>
-          <circle cx="17" cy="16" r="1.5" fill="#282a2d"/>
-        </svg>
-
-        <div class="horizon-storage-indicator">
-          <div class="horizon-meter-bar"><div class="horizon-meter-fill"></div></div>
-          <span>SD: 65 GB</span>
-        </div>
       </div>
+    </div>
 
-      <!-- Right Controller Key Prompts -->
-      <div class="horizon-bottom-right">
-        <!-- Home State Buttons -->
-        <div id="promptsHome" style="display: flex; gap: 16px;">
-          <a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" class="horizon-btn-prompt">
-            <span class="circle-cap">Y</span>
-            <span data-i18n="btnDownloadNro">Скачать .NRO</span>
-          </a>
-          <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" class="horizon-btn-prompt">
-            <span class="circle-cap">+</span>
-            <span data-i18n="btnGithub">GitHub</span>
-          </a>
-          <div class="horizon-btn-prompt" id="btnActionLaunch">
-            <span class="circle-cap">A</span>
-            <span data-i18n="btnLaunch">Запустить</span>
-          </div>
-        </div>
-
-        <!-- Sub-Screen State Buttons -->
-        <div id="promptsSub" style="display: none; gap: 16px;">
-          <div class="horizon-btn-prompt" id="btnActionQr">
-            <span class="circle-cap">−</span>
-            <span data-i18n="btnWebQr">Веб QR</span>
-          </div>
-          <div class="horizon-btn-prompt" id="btnActionBack">
-            <span class="circle-cap">B</span>
-            <span data-i18n="btnBackHome">Главный экран</span>
-          </div>
-          <div class="horizon-btn-prompt">
-            <span class="circle-cap">A</span>
-            <span data-i18n="btnSelect">Выбрать</span>
-          </div>
-        </div>
+    <!-- ==================================================================
+         BOTTOM PROMPT BAR
+         ================================================================== -->
+    <footer class="horizon-bottom-bar">
+      <div class="horizon-prompts">
+        <a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" class="horizon-btn-prompt">
+          <span class="circle-cap" aria-hidden="true">Y</span>
+          <span data-i18n="btnDownloadNro">Скачать .NRO</span>
+        </a>
+        <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" class="horizon-btn-prompt">
+          <span class="circle-cap" aria-hidden="true">+</span>
+          <span data-i18n="btnGithub">GitHub</span>
+        </a>
+        <button type="button" class="horizon-btn-prompt" id="btnActionQr">
+          <span class="circle-cap" aria-hidden="true">−</span>
+          <span data-i18n="promptWebQr">Веб QR</span>
+        </button>
       </div>
     </footer>
 
   </div>
 
-  <!-- QR Code Modal (Web companion & logs) -->
-  <div class="horizon-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR Код">
-    <div class="horizon-modal-backdrop" id="qrModalBackdrop"></div>
+  <!-- ==================================================================
+       WEB COMPANION DIALOG
+       ================================================================== -->
+  <div class="horizon-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+    <div class="horizon-modal-backdrop" data-close-modal></div>
     <div class="horizon-modal-dialog">
       <div class="horizon-modal-box">
-        <button type="button" class="horizon-modal-close" id="qrModalClose">✕</button>
-        <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--sw-cyan);" data-i18n="tile4Title">Веб-компаньон</h4>
-        <div style="background: #ffffff; padding: 18px; border-radius: 6px; display: inline-block;">
-          <!-- SVG QR Code Illustration -->
-          <svg viewBox="0 0 100 100" width="180" height="180" fill="#000000">
-            <rect width="100" height="100" fill="#ffffff"/>
-            <!-- Corner 1 -->
-            <rect x="10" y="10" width="25" height="25" fill="#000000"/>
-            <rect x="14" y="14" width="17" height="17" fill="#ffffff"/>
-            <rect x="18" y="18" width="9" height="9" fill="#000000"/>
-            <!-- Corner 2 -->
-            <rect x="65" y="10" width="25" height="25" fill="#000000"/>
-            <rect x="69" y="14" width="17" height="17" fill="#ffffff"/>
-            <rect x="73" y="18" width="9" height="9" fill="#000000"/>
-            <!-- Corner 3 -->
-            <rect x="10" y="65" width="25" height="25" fill="#000000"/>
-            <rect x="14" y="69" width="17" height="17" fill="#ffffff"/>
-            <rect x="18" y="73" width="9" height="9" fill="#000000"/>
-            <!-- Data pattern -->
-            <rect x="42" y="12" width="6" height="6"/>
-            <rect x="52" y="18" width="6" height="6"/>
-            <rect x="42" y="32" width="6" height="6"/>
-            <rect x="52" y="42" width="6" height="6"/>
-            <rect x="22" y="45" width="6" height="6"/>
-            <rect x="32" y="52" width="6" height="6"/>
-            <rect x="65" y="45" width="6" height="6"/>
-            <rect x="75" y="55" width="6" height="6"/>
-            <rect x="45" y="65" width="6" height="6"/>
-            <rect x="55" y="75" width="6" height="6"/>
-            <rect x="70" y="70" width="8" height="8"/>
-            <rect x="82" y="82" width="8" height="8"/>
-          </svg>
-        </div>
-        <p style="font-family: var(--sw-font-mono); font-size: 0.95rem; color: var(--sw-cyan);">http://192.168.1.143:8080</p>
-        <p style="font-size: 0.85rem; color: var(--sw-text-muted); text-align: center;" data-i18n="wcHint">
-          Отсканируйте камерой смартфона в одной Wi-Fi сети для перехода в веб-интерфейс.
-        </p>
+        <h2 class="horizon-modal-title" id="qrModalTitle" tabindex="-1" data-i18n="qrTitle">Адрес веб-компаньона</h2>
+        <p class="horizon-modal-text" data-i18n="qrLead">Ссылка на веб-интерфейс своя у каждой консоли.</p>
+        <p class="horizon-code horizon-code-lg" data-i18n="qrAddressShape">http://&lt;IP консоли&gt;:8080</p>
+        <ol class="horizon-plain-list">
+          <li data-i18n="qrStep1">Откройте «Настройки → Сеть».</li>
+          <li data-i18n="qrStep2">Нажмите Минус.</li>
+          <li data-i18n="qrStep3">Отсканируйте код и введите PIN.</li>
+        </ol>
+        <button type="button" class="horizon-modal-close" id="qrModalClose" data-i18n="closeModal">Закрыть</button>
       </div>
     </div>
   </div>
 
-  <!-- Fullscreen Image Zoom Modal -->
-  <div class="horizon-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Скриншот">
-    <div class="horizon-modal-backdrop" id="imgModalBackdrop"></div>
+  <!-- ==================================================================
+       IMAGE LIGHTBOX
+       ================================================================== -->
+  <div class="horizon-modal" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="imgModalCaption" hidden>
+    <div class="horizon-modal-backdrop" data-close-modal></div>
     <div class="horizon-modal-dialog">
-      <button type="button" class="horizon-modal-close" id="imgModalClose">Закрыть ✕</button>
-      <div style="border-radius: 6px; overflow: hidden; border: 2px solid var(--sw-border); max-width: 88vw; max-height: 82vh;">
-        <img src="" alt="" id="modalImageEl" style="max-width: 88vw; max-height: 82vh; object-fit: contain; display: block;">
-      </div>
+      <figure class="horizon-lightbox-figure">
+        <img alt="" id="modalImageEl">
+        <figcaption id="imgModalCaption"></figcaption>
+      </figure>
+      <button type="button" class="horizon-modal-close" id="imgModalClose" data-i18n="closeModal">Закрыть</button>
     </div>
   </div>
+
+  <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 
   <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/switch-ui.js"></script>

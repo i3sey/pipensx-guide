@@ -1,403 +1,566 @@
 // ==========================================================================
-// pipensx - Nintendo Switch Horizon OS Native Logic
+// pipensx - Horizon OS guide logic
+// The URL hash is the only source of truth: #section/param/param
 // ==========================================================================
 
-let currentLang = 'ru';
-let activeScreen = 'home';
-let activeTileId = 'tile-overview';
-let activeSourceKey = 'direct';
+const SECTIONS = ['overview', 'install', 'sources', 'network', 'storage', 'help'];
 
-const tilesMetadata = {
-  'tile-overview': {
-    screenId: 'screen-overview',
-    titleKey: 'tile1Title',
-    subtitleKey: 'tile1Subtitle'
-  },
-  'tile-install': {
-    screenId: 'screen-install',
-    titleKey: 'tile2Title',
-    subtitleKey: 'tile2Subtitle'
-  },
-  'tile-sources': {
-    screenId: 'screen-sources',
-    titleKey: 'tile3Title',
-    subtitleKey: 'tile3Subtitle'
-  },
-  'tile-network': {
-    screenId: 'screen-network',
-    titleKey: 'tile4Title',
-    subtitleKey: 'tile4Subtitle'
-  },
-  'tile-storage': {
-    screenId: 'screen-storage',
-    titleKey: 'tile5Title',
-    subtitleKey: 'tile5Subtitle'
-  },
-  'tile-faq': {
-    screenId: 'screen-faq',
-    titleKey: 'tile6Title',
-    subtitleKey: 'tile6Subtitle'
-  }
+const SOURCE_BASE = {
+  direct: 'srcDirect',
+  torrserver: 'srcTorrserver',
+  realdebrid: 'srcRealdebrid',
+  alldebrid: 'srcAlldebrid',
+  torbox: 'srcTorbox'
 };
 
-const sourcesData = {
-  ru: {
-    direct: {
-      title: 'Напрямую из раздачи',
-      desc: 'Свич входит в раздачу напрямую и качает файлы сам. Ваш IP-адрес видят все участники раздачи. В России, Украине и остальных странах СНГ на это практически не реагируют. В Германии и Австрии провайдер может прислать претензию, иногда со счётом. Настройка не нужна.',
-      nodeLeft: 'Консоль',
-      stream: 'торрент P2P',
-      nodeRight: 'Раздача'
-    },
-    torrserver: {
-      title: 'Свой TorrServer',
-      desc: 'Консоль подключается к вашему локальному серверу TorrServer по HTTP и принимает стриминговый поток, снижая нагрузку на процессор и Wi-Fi модуль Switch.',
-      nodeLeft: 'Консоль',
-      stream: 'HTTP стрим (LAN)',
-      nodeRight: 'TorrServer'
-    },
-    realdebrid: {
-      title: 'Real-Debrid',
-      desc: 'Высокоскоростное облачное скачивание через HTTPS/CDN. Раздачи кэшируются на серверах провайдера, обеспечивая максимальную скорость интернет-канала.',
-      nodeLeft: 'Консоль',
-      stream: 'HTTPS CDN',
-      nodeRight: 'Real-Debrid'
-    },
-    alldebrid: {
-      title: 'AllDebrid',
-      desc: 'Популярный дебрид-провайдер с поддержкой шифрования трафика и мгновенного кэша для популярных релизов.',
-      nodeLeft: 'Консоль',
-      stream: 'HTTPS CDN',
-      nodeRight: 'AllDebrid'
-    },
-    torbox: {
-      title: 'TorBox',
-      desc: 'Специализированный облачный сервис загрузки торрентов с возможностью стриминга напрямую на игровые консоли.',
-      nodeLeft: 'Консоль',
-      stream: 'HTTPS CDN',
-      nodeRight: 'TorBox'
-    }
-  },
-  en: {
-    direct: {
-      title: 'Direct from Swarm',
-      desc: 'Switch joins the swarm directly via DHT/PEX and fetches pieces. Your IP is visible to peers. Completely free and zero configuration required.',
-      nodeLeft: 'Console',
-      stream: 'torrent P2P',
-      nodeRight: 'Swarm Peers'
-    },
-    torrserver: {
-      title: 'Local TorrServer',
-      desc: 'The console connects to your home TorrServer instance over HTTP, offloading BitTorrent piece processing from the Switch.',
-      nodeLeft: 'Console',
-      stream: 'HTTP stream (LAN)',
-      nodeRight: 'TorrServer'
-    },
-    realdebrid: {
-      title: 'Real-Debrid',
-      desc: 'High-speed cloud downloads through HTTPS/CDN. Content is cached on provider servers, saturating your internet connection.',
-      nodeLeft: 'Console',
-      stream: 'HTTPS CDN',
-      nodeRight: 'Real-Debrid'
-    },
-    alldebrid: {
-      title: 'AllDebrid',
-      desc: 'Encrypted cloud torrent fetcher providing instant cached access to popular titles.',
-      nodeLeft: 'Console',
-      stream: 'HTTPS CDN',
-      nodeRight: 'AllDebrid'
-    },
-    torbox: {
-      title: 'TorBox',
-      desc: 'Specialized cloud seedbox service optimized for media streaming directly to homebrew devices.',
-      nodeLeft: 'Console',
-      stream: 'HTTPS CDN',
-      nodeRight: 'TorBox'
-    }
-  }
-};
+const STEPS = [
+  { img: 'step1_ultrahand.jpg', cap: 'step1Cap' },
+  { img: 'step2_packages.jpg', cap: 'step2Cap' },
+  { img: 'step3_ultratuner.jpg', cap: 'step3Cap' },
+  { img: 'step4_homebrews.jpg', cap: 'step4Cap' },
+  { img: 'step5_pipensx_install.jpg', cap: 'step5Cap' }
+];
 
-document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
-  initI18n();
-  initClock();
-  initCarousel();
-  initScreenNavigation();
-  initSourcesList();
-  initModals();
-});
+const state = {
+  lang: 'ru',
+  section: 'overview',
+  source: 'direct',
+  step: 1,
+  flashTimer: null
+};
 
 /* --------------------------------------------------------------------------
-   1. Theme Management (Basic Black / Basic White)
+   1. Storage that never throws (blocked on file:// in some browsers)
    -------------------------------------------------------------------------- */
-function initTheme() {
-  const savedTheme = localStorage.getItem('pipensx_theme') || 'dark';
-  setTheme(savedTheme);
-
-  const themeToggle = document.getElementById('themeToggleBtn');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const active = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = active === 'dark' ? 'light' : 'dark';
-      setTheme(next);
-      localStorage.setItem('pipensx_theme', next);
-    });
+function readStore(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
   }
 }
 
-function setTheme(theme) {
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    /* private mode or blocked storage: the guide still works */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Translation
+   -------------------------------------------------------------------------- */
+function t(key) {
+  const dict = i18n[state.lang] || i18n.ru;
+  return dict[key] !== undefined ? dict[key] : key;
+}
+
+function applyI18n() {
+  const dict = i18n[state.lang] || i18n.ru;
+  document.documentElement.lang = state.lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = dict[el.dataset.i18n];
+    if (value !== undefined) el.textContent = value;
+  });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const value = dict[el.dataset.i18nAria];
+    if (value !== undefined) el.setAttribute('aria-label', value);
+  });
+
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const value = dict[el.dataset.i18nAlt];
+    if (value !== undefined) el.setAttribute('alt', value);
+  });
+
+  const themeLabel = document.getElementById('themeLabel');
+  if (themeLabel) {
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    themeLabel.textContent = theme === 'dark' ? t('themeNameDark') : t('themeNameLight');
+  }
+
+  const langLabel = document.getElementById('langLabel');
+  if (langLabel) langLabel.textContent = state.lang.toUpperCase();
+
+  const locationLabel = document.getElementById('locationLabel');
+  if (locationLabel) locationLabel.textContent = t('nav' + capitalize(state.section));
+
+  document.querySelectorAll('.horizon-share-btn').forEach(btn => btn.classList.remove('is-copied'));
+
+  refreshStepFigure();
+  renderSourceDetail();
+  updateDocumentTitle();
+}
+
+function setLanguage(lang, persist) {
+  if (!i18n[lang]) return;
+  state.lang = lang;
+  applyI18n();
+  if (persist) writeStore('pipensx_lang', lang);
+}
+
+/* --------------------------------------------------------------------------
+   3. Theme
+   -------------------------------------------------------------------------- */
+function setTheme(theme, persist) {
   document.documentElement.setAttribute('data-theme', theme);
   const themeLabel = document.getElementById('themeLabel');
   if (themeLabel) {
-    themeLabel.textContent = theme === 'dark' ? i18n[currentLang].themeNameDark : i18n[currentLang].themeNameLight;
+    themeLabel.textContent = theme === 'dark' ? t('themeNameDark') : t('themeNameLight');
   }
+  if (persist) writeStore('pipensx_theme', theme);
 }
 
 /* --------------------------------------------------------------------------
-   2. Internationalization (RU / EN)
+   4. Routing: #install, #install/pc, #install/wifi/4, #sources/torbox, #help/applet
    -------------------------------------------------------------------------- */
-function initI18n() {
-  const savedLang = localStorage.getItem('pipensx_lang') || 'ru';
-  setLanguage(savedLang);
+function parseRoute() {
+  let raw = location.hash.replace(/^#\/?/, '');
+  try {
+    raw = decodeURIComponent(raw);
+  } catch (error) {
+    raw = '';
+  }
 
-  const langBtn = document.getElementById('langToggleBtn');
-  if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      const nextLang = currentLang === 'ru' ? 'en' : 'ru';
-      setLanguage(nextLang);
-      localStorage.setItem('pipensx_lang', nextLang);
-    });
+  const [rawSection, a = '', b = ''] = raw.split('/');
+  const section = SECTIONS.includes(rawSection) ? rawSection : 'overview';
+  return { section, a, b };
+}
+
+function replaceHash(hash) {
+  if (location.hash === hash) return;
+  try {
+    history.replaceState(null, '', hash);
+  } catch (error) {
+    // file:// and some sandboxes refuse history updates: keep the state in memory
+    location.hash = hash;
   }
 }
 
-function setLanguage(lang) {
-  if (!i18n[lang]) return;
-  currentLang = lang;
-  document.documentElement.lang = lang;
-
-  const langLabel = document.getElementById('langLabel');
-  if (langLabel) {
-    langLabel.textContent = lang.toUpperCase();
-  }
-
-  // Update data-i18n elements
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (i18n[lang][key]) {
-      el.textContent = i18n[lang][key];
-    }
-  });
-
-  // Update theme label text
-  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-  const themeLabel = document.getElementById('themeLabel');
-  if (themeLabel) {
-    themeLabel.textContent = currentTheme === 'dark' ? i18n[currentLang].themeNameDark : i18n[currentLang].themeNameLight;
-  }
-
-  // Update carousel active title
-  updateCarouselLabel();
-
-  // Update download sources detail
-  renderSourceDetails(activeSourceKey);
-}
-
-/* --------------------------------------------------------------------------
-   3. Clock
-   -------------------------------------------------------------------------- */
-function initClock() {
-  function updateTime() {
-    const clockEl = document.getElementById('horizonClock');
-    if (!clockEl) return;
-    const now = new Date();
-    const h = String(now.getHours()).padStart(2, '0');
-    const m = String(now.getMinutes()).padStart(2, '0');
-    clockEl.textContent = `${h}:${m}`;
-  }
-  updateTime();
-  setInterval(updateTime, 1000);
-}
-
-/* --------------------------------------------------------------------------
-   4. Carousel Logic
-   -------------------------------------------------------------------------- */
-function initCarousel() {
-  const tiles = document.querySelectorAll('.horizon-game-tile');
-  tiles.forEach(tile => {
-    tile.addEventListener('click', () => {
-      tiles.forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      activeTileId = tile.id;
-      updateCarouselLabel();
-
-      // Scroll tile into center view
-      tile.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    });
-
-    // Double click or enter directly opens screen
-    tile.addEventListener('dblclick', () => {
-      const targetScreen = tilesMetadata[tile.id].screenId;
-      showScreen(targetScreen);
-    });
-  });
-
-  updateCarouselLabel();
-}
-
-function updateCarouselLabel() {
-  const titleEl = document.getElementById('activeTileTitle');
-  const subEl = document.getElementById('activeTileSubtitle');
-  const meta = tilesMetadata[activeTileId];
-
-  if (meta && titleEl && subEl) {
-    titleEl.textContent = i18n[currentLang][meta.titleKey];
-    subEl.textContent = i18n[currentLang][meta.subtitleKey];
-  }
-}
-
-/* --------------------------------------------------------------------------
-   5. Screen Navigation
-   -------------------------------------------------------------------------- */
-function initScreenNavigation() {
-  // Bottom launch button
-  const launchBtn = document.getElementById('btnActionLaunch');
-  if (launchBtn) {
-    launchBtn.addEventListener('click', () => {
-      if (activeScreen === 'home') {
-        const targetScreen = tilesMetadata[activeTileId].screenId;
-        showScreen(targetScreen);
-      }
-    });
-  }
-
-  // Bottom back button
-  const backBtn = document.getElementById('btnActionBack');
-  if (backBtn) {
-    backBtn.addEventListener('click', () => {
-      showScreen('home');
-    });
-  }
-
-  // Quick Action circle tools on home
-  document.querySelectorAll('.horizon-circle-tool').forEach(tool => {
-    tool.addEventListener('click', () => {
-      const target = tool.getAttribute('data-open-screen');
-      if (target) {
-        showScreen(target);
-      }
-    });
-  });
-}
-
-function showScreen(screenId) {
-  activeScreen = screenId;
+function renderRoute(isInitial) {
+  const route = parseRoute();
+  state.section = route.section;
 
   document.querySelectorAll('.horizon-screen').forEach(screen => {
-    screen.classList.toggle('active', screen.id === screenId);
+    const active = screen.dataset.section === route.section;
+    screen.classList.toggle('is-active', active);
+    if (active) screen.scrollTop = 0;
   });
 
-  // Update Bottom Horizon prompt bar
-  const isHome = screenId === 'home';
-  const homePrompts = document.getElementById('promptsHome');
-  const subPrompts = document.getElementById('promptsSub');
+  document.querySelectorAll('.horizon-nav-btn').forEach(btn => {
+    const active = btn.dataset.route === route.section;
+    btn.classList.toggle('is-active', active);
+    if (active) {
+      btn.setAttribute('aria-current', 'page');
+      centerInSidebar(btn);
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
 
-  if (homePrompts && subPrompts) {
-    homePrompts.style.display = isHome ? 'flex' : 'none';
-    subPrompts.style.display = isHome ? 'none' : 'flex';
+  const locationLabel = document.getElementById('locationLabel');
+  if (locationLabel) locationLabel.textContent = t('nav' + capitalize(route.section));
+
+  let anchor = null;
+
+  if (route.section === 'install') {
+    const tab = route.a === 'pc' ? 'pc' : 'wifi';
+    const step = Number(route.b);
+    if (tab === 'wifi' && step >= 1 && step <= STEPS.length) state.step = step;
+    setInstallTab(tab);
+    refreshStepFigure();
+  }
+
+  if (route.section === 'sources') {
+    setSource(SOURCE_BASE[route.a] ? route.a : state.source);
+  }
+
+  if (route.section === 'help' && route.a) {
+    anchor = document.getElementById('faq-' + route.a);
+    const block = document.getElementById('help-' + route.a);
+    if (!anchor && block) {
+      block.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  if (route.section === 'help') {
+    document.querySelectorAll('.horizon-faq').forEach(item => {
+      item.open = item === anchor;
+    });
+  }
+
+  updateDocumentTitle();
+
+  if (isInitial) return;
+
+  if (anchor) {
+    anchor.scrollIntoView({ block: 'center' });
+    anchor.querySelector('summary').focus({ preventScroll: true });
+  } else {
+    focusScreen(route.section);
+  }
+}
+
+function capitalize(value) {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+// The sidebar turns into a horizontal strip on small screens: keep the current item visible
+function centerInSidebar(button) {
+  const nav = button.closest('.horizon-sidebar');
+  if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = button.getBoundingClientRect();
+  nav.scrollLeft += btnRect.left - navRect.left - (nav.clientWidth - btnRect.width) / 2;
+}
+
+function updateDocumentTitle() {
+  document.title = `${t('nav' + capitalize(state.section))} · ${t('appName')}`;
+}
+
+function navigate(section) {
+  if (location.hash === '#' + section) {
+    renderRoute(false);
+    return;
+  }
+  location.hash = section;
+}
+
+function focusScreen(section) {
+  const screen = document.getElementById('screen-' + section);
+  if (!screen) return;
+
+  const heading = screen.querySelector('.horizon-section-title');
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+/* --------------------------------------------------------------------------
+   5. Install: tabs and the step preview
+   -------------------------------------------------------------------------- */
+function setInstallTab(tab) {
+  document.querySelectorAll('.horizon-tab').forEach(button => {
+    const active = button.dataset.tab === tab;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
+  });
+
+  document.getElementById('panelWifi').hidden = tab !== 'wifi';
+  document.getElementById('panelPc').hidden = tab !== 'pc';
+}
+
+function initInstallTabs() {
+  const tabs = Array.from(document.querySelectorAll('.horizon-tab'));
+
+  tabs.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const tab = button.dataset.tab;
+      setInstallTab(tab);
+      replaceHash(tab === 'pc' ? '#install/pc' : '#install/wifi/' + state.step);
+    });
+
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+
+  document.querySelectorAll('.horizon-step').forEach(button => {
+    button.addEventListener('click', () => {
+      state.step = Number(button.dataset.step);
+      refreshStepFigure();
+      replaceHash('#install/wifi/' + state.step);
+    });
+  });
+
+  refreshStepFigure();
+}
+
+function refreshStepFigure() {
+  const steps = document.querySelectorAll('.horizon-step');
+  if (!steps.length) return;
+
+  const current = STEPS[state.step - 1] || STEPS[0];
+
+  steps.forEach(button => {
+    const active = Number(button.dataset.step) === state.step;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+
+  const img = document.getElementById('stepFigureImg');
+  const btn = document.getElementById('stepFigureBtn');
+  const cap = document.getElementById('stepFigureCap');
+  const src = './assets/images/' + current.img;
+
+  if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+  img.dataset.i18nAlt = current.cap;
+  img.setAttribute('alt', t(current.cap));
+  if (btn) btn.dataset.zoom = src;
+  if (cap) {
+    cap.dataset.i18n = current.cap;
+    cap.textContent = t(current.cap);
   }
 }
 
 /* --------------------------------------------------------------------------
-   6. Download Modes List
+   6. Download sources
    -------------------------------------------------------------------------- */
-function initSourcesList() {
-  const rowItems = document.querySelectorAll('.horizon-row-card');
-  rowItems.forEach(row => {
+function setSource(key) {
+  if (!SOURCE_BASE[key]) return;
+  state.source = key;
+
+  document.querySelectorAll('[data-source]').forEach(row => {
+    const active = row.dataset.source === key;
+    row.classList.toggle('is-active', active);
+    row.setAttribute('aria-checked', String(active));
+  });
+
+  renderSourceDetail();
+}
+
+function renderSourceDetail() {
+  const base = SOURCE_BASE[state.source];
+  if (!base) return;
+
+  const title = document.getElementById('sourceDetailTitle');
+  const desc = document.getElementById('sourceDetailDesc');
+  const stream = document.getElementById('sourceStreamText');
+  const right = document.getElementById('sourceNodeRight');
+
+  if (title) title.textContent = t(base + 'Title');
+  if (desc) desc.textContent = t(base + 'Desc');
+  if (stream) stream.textContent = t(base + 'Stream');
+  if (right) right.textContent = t(base + 'Right');
+}
+
+function initSources() {
+  const rows = Array.from(document.querySelectorAll('[data-source]'));
+
+  rows.forEach((row, index) => {
     row.addEventListener('click', () => {
-      rowItems.forEach(r => r.classList.remove('active'));
-      row.classList.add('active');
-      activeSourceKey = row.getAttribute('data-source');
-      renderSourceDetails(activeSourceKey);
+      setSource(row.dataset.source);
+      replaceHash('#sources/' + row.dataset.source);
+    });
+
+    row.addEventListener('keydown', event => {
+      const isNext = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+      const isPrev = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
+      if (!isNext && !isPrev) return;
+      event.preventDefault();
+      const next = rows[(index + (isNext ? 1 : rows.length - 1)) % rows.length];
+      next.focus();
+      next.click();
     });
   });
-
-  renderSourceDetails(activeSourceKey);
-}
-
-function renderSourceDetails(key) {
-  const dict = sourcesData[currentLang] || sourcesData.ru;
-  const data = dict[key];
-  if (!data) return;
-
-  const titleEl = document.getElementById('sourceDetailTitle');
-  const descEl = document.getElementById('sourceDetailDesc');
-  const nodeLeft = document.getElementById('sourceNodeLeft');
-  const streamText = document.getElementById('sourceStreamText');
-  const nodeRight = document.getElementById('sourceNodeRight');
-
-  if (titleEl) titleEl.textContent = data.title;
-  if (descEl) descEl.textContent = data.desc;
-  if (nodeLeft) nodeLeft.textContent = data.nodeLeft;
-  if (streamText) streamText.textContent = data.stream;
-  if (nodeRight) nodeRight.textContent = data.nodeRight;
 }
 
 /* --------------------------------------------------------------------------
-   7. Modals: Web QR & Lightbox
+   7. Help: one open question at a time, each one linkable
    -------------------------------------------------------------------------- */
+function initFaq() {
+  const items = Array.from(document.querySelectorAll('.horizon-faq'));
+
+  items.forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        items.forEach(other => {
+          if (other !== item) other.open = false;
+        });
+      }
+
+      const open = items.find(entry => entry.open);
+      if (location.hash.startsWith('#help')) {
+        replaceHash(open ? '#help/' + open.id.replace('faq-', '') : '#help');
+      }
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   8. Share: copy a link to whatever is open right now
+   -------------------------------------------------------------------------- */
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+
+function fallbackCopy(text) {
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.appendChild(field);
+  field.select();
+  try {
+    document.execCommand('copy');
+  } catch (error) {
+    /* nothing else we can do; the URL is still visible in the address bar */
+  }
+  document.body.removeChild(field);
+}
+
+function announce(message) {
+  const live = document.getElementById('liveStatus');
+  if (live) live.textContent = message;
+}
+
+function initShare() {
+  document.querySelectorAll('[data-share]').forEach(button => {
+    const label = button.querySelector('[data-i18n]');
+
+    button.addEventListener('click', () => {
+      copyText(location.href);
+      button.classList.add('is-copied');
+      if (label) label.textContent = t('linkCopied');
+      announce(t('linkCopied'));
+
+      if (state.flashTimer) clearTimeout(state.flashTimer);
+      state.flashTimer = setTimeout(() => {
+        button.classList.remove('is-copied');
+        if (label) label.textContent = t('copyLink');
+      }, 1600);
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   9. Modals
+   -------------------------------------------------------------------------- */
+const modalState = { open: null, lastFocus: null };
+
+function openModal(modal) {
+  if (!modal) return;
+  modalState.lastFocus = document.activeElement;
+  modal.hidden = false;
+  modalState.open = modal;
+
+  const target = modal.querySelector('.horizon-modal-close') || modal;
+  target.focus();
+}
+
+function closeModal(modal) {
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  if (modalState.open === modal) modalState.open = null;
+  if (modalState.lastFocus && document.contains(modalState.lastFocus)) {
+    modalState.lastFocus.focus();
+  }
+  modalState.lastFocus = null;
+}
+
+function trapFocus(event) {
+  const modal = modalState.open;
+  if (!modal || event.key !== 'Tab') return;
+
+  const focusable = modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+  if (!focusable.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 function initModals() {
-  // Web QR modal trigger
-  const qrBtn = document.getElementById('btnActionQr');
   const qrModal = document.getElementById('qrModal');
-  const qrClose = document.getElementById('qrModalClose');
-  const qrBackdrop = document.getElementById('qrModalBackdrop');
-
-  function openQrModal() {
-    if (qrModal) qrModal.classList.add('active');
-  }
-
-  function closeQrModal() {
-    if (qrModal) qrModal.classList.remove('active');
-  }
-
-  if (qrBtn) qrBtn.addEventListener('click', openQrModal);
-  if (qrClose) qrClose.addEventListener('click', closeQrModal);
-  if (qrBackdrop) qrBackdrop.addEventListener('click', closeQrModal);
-
-  // Lightbox modal for image zooms
   const imgModal = document.getElementById('imgModal');
-  const imgModalEl = document.getElementById('modalImageEl');
-  const imgClose = document.getElementById('imgModalClose');
-  const imgBackdrop = document.getElementById('imgModalBackdrop');
+  const imgEl = document.getElementById('modalImageEl');
+  const imgCaption = document.getElementById('imgModalCaption');
 
-  function openImage(src) {
-    if (imgModal && imgModalEl) {
-      imgModalEl.src = src;
-      imgModal.classList.add('active');
-    }
-  }
+  document.getElementById('btnActionQr').addEventListener('click', () => openModal(qrModal));
+  document.getElementById('qrModalClose').addEventListener('click', () => closeModal(qrModal));
+  document.getElementById('imgModalClose').addEventListener('click', () => closeModal(imgModal));
 
-  function closeImage() {
-    if (imgModal && imgModalEl) {
-      imgModal.classList.remove('active');
-      imgModalEl.src = '';
-    }
-  }
+  document.querySelectorAll('[data-close-modal]').forEach(backdrop => {
+    backdrop.addEventListener('click', () => closeModal(backdrop.closest('.horizon-modal')));
+  });
 
-  document.querySelectorAll('.zoomable-screen').forEach(img => {
-    img.addEventListener('click', () => {
-      openImage(img.src);
+  document.querySelectorAll('.horizon-figure-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const figure = button.closest('figure');
+      const image = button.querySelector('img');
+      imgEl.src = button.dataset.zoom || image.src;
+      imgEl.alt = image.alt || '';
+      imgCaption.textContent = figure ? figure.querySelector('figcaption').textContent : image.alt;
+      openModal(imgModal);
     });
   });
 
-  if (imgClose) imgClose.addEventListener('click', closeImage);
-  if (imgBackdrop) imgBackdrop.addEventListener('click', closeImage);
-
-  // ESC to close
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeQrModal();
-      closeImage();
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (!qrModal.hidden) closeModal(qrModal);
+      if (!imgModal.hidden) closeModal(imgModal);
+      return;
     }
+    trapFocus(event);
   });
 }
+
+/* --------------------------------------------------------------------------
+   10. Shell
+   -------------------------------------------------------------------------- */
+function initClock() {
+  const clock = document.getElementById('horizonClock');
+  if (!clock) return;
+
+  const update = () => {
+    const now = new Date();
+    clock.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  };
+
+  update();
+  setInterval(update, 15000);
+}
+
+function initShell() {
+  document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    setTheme(current === 'dark' ? 'light' : 'dark', true);
+  });
+
+  document.getElementById('langToggleBtn').addEventListener('click', () => {
+    setLanguage(state.lang === 'ru' ? 'en' : 'ru', true);
+  });
+
+  // The skip link must not become a route: it only moves focus
+  document.querySelector('.skip-link').addEventListener('click', event => {
+    event.preventDefault();
+    const viewport = document.getElementById('mainViewport');
+    viewport.focus();
+    viewport.scrollIntoView({ block: 'start' });
+  });
+
+  window.addEventListener('hashchange', () => renderRoute(false));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  state.lang = readStore('pipensx_lang') || 'ru';
+  setTheme(readStore('pipensx_theme') || 'dark', false);
+
+  initShell();
+  initClock();
+  initInstallTabs();
+  initSources();
+  initFaq();
+  initShare();
+  initModals();
+
+  applyI18n();
+  renderRoute(true);
+});
