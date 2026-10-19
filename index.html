@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pipensx — Интерактивный гайд по установке и настройке</title>
+  <meta name="description" content="Полное интерактивное руководство по установке и использованию pipensx — нативного BitTorrent-клиента и установщика игр для Nintendo Switch.">
+  <link rel="icon" type="image/png" href="./assets/images/icon.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="#" class="logo-wrapper">
+        <img src="./assets/images/icon.png" alt="pipensx logo" class="logo-img">
+        <div class="logo-text">
+          <span class="logo-title">pipensx</span>
+          <span class="logo-badge">Guide</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">О проекте</a>
+        <a href="#install" class="nav-highlight">Установка</a>
+        <a href="#first-launch">Первый запуск</a>
+        <a href="#features">Возможности</a>
+        <a href="#web-companion">Веб-компаньон</a>
+        <a href="#controls">Управление</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+          </svg>
+          Скачать .NRO
+        </a>
+        <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" title="GitHub Репозиторий">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <button class="mobile-menu-toggle" id="menuToggle" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-glow"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span>
+          <span>Nintendo Switch Homebrew</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="gradient-text">pipensx</span>
+          <br>Новый способ качать игры прямо на Switch
+        </h1>
+        <p class="hero-subtitle">
+          Нативный BitTorrent-клиент с поддержкой потоковой установки на лету (sequential streaming install),
+          современным Borealis UI, веб-компаньоном для смартфона и интеграцией с Debrid / TorrServer.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">⚡ Установка на лету</span>
+          <span class="tag">📱 Веб-компаньон</span>
+          <span class="tag">🌐 Debrid & TorrServer</span>
+          <span class="tag">🎯 Ultra Tuner интеграция</span>
+          <span class="tag">🎮 Borealis UI</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#install" class="btn btn-primary btn-lg">
+            <span>🎮 Начать установку</span>
+          </a>
+          <a href="#first-launch" class="btn btn-secondary btn-lg">
+            <span>📖 Как пользоваться</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <div class="switch-frame">
+          <div class="switch-bezel">
+            <div class="switch-screen">
+              <img src="./assets/images/catalog_view.jpg" alt="Интерфейс каталога pipensx" class="hero-img zoomable-img" data-caption="Главный каталог pipensx на Nintendo Switch">
+              <div class="switch-overlay-info">
+                <span>pipensx • Native Borealis App</span>
+              </div>
+            </div>
+          </div>
+          <div class="joycon joycon-left">
+            <div class="joycon-stick"></div>
+            <div class="joycon-dpad">
+              <span class="d-up"></span>
+              <span class="d-right"></span>
+              <span class="d-down"></span>
+              <span class="d-left"></span>
+            </div>
+            <div class="joycon-btn-minus">-</div>
+          </div>
+          <div class="joycon joycon-right">
+            <div class="joycon-btn-plus">+</div>
+            <div class="joycon-abxy">
+              <span class="btn-x">X</span>
+              <span class="btn-a">A</span>
+              <span class="btn-b">B</span>
+              <span class="btn-y">Y</span>
+            </div>
+            <div class="joycon-stick"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Stats / Highlights -->
+  <section class="highlights-section" id="about">
+    <div class="container">
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-icon cyan-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Установка без ожидания</h3>
+          <p class="feature-desc">
+            Технология <strong>Sequential Install</strong> устанавливает NSP/NSZ пакеты параллельно с получением торрент-блоков. Не нужно ждать полной загрузки на SD-карту.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon red-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Веб-компаньон в браузере</h3>
+          <p class="feature-desc">
+            Нажмите кнопку <code>Minus (-)</code>, отсканируйте камерой телефона QR-код и управляйте загрузками, добавляйте magnet-ссылки и следите за статусом со смартфона или ПК.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon blue-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Свобода выбора источников</h3>
+          <p class="feature-desc">
+            Поддерживает прямое P2P-скачивание (DHT/PEX), свой локальный TorrServer или облачные дебрид-сервисы (Real-Debrid, TorBox, AllDebrid) с шифрованием и защитой от провайдера.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Installation Guide -->
+  <section class="section install-section" id="install">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Пошаговое руководство</span>
+        <h2 class="section-title">Интерактивная установка pipensx</h2>
+        <p class="section-subtitle">
+          Выберите удобный способ установки: в один клик прямо со Switch через Ultra Tuner или вручную через компьютер.
+        </p>
+      </div>
+
+      <!-- Installation Method Tabs -->
+      <div class="tab-controls">
+        <button class="tab-btn active" data-tab="tab-ultratuner">
+          <span class="tab-icon">⚡</span>
+          <span class="tab-text">
+            <strong>Через Ultrahand / Ultra Tuner</strong>
+            <small>Рекомендуемый способ • Прямо со Switch без ПК</small>
+          </span>
+        </button>
+        <button class="tab-btn" data-tab="tab-manual">
+          <span class="tab-icon">💻</span>
+          <span class="tab-text">
+            <strong>Вручную через ПК / DBI</strong>
+            <small>Классический метод через копирование на SD</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- Method 1: Ultra Tuner Interactive Wizard -->
+      <div class="tab-content active" id="tab-ultratuner">
+        <div class="wizard-container">
+          <div class="wizard-steps-bar">
+            <button class="wizard-step-node active" data-step="1">
+              <span class="node-num">1</span>
+              <span class="node-title">Оверлей</span>
+            </button>
+            <div class="step-line"></div>
+            <button class="wizard-step-node" data-step="2">
+              <span class="node-num">2</span>
+              <span class="node-title">Packages</span>
+            </button>
+            <div class="step-line"></div>
+            <button class="wizard-step-node" data-step="3">
+              <span class="node-num">3</span>
+              <span class="node-title">Ultra Tuner</span>
+            </button>
+            <div class="step-line"></div>
+            <button class="wizard-step-node" data-step="4">
+              <span class="node-num">4</span>
+              <span class="node-title">Homebrews</span>
+            </button>
+            <div class="step-line"></div>
+            <button class="wizard-step-node" data-step="5">
+              <span class="node-num">5</span>
+              <span class="node-title">Установка</span>
+            </button>
+          </div>
+
+          <!-- Wizard Slides -->
+          <div class="wizard-slide-box">
+            <!-- Step 1 -->
+            <div class="wizard-slide active" data-slide="1">
+              <div class="slide-grid">
+                <div class="slide-media">
+                  <div class="image-card">
+                    <img src="./assets/images/step1_ultrahand.jpg" alt="Открытие оверлея Ultrahand" class="zoomable-img" data-caption="Шаг 1: Главное меню оверлея Ultrahand">
+                    <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+                  </div>
+                </div>
+                <div class="slide-info">
+                  <div class="step-badge">Шаг 1 из 5</div>
+                  <h3>Откройте оверлей Ultrahand</h3>
+                  <p>
+                    Находясь на главном экране консоли или в любой игре, откройте меню оверлея Ultrahand с помощью вашей горячей комбинации.
+                  </p>
+                  <div class="controller-combo">
+                    <span class="btn-cap">L</span>
+                    <span class="plus-sign">+</span>
+                    <span class="btn-cap">D-Pad Вниз 🠗</span>
+                    <span class="plus-sign">+</span>
+                    <span class="btn-cap">R3 (Клик стика)</span>
+                  </div>
+                  <div class="note-box">
+                    <strong>💡 Обратите внимание:</strong>
+                    В самом низу экрана оверлея есть подсказка <code>(R) Packages</code>. Для перехода в репозиторий пакетов нам понадобится именно эта кнопка.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="wizard-slide" data-slide="2">
+              <div class="slide-grid">
+                <div class="slide-media">
+                  <div class="image-card">
+                    <img src="./assets/images/step2_packages.jpg" alt="Вкладка Packages в Ultrahand" class="zoomable-img" data-caption="Шаг 2: Вкладка Packages и выбор Ultra Tuner">
+                    <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+                  </div>
+                </div>
+                <div class="slide-info">
+                  <div class="step-badge">Шаг 2 из 5</div>
+                  <h3>Перейдите во вкладку Packages</h3>
+                  <p>
+                    Нажмите правый бампер <span class="btn-cap">R</span> на контроллере. Меню переключится с <code>Overlays</code> на список <code>Packages</code>.
+                  </p>
+                  <p>
+                    В списке выберите пункт <strong>Ultra Tuner</strong> и нажмите кнопку <span class="btn-cap btn-a">A (OK)</span>.
+                  </p>
+                  <div class="info-pill">
+                    <span class="pill-dot"></span>
+                    <span>Ultra Tuner содержит встроенный каталог и менеджер загрузок хоумбрю софта.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wizard-slide" data-slide="3">
+              <div class="slide-grid">
+                <div class="slide-media">
+                  <div class="image-card">
+                    <img src="./assets/images/step3_ultratuner.jpg" alt="Главное меню Ultra Tuner" class="zoomable-img" data-caption="Шаг 3: Меню Ultra Tuner -> Software">
+                    <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+                  </div>
+                </div>
+                <div class="slide-info">
+                  <div class="step-badge">Шаг 3 из 5</div>
+                  <h3>Перейдите в раздел Software</h3>
+                  <p>
+                    В открывшемся пакете Ultra Tuner спуститесь к блоку <strong>Downloads</strong>.
+                  </p>
+                  <p>
+                    Нажмите на пункт <strong>Software</strong> и подтвердите переход кнопкой <span class="btn-cap btn-a">A</span>.
+                  </p>
+                  <div class="note-box note-cyan">
+                    <strong>Информация:</strong> Ultra Tuner позволяет скачивать и обновлять популярные хоумбрю-приложения без необходимости извлекать SD-карту.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="wizard-slide" data-slide="4">
+              <div class="slide-grid">
+                <div class="slide-media">
+                  <div class="image-card">
+                    <img src="./assets/images/step4_homebrews.jpg" alt="Выбор категории Homebrews" class="zoomable-img" data-caption="Шаг 4: Выбор подраздела Homebrews">
+                    <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+                  </div>
+                </div>
+                <div class="slide-info">
+                  <div class="step-badge">Шаг 4 из 5</div>
+                  <h3>Выберите категорию Homebrews</h3>
+                  <p>
+                    В меню загрузки доступны различные категории (Homebrews, Overlays, Other).
+                  </p>
+                  <p>
+                    Выберите самый верхний пункт <strong>Homebrews</strong> и нажмите клавишу <span class="btn-cap btn-a">A</span>.
+                  </p>
+                  <div class="info-pill">
+                    <span class="pill-dot"></span>
+                    <span>Убедитесь, что Switch подключён к сети Wi-Fi для обновления списков.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="wizard-slide" data-slide="5">
+              <div class="slide-grid">
+                <div class="slide-media">
+                  <div class="image-card">
+                    <img src="./assets/images/step5_pipensx_install.jpg" alt="Установка pipensx в списке" class="zoomable-img" data-caption="Шаг 5: Выбор pipensx (Latest) и запуск инсталляции">
+                    <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+                  </div>
+                </div>
+                <div class="slide-info">
+                  <div class="step-badge">Шаг 5 из 5</div>
+                  <h3>Установите pipensx</h3>
+                  <p>
+                    В списке приложений найдите <strong>pipensx</strong> (статус <code>Latest</code>).
+                  </p>
+                  <p>
+                    Нажмите <span class="btn-cap btn-a">A (OK)</span>. Ultra Tuner автоматически скачает свежую сборку и распакует исполняемый файл <code>pipensx.nro</code> в нужную папку на карте памяти.
+                  </p>
+                  <div class="alert-box alert-warning">
+                    <div class="alert-title">⚠️ ВАЖНО: Первый запуск приложения!</div>
+                    <p>
+                      Никогда не запускайте pipensx через <strong>Галерею (Album / Applet Mode)</strong>! В апплет-режиме консоль выделяет приложению слишком мало оперативной памяти.
+                    </p>
+                    <p>
+                      <strong>Правильный запуск:</strong> Зажмите и удерживайте кнопку <span class="btn-cap">R</span> на контроллере и запустите <strong>любую установленную игру</strong> на главном экране Switch. Откроется hbmenu в режиме Title Override / Application Mode с полным доступом к ресурсам!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wizard Navigation Footer -->
+          <div class="wizard-nav">
+            <button class="btn btn-secondary wizard-prev-btn" disabled>
+              ← Назад
+            </button>
+            <span class="wizard-counter">Шаг <span id="currentStepNum">1</span> из 5</span>
+            <button class="btn btn-primary wizard-next-btn">
+              Далее →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Method 2: Manual Installation via PC / DBI -->
+      <div class="tab-content" id="tab-manual">
+        <div class="manual-install-card">
+          <div class="manual-steps">
+            <div class="m-step">
+              <div class="m-step-num">1</div>
+              <div class="m-step-body">
+                <h4>Скачайте файл приложения</h4>
+                <p>Скачайте последнюю версию <code>pipensx.nro</code> с официального репозитория GitHub Releases:</p>
+                <div class="code-box">
+                  <code>https://github.com/i3sey/pipensx/releases/latest/download/pipensx.nro</code>
+                  <button class="copy-btn" data-copy="https://github.com/i3sey/pipensx/releases/latest/download/pipensx.nro">Копировать</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-step">
+              <div class="m-step-num">2</div>
+              <div class="m-step-body">
+                <h4>Подключите карту памяти консоли</h4>
+                <p>Подключите microSD к ПК через картридер или используйте <strong>DBI</strong> (режим <code>Run MTP Responder</code>):</p>
+                <ul>
+                  <li>Откройте DBI на консоли Switch</li>
+                  <li>Выберите <strong>Run MTP Responder</strong> и подключите Switch кабелем USB-C к ПК</li>
+                  <li>Откройте появившийся диск <strong>1: External SD Card</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="m-step">
+              <div class="m-step-num">3</div>
+              <div class="m-step-body">
+                <h4>Поместите файл в целевую директорию</h4>
+                <p>Создайте папку <code>switch/pipensx/</code> и скопируйте туда скачанный файл:</p>
+                <div class="code-box">
+                  <code>SD:/switch/pipensx/pipensx.nro</code>
+                  <button class="copy-btn" data-copy="SD:/switch/pipensx/pipensx.nro">Копировать</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-step">
+              <div class="m-step-num">4</div>
+              <div class="m-step-body">
+                <h4>Запуск в Application Mode (Title Override)</h4>
+                <p>Безопасно отключите кабель или вставьте карту обратно в Switch. Зажмите кнопку <span class="btn-cap">R</span> и запустите любую установленную игру для входа в Homebrew Menu с полным объёмом RAM.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- First Launch & Interactive Configuration Guide -->
+  <section class="section launch-section" id="first-launch">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Начало работы</span>
+        <h2 class="section-title">Первый запуск: выбор режима скачивания</h2>
+        <p class="section-subtitle">
+          При первом запуске pipensx спросит, какой режим загрузки вы предпочитаете. Интерактивно исследуйте варианты ниже.
+        </p>
+      </div>
+
+      <div class="launch-split">
+        <div class="launch-preview">
+          <div class="image-card">
+            <img src="./assets/images/guide_download_mode.jpg" alt="Экран выбора метода загрузки в pipensx" class="zoomable-img" data-caption="Первый запуск: выбор способа загрузки релизов">
+            <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+          </div>
+        </div>
+        <div class="launch-interactive">
+          <div class="mode-selector-tabs">
+            <button class="mode-tab active" data-mode="direct">
+              <span class="mode-badge-free">Бесплатно</span>
+              <strong>Напрямую из раздачи</strong>
+            </button>
+            <button class="mode-tab" data-mode="torrserver">
+              <span class="mode-badge-free">Бесплатно</span>
+              <strong>Свой TorrServer</strong>
+            </button>
+            <button class="mode-tab" data-mode="debrid">
+              <span class="mode-badge-paid">Подписка</span>
+              <strong>Real-Debrid / TorBox / AllDebrid</strong>
+            </button>
+          </div>
+
+          <!-- Mode Details Content -->
+          <div class="mode-info-card" id="modeInfoCard">
+            <!-- Populated via JS / Dynamic -->
+            <div class="mode-card-header">
+              <h3 id="modeTitle">Напрямую из раздачи (Direct P2P)</h3>
+              <span class="mode-pill-rec" id="modeRecBadge">Идеально для РФ и СНГ</span>
+            </div>
+            <div class="mode-diagram" id="modeDiagram">
+              <div class="diagram-node">Консоль Switch</div>
+              <div class="diagram-arrow">
+                <span>торрент P2P</span>
+                <div class="arrow-line"></div>
+              </div>
+              <div class="diagram-node">Пиры раздачи</div>
+            </div>
+            <p class="mode-description" id="modeDesc">
+              Switch подключается к торрент-сети напрямую через DHT и PEX и качает файл собственными силами.
+              Настройка не требуется — работает «из коробки». В РФ и большинстве стран СНГ это полностью комфортный и бесплатный способ без ограничений.
+            </p>
+            <div class="mode-features-list" id="modeFeatures">
+              <div class="m-feat">✅ 100% бесплатно и без регистрации</div>
+              <div class="m-feat">✅ Не требует внешних серверов или ПК</div>
+              <div class="m-feat">ℹ️ Для Германии/Австрии провайдеры могут отслеживать IP (в таких странах лучше Debrid)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Web Companion Section -->
+  <section class="section web-companion-section" id="web-companion">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Супер-фича</span>
+        <h2 class="section-title">Веб-компаньон: управление со смартфона</h2>
+        <p class="section-subtitle">
+          Забудьте про набор текста джойстиком! Управляйте загрузками pipensx прямо из мобильного браузера.
+        </p>
+      </div>
+
+      <div class="grid-2-valign">
+        <div class="wc-content">
+          <div class="wc-steps">
+            <div class="wc-step-item">
+              <div class="wc-badge">1</div>
+              <div>
+                <h4>Откройте QR-код в pipensx</h4>
+                <p>Находясь в любом меню программы на Switch, просто нажмите кнопку <span class="btn-cap btn-minus">- (Минус)</span>. На экране отобразится QR-код со ссылкой на локальный интерфейс.</p>
+              </div>
+            </div>
+
+            <div class="wc-step-item">
+              <div class="wc-badge">2</div>
+              <div>
+                <h4>Наведите камеру смартфона</h4>
+                <p>Смартфон и Switch должны быть подключены к одной Wi-Fi сети. Перейдите по ссылке вида <code>http://192.168.x.x:8080</code>.</p>
+              </div>
+            </div>
+
+            <div class="wc-step-item">
+              <div class="wc-badge">3</div>
+              <div>
+                <h4>Вводите PIN-код или управляйте сразу</h4>
+                <p>В настройках сети можно включить или выключить PIN-код для безопасности. В веб-интерфейсе можно искать игры, ставить загрузки на паузу и отслеживать прогресс установки!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-box note-cyan">
+            <strong>🔗 Прямой magnet-перехват:</strong>
+            В веб-компаньон можно прямо с телефона вставлять magnet-ссылки или загружать <code>.torrent</code> файлы — Switch мгновенно добавит их в очередь!
+          </div>
+        </div>
+
+        <div class="wc-media">
+          <div class="image-card">
+            <img src="./assets/images/guide_web_companion.jpg" alt="Настройки веб-компаньона в pipensx" class="zoomable-img" data-caption="Меню Сеть: Веб-компаньон, локальный IP и кнопка Веб QR">
+            <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog & In-Game Screens Gallery -->
+  <section class="section gallery-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Интерфейс и возможности</span>
+        <h2 class="section-title">Как устроен pipensx</h2>
+        <p class="section-subtitle">
+          Нативный интерфейс Borealis, разработанный специально под Nintendo Switch.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="./assets/images/catalog_view.jpg" alt="Каталог игр" class="zoomable-img" data-caption="Каталог игр: обложки, категории и удобная сетка из 6 колонок">
+          </div>
+          <div class="gallery-desc">
+            <h4>Каталог и подборки</h4>
+            <p>Удобная навигация с автоподгрузкой обложек, разделы с новинками, популярными портами и обновлениями.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="./assets/images/game_details.jpg" alt="Карточка игры" class="zoomable-img" data-caption="Карточка игры: описание, выбор версий, обновлений и DLC">
+          </div>
+          <div class="gallery-desc">
+            <h4>Карточка игры и выбор компонентов</h4>
+            <p>Выбирайте только нужные дополнения (DLC) и патчи или скачивайте релиз целиком в один клик.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="./assets/images/downloads_queue.jpg" alt="Очередь загрузок" class="zoomable-img" data-caption="Очередь загрузок с графиком скорости и прогрессом установки">
+          </div>
+          <div class="gallery-desc">
+            <h4>Очередь и Sequential Install</h4>
+            <p>Пакеты устанавливаются на лету во время загрузки. Очередь сохраняется даже после перезапуска.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="./assets/images/guide_storage.jpg" alt="Управление хранилищем" class="zoomable-img" data-caption="Раздел Хранилище: умная очистка завершенных файлов и кэша">
+          </div>
+          <div class="gallery-desc">
+            <h4>Умная очистка хранилища</h4>
+            <p>Автоматическое или ручное удаление инсталляторов после завершения установки для экономии памяти на SD.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls Cheatsheet -->
+  <section class="section controls-section" id="controls">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Шпаргалка управления</span>
+        <h2 class="section-title">Горячие клавиши и управление</h2>
+        <p class="section-subtitle">
+          Быстрая справка по кнопкам контроллера Nintendo Switch в pipensx.
+        </p>
+      </div>
+
+      <div class="controls-layout">
+        <div class="controls-visual">
+          <div class="image-card">
+            <img src="./assets/images/guide_controls_help.jpg" alt="Справка по управлению в приложении" class="zoomable-img" data-caption="Встроенная справка по управлению в pipensx">
+            <div class="zoom-hint">🔍 Нажмите для увеличения</div>
+          </div>
+        </div>
+
+        <div class="controls-table-card">
+          <table class="controls-table">
+            <thead>
+              <tr>
+                <th>Кнопка</th>
+                <th>Действие в приложении</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="btn-cap">L</span> / <span class="btn-cap">R</span></td>
+                <td>Переключение между вкладками меню (Каталог, Загрузки, Настройки, Помощь)</td>
+              </tr>
+              <tr>
+                <td><span class="btn-cap btn-y">Y</span></td>
+                <td>Открыть строку глобального поиска по каталогу</td>
+              </tr>
+              <tr>
+                <td><span class="btn-cap">ZR</span></td>
+                <td>Добавить или удалить игру из <strong>Избранного</strong></td>
+              </tr>
+              <tr>
+                <td><span class="btn-cap btn-a">A</span></td>
+                <td>Открыть карточку игры / подтвердить действие / выбор пункта</td>
+              </tr>
+              <tr>
+                <td><span class="btn-cap btn-b">B</span></td>
+                <td>Назад / отмена / закрыть диалог</td>
+              </tr>
+              <tr>
+                <td><span class="btn-cap btn-minus">- (Минус)</span></td>
+                <td>Показать полноэкранный <strong>QR-код веб-компаньона</strong></td>
+              </tr>
+              <tr>
+                <td><span class="btn-cap btn-plus">+ (Плюс)</span></td>
+                <td>Безопасный выход из pipensx с сохранением очереди</td>
+              </tr>
+              <tr>
+                <td><span class="btn-cap">Логи в QR</span></td>
+                <td>Отображение последних логов в виде QR-кода для быстрой отправки разработчику</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Вопросы и ответы</span>
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+        <p class="section-subtitle">Решения типовых ситуаций и полезные советы.</p>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Почему приложение вылетает с ошибкой памяти или ругается на "Applet Mode"?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Вы запустили Homebrew Menu через значок <strong>Альбом (Галерея)</strong>. В этом режиме операционная система Switch выделяет процессу лишь малую часть оперативной памяти, которой недостаточно для работы торрент-клиента и распаковщика.
+            </p>
+            <p>
+              <strong>Решение:</strong> Зажмите кнопку <span class="btn-cap">R</span> на контроллере и запустите любую установленную игру с главного экрана. Это запустит hbmenu в режиме Title Override с доступом ко всей свободной оперативной памяти.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Где сохраняются скачанные файлы и кэш?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Все данные программы сохраняются в каталоге на SD-карте:</p>
+            <ul>
+              <li><code>SD:/switch/pipensx/queue.bencode</code> — сохранённая очередь задач</li>
+              <li><code>SD:/switch/pipensx/downloads/</code> — временные файлы загрузок</li>
+              <li><code>SD:/switch/pipensx/catalog/</code> — кэш каталога и миниатюр</li>
+              <li><code>SD:/switch/pipensx/pipensx.log</code> — журнал работы программы</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Что делать, если скорость скачивания 0 КБ/с или не находит пиров?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              1. Проверьте стабильность Wi-Fi соединения в настройках Switch.<br>
+              2. Некоторые домашние роутеры или провайдеры блокируют P2P/BitTorrent трафик. В этом случае воспользуйтесь встроенной поддержкой <strong>TorrServer</strong> (установленного на ПК или домашнем сервере) либо сервисами <strong>Real-Debrid / TorBox</strong>.<br>
+              3. В настройках сети pipensx доступно указание прокси-сервера (SOCKS5 / HTTP).
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Безопасно ли использовать pipensx в онлайн-режиме?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Как и с любым homebrew-софтом для кастомной прошивки (Atmosphere), рекомендуется настроить защиту от серверов Nintendo (блокировка через <code>hosts</code> / 90DNS / exosphere blanking), чтобы предотвратить блокировку консоли Nintendo Network.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Screenshots -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
+      <div class="lightbox-img-wrap">
+        <img src="" alt="" id="lightboxImg">
+      </div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="logo-wrapper">
+          <img src="./assets/images/icon.png" alt="pipensx logo" class="logo-img">
+          <div class="logo-text">
+            <span class="logo-title">pipensx</span>
+            <span class="logo-badge">Open Source</span>
+          </div>
+        </div>
+        <p class="footer-tagline">
+          Нативный BitTorrent-клиент и менеджер установки для Nintendo Switch homebrew.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <a href="#about">О проекте</a>
+          <a href="#install">Установка</a>
+          <a href="#first-launch">Первый запуск</a>
+          <a href="#web-companion">Веб-компаньон</a>
+          <a href="#controls">Управление</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ссылки</h4>
+          <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener">Репозиторий GitHub</a>
+          <a href="https://github.com/i3sey/pipensx/releases" target="_blank" rel="noopener">Релизы .NRO</a>
+          <a href="https://github.com/i3sey/pipensx/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 pipensx. Разработано сообществом для Nintendo Switch Homebrew. Лицензия GPL-3.0.</p>
+      <p class="footer-disclaimer">Проект не связан с Nintendo Co., Ltd. Используйте только с легальным контентом.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
