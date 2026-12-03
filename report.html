@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pipensx — сообщить об ошибке</title>
+  <meta name="description" content="Анонимная форма обратной связи и баг-репортов для pipensx с прикреплением pipensx.log или фото QR-логов.">
+  <link rel="icon" type="image/png" href="./assets/images/icon.png">
+  <link rel="stylesheet" href="./assets/css/switch-ui.css">
+  <link rel="stylesheet" href="./assets/css/report.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('pipensx_theme') || 'dark');
+      document.documentElement.lang = localStorage.getItem('pipensx_lang') || 'ru';
+    } catch (error) { /* storage can be blocked */ }
+  </script>
+</head>
+<body>
+  <div class="switch-app-root">
+    <header class="horizon-top-bar">
+      <a class="horizon-brand" href="./index.html">
+        <span class="horizon-avatar-wrap">
+          <img src="./assets/images/icon.png" alt="" width="40" height="40">
+          <span class="horizon-avatar-status" aria-hidden="true"></span>
+        </span>
+        <span class="horizon-brand-text">
+          <span class="horizon-username">pipensx</span>
+          <span class="horizon-location" data-i18n="locationReport">Обратная связь</span>
+        </span>
+      </a>
+
+      <div class="horizon-top-controls">
+        <button type="button" class="horizon-system-btn" id="langToggleBtn" aria-label="Switch language">
+          <span id="langLabel">RU</span>
+        </button>
+
+        <button type="button" class="horizon-system-btn" id="themeToggleBtn" aria-label="Переключить оформление">
+          <svg class="icon-theme-dark" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-theme-light" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <span id="themeLabel">Базовая чёрная</span>
+        </button>
+
+        <span class="horizon-clock" id="horizonClock">--:--</span>
+      </div>
+    </header>
+
+    <main class="report-main">
+      <div class="report-container">
+        <div class="report-hero">
+          <div class="report-eyebrow" data-i18n="reportEyebrow">ОБРАТНАЯ СВЯЗЬ И БАГ-РЕПОРТ</div>
+          <h1 class="report-title" data-i18n="reportTitle">Отправить отчёт без авторизации</h1>
+          <p class="report-lead" data-i18n="reportLead">
+            Аккаунт GitHub или Google не нужен. Опишите, что произошло, и прикрепите файл pipensx.log или фото экрана с QR-логами.
+          </p>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-panel">
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+            <form id="report-form" novalidate>
+              <fieldset class="form-fieldset">
+                <legend class="form-label" data-i18n="fieldTypeLabel">Тип обращения</legend>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="type" value="bug" checked>
+                    <span class="radio-tile" data-i18n="typeBug">Ошибка / вылет</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="type" value="feedback">
+                    <span class="radio-tile" data-i18n="typeFeedback">Идея / фидбэк</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="type" value="question">
+                    <span class="radio-tile" data-i18n="typeQuestion">Вопрос</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-group">
+                <label class="form-label" for="description">
+                  <span data-i18n="fieldDescLabel">Что произошло?</span>
+                  <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-control"
+                  maxlength="4000"
+                  required
+                  data-i18n-placeholder="fieldDescPlaceholder"
+                  placeholder="Опишите, что вы делали перед ошибкой (например: скачивал торрент, устанавливал NSP/NSZ, открывал каталог)."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="file-input">
+                  <span data-i18n="fieldFilesLabel">Логи или фото QR-экрана</span>
+                  <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+
+                <div id="dropzone" class="dropzone">
+                  <input
+                    id="file-input"
+                    class="dropzone-input"
+                    type="file"
+                    multiple
+                    accept=".log,.txt,.zip,.jpg,.jpeg,.png,.webp,image/*,text/plain"
+                  >
+                  <button id="file-pick-btn" type="button" class="dropzone-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span data-i18n="btnChooseFiles">Выбрать pipensx.log или фото</span>
+                  </button>
+                  <p class="form-hint" data-i18n="dropzoneHint">
+                    Или перетащите файлы сюда. До 4 файлов (.log, .txt, .zip, .jpg, .png, .webp), суммарно до 10 МБ.
+                  </p>
+                </div>
+
+                <ul id="file-list" class="file-list" aria-live="polite"></ul>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="version" data-i18n="fieldVersionLabel">
+                  Версия pipensx и прошивки (необязательно)
+                </label>
+                <input
+                  id="version"
+                  name="version"
+                  type="text"
+                  class="form-control"
+                  maxlength="120"
+                  data-i18n-placeholder="fieldVersionPlaceholder"
+                  placeholder="Например: pipensx 0.4.x, Atmosphère 1.8, HOS 19.0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact" data-i18n="fieldContactLabel">
+                  Контакт для ответа (необязательно)
+                </label>
+                <input
+                  id="contact"
+                  name="contact"
+                  type="text"
+                  class="form-control"
+                  maxlength="120"
+                  data-i18n-placeholder="fieldContactPlaceholder"
+                  placeholder="Telegram @username, Discord или email"
+                >
+                <p class="form-hint" data-i18n="fieldContactHint">
+                  Оставьте пустым, если хотите отправить полностью анонимно.
+                </p>
+              </div>
+
+              <div class="submit-row">
+                <span class="form-hint" style="margin-top: 0;" data-i18n="requiredLegend">* Обязательные поля</span>
+                <button id="submit-btn" type="submit" class="btn-submit">
+                  <span data-i18n="btnSubmit">Отправить отчёт</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="report-aside" aria-label="Как достать логи">
+            <div class="report-panel">
+              <h2 class="aside-heading" data-i18n="asideHeading">Как достать логи за 10 секунд</h2>
+
+              <div class="aside-step">
+                <span class="aside-badge" data-i18n="asideBadgePhoto">БЫСТРЕЕ ВСЕГО</span>
+                <h3 class="aside-step-title" data-i18n="asidePhotoTitle">Фото экрана с QR-логами</h3>
+                <p class="aside-step-desc" data-i18n="asidePhotoDesc">
+                  Внутри pipensx нажмите кнопку Минус (−) 3 раза подряд (или откройте Помощь → Сообщить об ошибке) и сфотографируйте экран с QR-кодами.
+                </p>
+              </div>
+
+              <div class="aside-step">
+                <span class="aside-badge" data-i18n="asideBadgeFile">ЛУЧШИЙ ВАРИАНТ</span>
+                <h3 class="aside-step-title" data-i18n="asideFileTitle">Файл pipensx.log</h3>
+                <p class="aside-step-desc" data-i18n="asideFileDesc">
+                  Если есть доступ к SD-карте (картридер, Hekate UMS или FTP), прикрепите сам файл pipensx.log — в нём полная диагностика.
+                </p>
+              </div>
+            </div>
+
+            <div class="report-panel">
+              <h2 class="aside-heading" data-i18n="asideWhereTitle">Куда уходит отчёт?</h2>
+              <p class="aside-step-desc" data-i18n="asideWhereDesc">
+                Описание автоматически создаст GitHub Issue, а файл лога или фото сразу придут разработчику в Telegram.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="horizon-bottom-bar">
+      <div class="horizon-prompts">
+        <a href="./index.html" class="horizon-btn-prompt">
+          <span class="circle-cap" aria-hidden="true">B</span>
+          <span data-i18n="btnBackGuide">Назад к руководству</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./assets/js/report.js"></script>
+</body>
+</html>
