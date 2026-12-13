@@ -37,12 +37,9 @@ const reportI18n = {
     locationReport: "Помощь и отчёт",
     themeDark: "Базовая чёрная",
     themeLight: "Базовая белая",
-    reportEyebrow: "ПОМОЩНИК И ОБРАТНАЯ СВЯЗЬ",
-    reportTitle: "Диагностика проблемы и отправка отчёта",
-    reportLead:
-      "Пройдите короткий помощник — большинство проблем решаются за 10 секунд. Если решение не помогло, анкета сама соберёт нужные поля и проверит логи перед отправкой.",
+    reportTitle: "Центр помощи",
     tabWizard: "Помощник",
-    tabDirectForm: "Сразу к баг-репорту",
+    tabDirectForm: "Отправить отчёт",
     wizardBack: "Назад",
     wizardRestart: "Сначала",
     wizardRootCrumb: "Выбор проблемы",
@@ -105,23 +102,16 @@ const reportI18n = {
     btnSubmitFeedback: "Отправить фидбэк",
     btnSending: "Отправка...",
     btnRemove: "Удалить",
-    asideHeading: "Как достать правильные логи",
-    asideBadgePhoto: "БЫСТРЕЕ ВСЕГО (3× МИНУС)",
-    asidePhotoTitle: "Фото экрана с 3 QR-кодами",
-    asidePhotoDesc:
-      "Сразу после ошибки (не закрывая pipensx) нажмите Минус (−) 3 раза подряд или откройте Помощь → Сообщить об ошибке. В кадре должны быть все QR-коды.",
-    asideBadgeWrong: "НЕ ПУТАТЬ",
-    asideWrongTitle: "Что НЕ подойдёт",
-    asideWrongDesc:
-      "Одиночный QR веб-компаньона (1× Минус), QR со ссылкой на GitHub и чёрный экран краша Atmosphère — форма автоматически предупредит или заблокирует их.",
-    asideBadgeFile: "ЛУЧШИЙ ВАРИАНТ",
-    asideFileTitle: "Файл /switch/pipensx/pipensx.log",
-    asideFileDesc:
-      "Подключите Switch через DBI → Run MTP Responder (или картридер/FTP) и возьмите файл именно из папки /switch/pipensx/pipensx.log.",
-    asideWhereTitle: "Куда уходит отчёт?",
-    asideWhereDesc:
-      "Баг-репорты и запросы на проверку автоустановки/каталога автоматически создают GitHub Issue со своим тегом, а логи и фото сразу приходят разработчику в Telegram.",
-    btnBackGuide: "Назад к руководству",
+    asideHeading: "Как приложить логи",
+    asidePhotoTitle: "Нажмите «−» три раза",
+    asidePhotoDesc: "После ошибки оставьте pipensx открытым. Нажмите кнопку три раза подряд и сфотографируйте все QR-коды в одном кадре. Приложите фото к отчёту.",
+    asideWrongTitle: "Какие фото не подойдут?",
+    asideWrongDesc: "Одиночный QR-код веб-компаньона, ссылка на GitHub и чёрный экран Atmosphère не содержат нужных логов.",
+    asideFileTitle: "Где найти файл лога?",
+    asideFileDesc: "Вместо фото можно приложить файл с SD-карты. Откройте её через DBI → Run MTP Responder, FTP или картридер.",
+    asideWhereTitle: "Кто увидит отчёт?",
+    asideWhereDesc: "Описание ошибки или запроса появится в GitHub Issues. Логи и фото получит разработчик в Telegram.",
+    btnBackGuide: "Руководство",
     badgeChecking: "ПРОВЕРКА...",
     badgeOk: "ПРОВЕРЕНО",
     badgeWarn: "ВНИМАНИЕ",
@@ -167,12 +157,9 @@ const reportI18n = {
     locationReport: "Help & Report",
     themeDark: "Basic Black",
     themeLight: "Basic White",
-    reportEyebrow: "HELP ASSISTANT & FEEDBACK",
-    reportTitle: "Troubleshoot an issue or send a report",
-    reportLead:
-      "Run through the quick assistant first — most issues are solved in 10 seconds. If it still fails, the survey pre-fills the right fields and verifies your logs before sending.",
-    tabWizard: "Assistant",
-    tabDirectForm: "Skip to bug report",
+    reportTitle: "Help center",
+    tabWizard: "Troubleshoot",
+    tabDirectForm: "Send a report",
     wizardBack: "Back",
     wizardRestart: "Start over",
     wizardRootCrumb: "Choose issue",
@@ -235,23 +222,16 @@ const reportI18n = {
     btnSubmitFeedback: "Send feedback",
     btnSending: "Sending...",
     btnRemove: "Remove",
-    asideHeading: "How to get the right logs",
-    asideBadgePhoto: "FASTEST (3× MINUS)",
-    asidePhotoTitle: "Photo of the 3-QR logs screen",
-    asidePhotoDesc:
-      "Right after the error (without closing pipensx), press Minus (−) 3 times in a row or open Help → Report a bug. Make sure all QR codes fit in the frame.",
-    asideBadgeWrong: "DO NOT ATTACH",
-    asideWrongTitle: "What will NOT work",
-    asideWrongDesc:
-      "The single Web Companion QR (1× Minus), GitHub link QR, and black Atmosphère crash screen — the form automatically flags or blocks them.",
-    asideBadgeFile: "BEST",
-    asideFileTitle: "/switch/pipensx/pipensx.log",
-    asideFileDesc:
-      "Connect your Switch via DBI → Run MTP Responder (or SD reader/FTP) and attach /switch/pipensx/pipensx.log.",
-    asideWhereTitle: "Where does it go?",
-    asideWhereDesc:
-      "Bug reports and auto-install/catalog requests automatically create a labeled GitHub Issue, and logs/photos are sent directly to the developer in Telegram.",
-    btnBackGuide: "Back to guide",
+    asideHeading: "How to attach logs",
+    asidePhotoTitle: "Press the minus button 3 times",
+    asidePhotoDesc: "Keep pipensx open after the error. Press the button three times in a row. Take one photo showing all the QR codes and attach it to your report.",
+    asideWrongTitle: "Which photos won’t work?",
+    asideWrongDesc: "The Web Companion QR code, GitHub link and black Atmosphère crash screen don’t contain the required logs.",
+    asideFileTitle: "Where is the log file?",
+    asideFileDesc: "You can attach a file from your SD card instead. Use DBI → Run MTP Responder, FTP or a card reader.",
+    asideWhereTitle: "Who can see my report?",
+    asideWhereDesc: "The issue or request description appears in GitHub Issues. The developer receives logs and photos via Telegram.",
+    btnBackGuide: "Guide",
     badgeChecking: "CHECKING...",
     badgeOk: "VERIFIED",
     badgeWarn: "CHECK",
@@ -297,15 +277,14 @@ const reportI18n = {
 const WIZARD_TREE = {
   ru: {
     root: {
-      question: "С какой проблемой вы столкнулись?",
-      hint: "Выберите подходящий вариант — помощник сразу предложит решение или подготовит нужную анкету.",
+      question: "Что случилось?",
       options: [
-        { label: "Игра не устанавливается / не появилась в меню", next: "install_type" },
-        { label: "Не скачивается / ошибка источника / скорость 0%", next: "download_source" },
-        { label: "Приложение вылетает или зависает", next: "crash_mode" },
-        { label: "Нет игры в каталоге / обновления / веб-компаньон", next: "catalog_update" },
+        { icon: "install", label: "Установка игры", description: "Ошибка установки или игра не появилась в меню", next: "install_type" },
+        { icon: "download", label: "Загрузка", description: "Скачивание остановилось или источник недоступен", next: "download_source" },
+        { icon: "crash", label: "Вылеты и зависания", description: "Приложение закрывается или не отвечает", next: "crash_mode" },
+        { icon: "catalog", label: "Каталог и обновления", description: "Поиск игр, обновления и веб-компаньон", next: "catalog_update" },
         {
-          label: "Идея, фидбэк или другой вопрос",
+          icon: "feedback", label: "Другой вопрос", description: "Предложить идею или оставить отзыв",
           reportTemplate: { type: "feedback", category: "feedback" }
         }
       ]
@@ -608,15 +587,14 @@ const WIZARD_TREE = {
   },
   en: {
     root: {
-      question: "What issue are you running into?",
-      hint: "Pick the closest option — the assistant will show a quick fix or pre-fill the right form.",
+      question: "What happened?",
       options: [
-        { label: "Game won't install / missing on Home menu", next: "install_type" },
-        { label: "Won't download / source error / 0% speed", next: "download_source" },
-        { label: "App crashes or freezes", next: "crash_mode" },
-        { label: "Missing game in catalog / updates / Web Companion", next: "catalog_update" },
+        { icon: "install", label: "Installation", description: "Install failed or the game is missing from Home", next: "install_type" },
+        { icon: "download", label: "Downloads", description: "Download stalled or source unavailable", next: "download_source" },
+        { icon: "crash", label: "Crashes and freezes", description: "The app closes or stops responding", next: "crash_mode" },
+        { icon: "catalog", label: "Catalog and updates", description: "Game search, updates and Web Companion", next: "catalog_update" },
         {
-          label: "Idea, feedback, or general question",
+          icon: "feedback", label: "Something else", description: "Ask a question or share feedback",
           reportTemplate: { type: "feedback", category: "feedback" }
         }
       ]
@@ -992,15 +970,6 @@ function applyLanguage(lang) {
   renderFileList();
 }
 
-function updateClock() {
-  const clockEl = document.getElementById("horizonClock");
-  if (!clockEl) return;
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  clockEl.textContent = `${hh}:${mm}`;
-}
-
 function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -1078,6 +1047,8 @@ function setMode(mode) {
   const wizardTab = document.getElementById("mode-wizard-btn");
   const formTab = document.getElementById("mode-form-btn");
 
+  wizardTab.tabIndex = currentMode === "wizard" ? 0 : -1;
+  formTab.tabIndex = currentMode === "form" ? 0 : -1;
   wizardSec.hidden = currentMode !== "wizard";
   formSec.hidden = currentMode !== "form";
   wizardTab.classList.toggle("active", currentMode === "wizard");
@@ -1202,9 +1173,18 @@ function renderBreadcrumbs() {
   });
 
   const hasHistory = wizardHistory.length > 1 || Boolean(activeResult);
+  crumbsEl.closest(".wizard-header").hidden = !hasHistory;
   backBtn.hidden = !hasHistory;
   resetBtn.hidden = !hasHistory;
 }
+
+const topicIcons = {
+  install: "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
+  download: "M12 3v12m-5-5 5 5 5-5 M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
+  crash: "M12 9v4m0 4h.01 M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3z",
+  catalog: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  feedback: "M20 11.5a8.5 8.5 0 0 1-12 8L3 21l1.5-5A8.5 8.5 0 1 1 20 11.5z M8 12h.1m3.4 0h.1m3.4 0h.1"
+};
 
 function renderWizard() {
   const body = document.getElementById("wizard-body");
@@ -1314,11 +1294,24 @@ function renderWizard() {
 
     const labelSpan = document.createElement("span");
     labelSpan.textContent = opt.label;
+    if (opt.icon) {
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("class", "topic-icon " + opt.icon);
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS(icon.namespaceURI, "path");
+      path.setAttribute("d", topicIcons[opt.icon]);
+      icon.appendChild(path);
+      btn.appendChild(icon);
+      const description = document.createElement("small");
+      description.textContent = opt.description;
+      labelSpan.appendChild(description);
+    }
 
     const arrowSpan = document.createElement("span");
     arrowSpan.className = "wizard-option-arrow";
     arrowSpan.setAttribute("aria-hidden", "true");
-    arrowSpan.textContent = "→";
+    arrowSpan.textContent = "›";
 
     btn.appendChild(labelSpan);
     btn.appendChild(arrowSpan);
@@ -1702,8 +1695,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyTheme(savedTheme);
   applyLanguage(savedLang);
-  updateClock();
-  setInterval(updateClock, 30000);
 
   document.getElementById("langToggleBtn").addEventListener("click", () => {
     applyLanguage(currentLang === "ru" ? "en" : "ru");
@@ -1712,6 +1703,16 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("themeToggleBtn").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme") || "dark";
     applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  document.querySelector(".report-mode-switch").addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = event.currentTarget.querySelectorAll('[role="tab"]');
+    const target = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[1]
+      : event.target === tabs[0] ? tabs[1] : tabs[0];
+    target.focus();
+    if (target.getAttribute("aria-selected") !== "true") target.click();
   });
 
   document.getElementById("mode-wizard-btn").addEventListener("click", () => {

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 104">
+  <defs>
+    <linearGradient id="pad" x2="0" y2="1">
+      <stop stop-color="#61f7da"/><stop offset="1" stop-color="#14afaa"/>
+    </linearGradient>
+    <g id="qr" fill="#17232f">
+      <rect width="34" height="34" rx="3" fill="#e1fffa"/>
+      <path fill-rule="evenodd" d="M4 4h10v10H4zM7 7v4h4V7zM20 4h10v10H20zM23 7v4h4V7zM4 20h10v10H4zM7 23v4h4v-4z"/>
+      <path d="M16 4h2v8h-2zM4 16h14v-2h3v4H4zM16 20h7v4h4v-4h3v7H20v-4h-4zM16 26h3v4h-3zM27 28h3v2h-3zM24 16h6v2h-6z"/>
+    </g>
+  </defs>
+  <rect x="39" y="12" width="202" height="82" rx="23" fill="url(#pad)"/>
+  <rect x="68" y="12" width="144" height="82" fill="#080d15"/>
+  <rect x="74" y="18" width="132" height="70" rx="4" fill="#213045"/>
+  <path stroke="#64ecd8" stroke-width="3" stroke-linecap="round" d="M120 28h40"/>
+  <use href="#qr" x="83" y="36"/><use href="#qr" x="123" y="36"/><use href="#qr" x="163" y="36"/>
+  <g fill="#132336">
+    <circle cx="54" cy="44" r="9"/><circle cx="226" cy="64" r="9"/>
+    <path d="M51 59h6v6h6v6h-6v6h-6v-6h-6v-6h6zM219 20h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
+    <circle cx="227" cy="35" r="3"/><circle cx="227" cy="49" r="3"/><circle cx="220" cy="42" r="3"/><circle cx="234" cy="42" r="3"/>
+  </g>
+  <circle cx="59" cy="24" r="12" fill="#122131" stroke="#fff" stroke-width="2"/>
+  <path stroke="white" stroke-width="3" d="M53 24h12"/>
+  <text x="12" y="30" fill="#15b8a5" font-family="sans-serif" font-weight="bold" font-size="18">×3</text>
+</svg>

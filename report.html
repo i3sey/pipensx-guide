@@ -43,29 +43,17 @@
           <span id="themeLabel">Базовая чёрная</span>
         </button>
 
-        <span class="horizon-clock" id="horizonClock">--:--</span>
+        <a class="guide-link" href="./index.html" data-i18n="btnBackGuide">Руководство</a>
       </div>
     </header>
 
     <main class="report-main">
       <div class="report-container">
         <div class="report-hero">
-          <div class="report-hero-row">
-            <div>
-              <div class="report-eyebrow" data-i18n="reportEyebrow">ПОМОЩНИК И ОБРАТНАЯ СВЯЗЬ</div>
-              <h1 class="report-title" data-i18n="reportTitle">Диагностика проблемы и отправка отчёта</h1>
-              <p class="report-lead" data-i18n="reportLead">
-                Пройдите короткий помощник — большинство проблем решаются за 10 секунд. Если решение не помогло, анкета сама соберёт нужные поля и проверит логи перед отправкой.
-              </p>
-            </div>
-            <div class="report-mode-switch" role="tablist" aria-label="Режим страницы">
-              <button type="button" id="mode-wizard-btn" class="mode-tab active" role="tab" aria-selected="true" data-i18n="tabWizard">
-                Помощник
-              </button>
-              <button type="button" id="mode-form-btn" class="mode-tab" role="tab" aria-selected="false" data-i18n="tabDirectForm">
-                Сразу к баг-репорту
-              </button>
-            </div>
+          <h1 id="report-title" class="report-title" data-i18n="reportTitle">Центр помощи</h1>
+          <div class="report-mode-switch" role="tablist" aria-labelledby="report-title">
+            <button type="button" id="mode-wizard-btn" aria-controls="wizard-section" class="mode-tab active" role="tab" aria-selected="true" data-i18n="tabWizard">Помощник</button>
+            <button type="button" id="mode-form-btn" aria-controls="form-section" class="mode-tab" role="tab" tabindex="-1" aria-selected="false" data-i18n="tabDirectForm">Отправить отчёт</button>
           </div>
         </div>
 
@@ -74,7 +62,7 @@
             <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
 
             <!-- Interactive Troubleshooting Wizard -->
-            <section id="wizard-section" class="wizard-section" aria-label="Схематический помощник">
+            <section id="wizard-section" role="tabpanel" aria-labelledby="mode-wizard-btn" class="wizard-section">
               <div class="wizard-header">
                 <div id="wizard-breadcrumbs" class="wizard-breadcrumbs" aria-live="polite"></div>
                 <div class="wizard-nav-actions">
@@ -87,7 +75,7 @@
             </section>
 
             <!-- Structured Survey & Report Form -->
-            <section id="form-section" class="form-section" hidden>
+            <section id="form-section" role="tabpanel" aria-labelledby="mode-form-btn" class="form-section" hidden>
               <div id="form-context-bar" class="form-context-bar" hidden>
                 <div class="form-context-text">
                   <span class="form-context-label" data-i18n="contextPathLabel">Ветка помощника:</span>
@@ -292,54 +280,31 @@
             </section>
           </div>
 
-          <aside class="report-aside" aria-label="Как достать логи">
+          <aside class="report-aside" aria-labelledby="logs-heading">
             <div class="report-panel">
-              <h2 class="aside-heading" data-i18n="asideHeading">Как достать правильные логи</h2>
-
-              <div class="aside-step">
-                <span class="aside-badge" data-i18n="asideBadgePhoto">БЫСТРЕЕ ВСЕГО (3× МИНУС)</span>
-                <h3 class="aside-step-title" data-i18n="asidePhotoTitle">Фото экрана с 3 QR-кодами</h3>
-                <p class="aside-step-desc" data-i18n="asidePhotoDesc">
-                  Сразу после ошибки (не закрывая pipensx) нажмите Минус (−) 3 раза подряд или откройте Помощь → Сообщить об ошибке. В кадре должны быть все QR-коды.
-                </p>
-              </div>
-
-              <div class="aside-step aside-step-warn">
-                <span class="aside-badge aside-badge-warn" data-i18n="asideBadgeWrong">НЕ ПУТАТЬ</span>
-                <h3 class="aside-step-title" data-i18n="asideWrongTitle">Что НЕ подойдёт</h3>
-                <p class="aside-step-desc" data-i18n="asideWrongDesc">
-                  Одиночный QR веб-компаньона (1× Минус), QR со ссылкой на GitHub и чёрный экран краша Atmosphère — форма автоматически предупредит или заблокирует их.
-                </p>
-              </div>
-
-              <div class="aside-step">
-                <span class="aside-badge" data-i18n="asideBadgeFile">ЛУЧШИЙ ВАРИАНТ</span>
-                <h3 class="aside-step-title" data-i18n="asideFileTitle">Файл /switch/pipensx/pipensx.log</h3>
-                <p class="aside-step-desc" data-i18n="asideFileDesc">
-                  Подключите Switch через DBI → Run MTP Responder (или картридер/FTP) и возьмите файл именно из папки /switch/pipensx/pipensx.log.
-                </p>
-              </div>
+              <h2 id="logs-heading" data-i18n="asideHeading">Как приложить логи</h2>
+              <img class="console-diagram" src="./assets/images/log-screen.svg" alt="" width="280" height="104">
+              <h3 data-i18n="asidePhotoTitle">Нажмите «−» три раза</h3>
+              <p data-i18n="asidePhotoDesc">После ошибки оставьте pipensx открытым. Нажмите кнопку три раза подряд и сфотографируйте все QR-коды в одном кадре. Приложите фото к отчёту.</p>
+              <details>
+                <summary data-i18n="asideFileTitle">Где найти файл лога?</summary>
+                <p data-i18n="asideFileDesc">Вместо фото можно приложить файл с SD-карты. Откройте её через DBI → Run MTP Responder, FTP или картридер.</p>
+                <code>/switch/pipensx/pipensx.log</code>
+              </details>
+              <details>
+                <summary data-i18n="asideWrongTitle">Какие фото не подойдут?</summary>
+                <p data-i18n="asideWrongDesc">Одиночный QR-код веб-компаньона, ссылка на GitHub и чёрный экран Atmosphère не содержат нужных логов.</p>
+              </details>
             </div>
-
-            <div class="report-panel">
-              <h2 class="aside-heading" data-i18n="asideWhereTitle">Куда уходит отчёт?</h2>
-              <p class="aside-step-desc" data-i18n="asideWhereDesc">
-                Баг-репорты и запросы на проверку автоустановки/каталога автоматически создают GitHub Issue со своим тегом, а логи и фото сразу приходят разработчику в Telegram.
-              </p>
+            <div class="report-privacy">
+              <h3 data-i18n="asideWhereTitle">Кто увидит отчёт?</h3>
+              <p data-i18n="asideWhereDesc">Описание ошибки или запроса появится в GitHub Issues. Логи и фото получит разработчик в Telegram.</p>
             </div>
           </aside>
         </div>
       </div>
     </main>
 
-    <footer class="horizon-bottom-bar">
-      <div class="horizon-prompts">
-        <a href="./index.html" class="horizon-btn-prompt">
-          <span class="circle-cap" aria-hidden="true">B</span>
-          <span data-i18n="btnBackGuide">Назад к руководству</span>
-        </a>
-      </div>
-    </footer>
   </div>
 
   <script src="./assets/js/jsQR.min.js"></script>
