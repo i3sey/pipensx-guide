@@ -531,7 +531,7 @@ function initModals() {
    10. Shell
    -------------------------------------------------------------------------- */
 function initOverview() {
-  const screens = ['guide_download_mode', 'screen_catalog', 'screen_detail', 'screen_downloads', 'screen_installed'];
+  const screens = ['screen_catalog', 'guide_download_mode', 'screen_detail', 'screen_downloads', 'screen_installed'];
   const preview = document.querySelector('.device img');
   const dots = document.querySelectorAll('[data-slide]');
   let current = 0;
