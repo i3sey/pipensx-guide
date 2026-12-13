@@ -7,9 +7,7 @@
   <meta name="description" content="Интерактивное руководство по установке и настройке pipensx на Nintendo Switch: Ultra Tuner, режимы загрузки, веб-компаньон, хранилище и управление.">
   <link rel="icon" type="image/png" href="./assets/images/icon.png">
   <link rel="stylesheet" href="./assets/css/switch-ui.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/guide.css">
   <script>
     // Apply the saved theme and language before first paint to avoid a flash of the wrong one
     try {
@@ -25,23 +23,42 @@
   <div class="switch-app-root">
 
     <!-- ==================================================================
-         TOP BAR: home link, current section, language, theme, clock
+         TOP BAR
          ================================================================== -->
     <header class="horizon-top-bar">
       <a class="horizon-brand" href="#overview" id="brandLink">
-        <span class="horizon-avatar-wrap">
-          <img src="./assets/images/icon.png" alt="" width="40" height="40">
-          <span class="horizon-avatar-status" aria-hidden="true"></span>
-        </span>
+        <svg class="logo" width="34" height="36" viewBox="0 0 34 36" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"><path d="M17 4V24M6 13L17 24 28 13" stroke="var(--sw-cyan)"/><path d="M6 32H28" stroke="currentColor"/></svg>
         <span class="horizon-brand-text">
           <span class="horizon-username" data-i18n="appName">pipensx</span>
-          <span class="horizon-location" id="locationLabel">Главный экран</span>
         </span>
       </a>
 
+      <button id="toggleNav" aria-expanded="false" aria-controls="sidebar" data-i18n-aria="sectionsNavLabel">
+        <svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
+      <nav class="horizon-sidebar" id="sidebar" data-i18n-aria="sectionsNavLabel" aria-label="Разделы руководства">
+        <a class="horizon-nav-btn" href="#overview" data-route="overview">
+          <span data-i18n="navOverview">Обзор</span>
+        </a>
+        <a class="horizon-nav-btn" href="#install" data-route="install">
+          <span data-i18n="navInstall">Установка</span>
+        </a>
+        <a class="horizon-nav-btn" href="#sources" data-route="sources">
+          <span data-i18n="navSources">Источники</span>
+        </a>
+        <a class="horizon-nav-btn" href="#network" data-route="network">
+          <span data-i18n="navNetwork">Сеть</span>
+        </a>
+        <a class="horizon-nav-btn" href="#storage" data-route="storage">
+          <span data-i18n="navStorage">Хранилище</span>
+        </a>
+        <a class="horizon-nav-btn" href="#help" data-route="help">
+          <span data-i18n="navHelp">Помощь</span>
+        </a>
+      </nav>
       <div class="horizon-top-controls">
         <button type="button" class="horizon-system-btn" id="langToggleBtn" data-i18n-aria="langToggleLabel" aria-label="Switch language">
-          <span id="langLabel">RU</span>
+          <svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />  <path d="M2 12h20" /></svg><span id="langLabel">RU</span>
         </button>
 
         <button type="button" class="horizon-system-btn" id="themeToggleBtn" data-i18n-aria="themeToggleLabel" aria-label="Переключить оформление">
@@ -55,45 +72,14 @@
           <span id="themeLabel">Базовая чёрная</span>
         </button>
 
-        <span class="horizon-clock" id="horizonClock">--:--</span>
+        <a class="repo" href="https://github.com/i3sey/pipensx" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="23" height="23"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.4 5.2 18.4 5.5 18.4 5.5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
       </div>
     </header>
 
     <!-- ==================================================================
-         VIEWPORT: one shared sidebar + the screens
+         VIEWPORT
          ================================================================== -->
     <div class="horizon-viewport" id="mainViewport" tabindex="-1">
-
-      <nav class="horizon-sidebar" id="sidebar" data-i18n-aria="sectionsNavLabel" aria-label="Разделы руководства">
-        <a class="horizon-nav-btn" href="#overview" data-route="overview">
-          <span class="sidebar-bullet" aria-hidden="true"></span>
-          <span data-i18n="navOverview">Обзор</span>
-        </a>
-        <a class="horizon-nav-btn" href="#install" data-route="install">
-          <span class="sidebar-bullet" aria-hidden="true"></span>
-          <span data-i18n="navInstall">Установка</span>
-        </a>
-        <a class="horizon-nav-btn" href="#sources" data-route="sources">
-          <span class="sidebar-bullet" aria-hidden="true"></span>
-          <span data-i18n="navSources">Источники</span>
-        </a>
-        <a class="horizon-nav-btn" href="#network" data-route="network">
-          <span class="sidebar-bullet" aria-hidden="true"></span>
-          <span data-i18n="navNetwork">Сеть</span>
-        </a>
-        <a class="horizon-nav-btn" href="#storage" data-route="storage">
-          <span class="sidebar-bullet" aria-hidden="true"></span>
-          <span data-i18n="navStorage">Хранилище</span>
-        </a>
-        <a class="horizon-nav-btn" href="#help" data-route="help">
-          <span class="sidebar-bullet" aria-hidden="true"></span>
-          <span data-i18n="navHelp">Помощь</span>
-        </a>
-        <a class="horizon-nav-btn" href="./report.html">
-          <span class="sidebar-bullet" aria-hidden="true"></span>
-          <span data-i18n="navReport">Сообщить об ошибке</span>
-        </a>
-      </nav>
 
       <div class="horizon-screens">
 
@@ -101,11 +87,32 @@
              OVERVIEW
              ============================================================ -->
         <section class="horizon-screen is-active" id="screen-overview" data-section="overview">
-          <div class="horizon-pane">
-            <header class="horizon-section-head">
-              <div class="horizon-section-head-row">
-                <h2 class="horizon-section-title" id="heading-overview" tabindex="-1" data-i18n="overviewHeading">pipensx — BitTorrent-клиент для Nintendo Switch</h2>
-
+          <div class="hero">
+            <div class="wrap intro">
+              <div class="copy">
+                <a class="version" href="https://github.com/i3sey/pipensx/releases/latest">v1.8.0</a>
+                <h1 class="horizon-section-title" id="heading-overview" tabindex="-1">pipens<span>x</span></h1>
+                <p data-i18n="tagline">BitTorrent-клиент и установщик пакетов для Nintendo Switch</p>
+                <div class="actions">
+                  <a class="action primary" href="https://github.com/i3sey/pipensx/releases/latest/download/pipensx.nro"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" />  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />  <path d="m7 10 5 5 5-5" /></svg><span data-i18n="getApp"></span></a>
+                  <a class="action secondary" href="#install"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" />  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span data-i18n="howTo"></span></a>
+                </div>
+              </div>
+              <div class="showcase">
+                <button class="device horizon-figure-btn">
+                  <img src="./assets/images/screen_catalog.jpg" alt="Каталог" data-i18n-alt="shot0">
+                </button>
+                <div class="slider">
+                  <button data-step="-1" data-i18n-aria="previous"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
+                  <button data-slide="0" data-i18n-aria="shot0" aria-pressed="true"></button><button data-slide="1" data-i18n-aria="shot1" aria-pressed="false"></button><button data-slide="2" data-i18n-aria="shot2" aria-pressed="false"></button><button data-slide="3" data-i18n-aria="shot3" aria-pressed="false"></button>
+                  <button data-step="1" data-i18n-aria="next"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wrap overview">
+            <div class="features-head">
+              <h2 data-i18n="features"></h2>
               <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M10 13a5 5 0 0 0 7.54.54l2.12-2.12a5 5 0 0 0-7.07-7.07L11 6"></path>
@@ -113,52 +120,49 @@
                 </svg>
                 <span data-i18n="copyLink">Ссылка</span>
               </button>
-              </div>
-              <p class="horizon-section-desc" data-i18n="overviewLead">Нативное homebrew-приложение с интерфейсом на Borealis.</p>
-            </header>
-
+            </div>
+            <div class="features">
+              <button class="feature" data-feature="0" aria-haspopup="dialog">
+                <span class="symbol"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></svg>
+                <strong data-i18n="feature0"></strong>
+                <span data-i18n="summary0"></span>
+              </button>
+              <button class="feature" data-feature="1" aria-haspopup="dialog">
+                <span class="symbol"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1" />  <rect width="7" height="7" x="14" y="3" rx="1" />  <rect width="7" height="7" x="14" y="14" rx="1" />  <rect width="7" height="7" x="3" y="14" rx="1" /></svg></span><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></svg>
+                <strong data-i18n="feature1"></strong>
+                <span data-i18n="summary1"></span>
+              </button>
+              <button class="feature" data-feature="2" aria-haspopup="dialog">
+                <span class="symbol"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14v4" />  <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" />  <path d="M7 18h4" />  <rect x="15" y="9" width="7" height="12" rx="2" /></svg></span><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></svg>
+                <strong data-i18n="feature2"></strong>
+                <span data-i18n="summary2"></span>
+              </button>
+              <button class="feature" data-feature="3" aria-haspopup="dialog">
+                <span class="symbol"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" />  <path d="M13 12h8" />  <path d="M13 19h8" />  <path d="m3 17 2 2 4-4" />  <path d="m3 7 2 2 4-4" /></svg></span><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></svg>
+                <strong data-i18n="feature3"></strong>
+                <span data-i18n="summary3"></span>
+              </button>
+              <button class="feature" data-feature="4" aria-haspopup="dialog">
+                <span class="symbol"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9" />  <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />  <path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" />  <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z" /></svg></span><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></svg>
+                <strong data-i18n="feature4"></strong>
+                <span data-i18n="summary4"></span>
+              </button>
+              <button class="feature" data-feature="5" aria-haspopup="dialog">
+                <span class="symbol"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" />  <line x1="8" x2="8" y1="9" y2="13" />  <line x1="15" x2="15.01" y1="12" y2="12" />  <line x1="18" x2="18.01" y1="10" y2="10" />  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></span><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></svg>
+                <strong data-i18n="feature5"></strong>
+                <span data-i18n="summary5"></span>
+              </button>
+            </div>
             <div class="horizon-notice-box">
               <h3 class="horizon-notice-title" data-i18n="reqWarningTitle">Обязательное требование к запуску</h3>
               <p class="horizon-notice-text" data-i18n="reqWarningText">Запускайте pipensx только в режиме Title Override.</p>
             </div>
-
-            <figure class="horizon-figure">
-              <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/game_details.jpg" aria-label="Открыть изображение">
-                <img src="./assets/images/game_details.jpg" alt="" data-i18n-alt="figCatalogAlt" loading="lazy">
-              </button>
-              <figcaption data-i18n="figCatalogCap">Каталог</figcaption>
-            </figure>
-
-            <div class="horizon-panel-grid">
-              <article class="horizon-panel">
-                <h3 class="horizon-panel-title" data-i18n="spec1Title">Потоковая установка</h3>
-                <p class="horizon-panel-text" data-i18n="spec1Desc">Пакет устанавливается одновременно со скачиванием.</p>
-              </article>
-              <article class="horizon-panel">
-                <h3 class="horizon-panel-title" data-i18n="spec2Title">Встроенный веб-сервер</h3>
-                <p class="horizon-panel-text" data-i18n="spec2Desc">Очередь доступна из браузера телефона.</p>
-              </article>
-              <article class="horizon-panel">
-                <h3 class="horizon-panel-title" data-i18n="spec3Title">Три маршрута загрузки</h3>
-                <p class="horizon-panel-text" data-i18n="spec3Desc">Прямой P2P, TorrServer или Debrid.</p>
-              </article>
+            <div class="links">
+              <a href="https://github.com/i3sey/pipensx/releases/latest" data-i18n="aboutReleases"></a>
+              <a href="https://t.me/pipensx">Telegram</a>
+              <a href="./report.html" data-i18n="navReport"></a>
             </div>
-
-            <figure class="horizon-figure">
-              <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/catalog_view.jpg" aria-label="Открыть изображение">
-                <img src="./assets/images/catalog_view.jpg" alt="" data-i18n-alt="figInstallAlt" loading="lazy">
-              </button>
-              <figcaption data-i18n="figInstallCap">Очередь установки</figcaption>
-            </figure>
-
-            <div class="horizon-panel">
-              <h3 class="horizon-panel-title" data-i18n="aboutTitle">Где следить за обновлениями</h3>
-              <ul class="horizon-link-list">
-                <li><a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" data-i18n="aboutReleases">Последний релиз</a></li>
-                <li><a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" data-i18n="aboutGithub">Репозиторий</a></li>
-                <li><a href="https://t.me/pipensx" target="_blank" rel="noopener" data-i18n="aboutTelegram">Telegram @pipensx</a></li>
-              </ul>
-            </div>
+            <p class="horizon-note" data-i18n="contentNote"></p>
           </div>
         </section>
 
@@ -368,6 +372,10 @@
               </aside>
             </div>
 
+            <article class="horizon-panel">
+              <h3 class="horizon-panel-title" data-i18n="cloudTitle"></h3>
+              <p class="horizon-panel-text" data-i18n="cloudText"></p>
+            </article>
           </div>
         </section>
 
@@ -398,7 +406,12 @@
               <figcaption data-i18n="figNetworkCap">Настройки → Сеть</figcaption>
             </figure>
 
+            <button class="action secondary" id="btnActionQr"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1" />  <rect width="5" height="5" x="16" y="3" rx="1" />  <rect width="5" height="5" x="3" y="16" rx="1" />  <path d="M21 16h-3a2 2 0 0 0-2 2v3" />  <path d="M21 21v.01" />  <path d="M12 7v3a2 2 0 0 1-2 2H7" />  <path d="M3 12h.01" />  <path d="M12 3h.01" />  <path d="M12 16v.01" />  <path d="M16 12h1" />  <path d="M21 12v.01" />  <path d="M12 21v-1" /></svg><span data-i18n="qrTitle"></span></button>
             <p class="horizon-note" data-i18n="wcHint">Кнопка Минус на консоли выводит QR-код со ссылкой.</p>
+            <article class="horizon-panel">
+              <h3 class="horizon-panel-title" data-i18n="remoteTitle"></h3>
+              <p class="horizon-panel-text" data-i18n="remoteText"></p>
+            </article>
           </div>
         </section>
 
@@ -428,6 +441,10 @@
               </button>
               <figcaption data-i18n="figStorageCap">Настройки → Хранилище</figcaption>
             </figure>
+            <article class="horizon-panel">
+              <h3 class="horizon-panel-title" data-i18n="sdTitle"></h3>
+              <p class="horizon-panel-text" data-i18n="sdText"></p>
+            </article>
           </div>
         </section>
 
@@ -625,26 +642,6 @@
       </div>
     </div>
 
-    <!-- ==================================================================
-         BOTTOM PROMPT BAR
-         ================================================================== -->
-    <footer class="horizon-bottom-bar">
-      <div class="horizon-prompts">
-        <a href="https://github.com/i3sey/pipensx/releases/latest" target="_blank" rel="noopener" class="horizon-btn-prompt">
-          <span class="circle-cap" aria-hidden="true">Y</span>
-          <span data-i18n="btnDownloadNro">Скачать .NRO</span>
-        </a>
-        <a href="https://github.com/i3sey/pipensx" target="_blank" rel="noopener" class="horizon-btn-prompt">
-          <span class="circle-cap" aria-hidden="true">+</span>
-          <span data-i18n="btnGithub">GitHub</span>
-        </a>
-        <button type="button" class="horizon-btn-prompt" id="btnActionQr">
-          <span class="circle-cap" aria-hidden="true">−</span>
-          <span data-i18n="promptWebQr">Веб QR</span>
-        </button>
-      </div>
-    </footer>
-
   </div>
 
   <!-- ==================================================================
@@ -683,6 +680,12 @@
 
   <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 
+  <dialog id="featureDetail" aria-labelledby="detailTitle">
+    <button class="dismiss" data-i18n-aria="closeModal"><svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />  <path d="m6 6 12 12" /></svg></button>
+    <h2 id="detailTitle"></h2>
+    <p id="detailBody"></p>
+    <a class="action secondary" id="detailLink"></a>
+  </dialog>
   <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/switch-ui.js"></script>
 </body>

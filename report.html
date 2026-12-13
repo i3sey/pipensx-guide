@@ -8,9 +8,7 @@
   <link rel="icon" type="image/png" href="./assets/images/icon.png">
   <link rel="stylesheet" href="./assets/css/switch-ui.css">
   <link rel="stylesheet" href="./assets/css/report.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/guide.css">
   <script>
     try {
       document.documentElement.setAttribute('data-theme', localStorage.getItem('pipensx_theme') || 'dark');
@@ -22,10 +20,7 @@
   <div class="switch-app-root">
     <header class="horizon-top-bar">
       <a class="horizon-brand" href="./index.html">
-        <span class="horizon-avatar-wrap">
-          <img src="./assets/images/icon.png" alt="" width="40" height="40">
-          <span class="horizon-avatar-status" aria-hidden="true"></span>
-        </span>
+        <svg class="logo" width="34" height="36" viewBox="0 0 34 36" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"><path d="M17 4V24M6 13L17 24 28 13" stroke="var(--sw-cyan)"/><path d="M6 32H28" stroke="currentColor"/></svg>
         <span class="horizon-brand-text">
           <span class="horizon-username">pipensx</span>
           <span class="horizon-location" data-i18n="locationReport">Обратная связь</span>
@@ -34,7 +29,7 @@
 
       <div class="horizon-top-controls">
         <button type="button" class="horizon-system-btn" id="langToggleBtn" aria-label="Switch language">
-          <span id="langLabel">RU</span>
+          <svg aria-hidden="true" class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />  <path d="M2 12h20" /></svg><span id="langLabel">RU</span>
         </button>
 
         <button type="button" class="horizon-system-btn" id="themeToggleBtn" aria-label="Переключить оформление">

@@ -515,20 +515,74 @@ function initModals() {
 /* --------------------------------------------------------------------------
    10. Shell
    -------------------------------------------------------------------------- */
-function initClock() {
-  const clock = document.getElementById('horizonClock');
-  if (!clock) return;
+function initOverview() {
+  const screens = ['catalog', 'detail', 'downloads', 'installed'];
+  const preview = document.querySelector('.device img');
+  const dots = document.querySelectorAll('[data-slide]');
+  let current = 0;
 
-  const update = () => {
-    const now = new Date();
-    clock.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  };
+  document.querySelectorAll('.slider button').forEach(button => {
+    button.addEventListener('click', () => {
+      current = button.dataset.step
+        ? (current + Number(button.dataset.step) + screens.length) % screens.length
+        : Number(button.dataset.slide);
+      preview.src = `./assets/images/screen_${screens[current]}.jpg`;
+      preview.dataset.i18nAlt = 'shot' + current;
+      preview.alt = t(preview.dataset.i18nAlt);
+      dots.forEach((dot, i) => dot.setAttribute('aria-pressed', i === current));
+    });
+  });
 
-  update();
-  setInterval(update, 15000);
+  const dialog = document.getElementById('featureDetail');
+  const link = document.getElementById('detailLink');
+  const docs = 'https://github.com/i3sey/pipensx/blob/main/docs/';
+  const destinations = [
+    ['#sources', 'navSources'],
+    [docs + 'CATALOG_SEARCH.md', 'readDocs'],
+    ['#network', 'navNetwork'],
+    ['#help', 'navHelp'],
+    [docs + 'HOMEBREW.md', 'readDocs'],
+    [docs + 'REMOTE_LIBRARY.md', 'readDocs']
+  ];
+  document.querySelectorAll('[data-feature]').forEach(button => {
+    button.addEventListener('click', () => {
+      const index = button.dataset.feature;
+      document.getElementById('detailTitle').textContent = t('feature' + index);
+      document.getElementById('detailBody').textContent = t('body' + index);
+      const [href, label] = destinations[index];
+      link.href = href;
+      link.textContent = t(label);
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('.dismiss').onclick = link.onclick = () => dialog.close();
+  window.addEventListener('hashchange', () => dialog.close());
+}
+
+function initNavigation() {
+  const toggle = document.getElementById('toggleNav');
+  const menu = document.getElementById('sidebar');
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target) && event.target !== toggle) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  window.addEventListener('hashchange', close);
 }
 
 function initShell() {
+  initNavigation();
   document.getElementById('themeToggleBtn').addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     setTheme(current === 'dark' ? 'light' : 'dark', true);
@@ -554,7 +608,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setTheme(readStore('pipensx_theme') || 'dark', false);
 
   initShell();
-  initClock();
+  initOverview();
   initInstallTabs();
   initSources();
   initFaq();
