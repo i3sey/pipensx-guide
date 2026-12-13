@@ -6,12 +6,16 @@
 const SECTIONS = ['overview', 'install', 'sources', 'network', 'storage', 'help'];
 
 const SOURCE_BASE = {
+  notultranx: 'srcNotultranx',
   direct: 'srcDirect',
   torrserver: 'srcTorrserver',
   realdebrid: 'srcRealdebrid',
   alldebrid: 'srcAlldebrid',
-  torbox: 'srcTorbox'
+  torbox: 'srcTorbox',
+  debridlink: 'srcDebridlink',
+  premiumize: 'srcPremiumize'
 };
+const CLOUD_SOURCES = new Set(['realdebrid', 'alldebrid', 'torbox', 'debridlink', 'premiumize']);
 
 const STEPS = [
   { img: 'step1_ultrahand.jpg', cap: 'step1Cap' },
@@ -24,7 +28,7 @@ const STEPS = [
 const state = {
   lang: 'ru',
   section: 'overview',
-  source: 'direct',
+  source: 'notultranx',
   step: 1,
   flashTimer: null
 };
@@ -174,7 +178,8 @@ function renderRoute(isInitial) {
   }
 
   if (route.section === 'sources') {
-    setSource(SOURCE_BASE[route.a] ? route.a : state.source);
+    const key = route.a.toLowerCase();
+    setSource(Object.hasOwn(SOURCE_BASE, key) ? key : state.source);
   }
 
   if (route.section === 'help' && route.a) {
@@ -320,6 +325,7 @@ function setSource(key) {
     const active = row.dataset.source === key;
     row.classList.toggle('is-active', active);
     row.setAttribute('aria-checked', String(active));
+    row.tabIndex = active ? 0 : -1;
   });
 
   renderSourceDetail();
@@ -329,15 +335,24 @@ function renderSourceDetail() {
   const base = SOURCE_BASE[state.source];
   if (!base) return;
 
-  const title = document.getElementById('sourceDetailTitle');
-  const desc = document.getElementById('sourceDetailDesc');
-  const stream = document.getElementById('sourceStreamText');
-  const right = document.getElementById('sourceNodeRight');
+  const cloud = CLOUD_SOURCES.has(state.source);
+  const instructions = cloud ? 'cloud' : base;
+  const title = t(base + 'Title');
+  document.getElementById('sourceDetailTitle').textContent = title;
+  document.getElementById('sourceDetailDesc').textContent = t(base + 'Desc');
+  document.getElementById('sourceStreamText').textContent = t(instructions + 'Stream');
+  document.getElementById('sourceNodeRight').textContent = t(base + 'Right');
+  document.getElementById('sourceNote').textContent = t(instructions + 'Note');
+  document.getElementById('cloudInfo').hidden = !cloud;
 
-  if (title) title.textContent = t(base + 'Title');
-  if (desc) desc.textContent = t(base + 'Desc');
-  if (stream) stream.textContent = t(base + 'Stream');
-  if (right) right.textContent = t(base + 'Right');
+  const steps = t(instructions + 'Setup')
+    .replace('{provider}', title)
+    .replace('{key}', t(state.source === 'realdebrid' ? 'apiToken' : 'apiKey'));
+  document.getElementById('sourceSteps').replaceChildren(...steps.split('\n').map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
 }
 
 function initSources() {

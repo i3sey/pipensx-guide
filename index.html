@@ -55,6 +55,7 @@
         <a class="horizon-nav-btn" href="#help" data-route="help">
           <span data-i18n="navHelp">Помощь</span>
         </a>
+        <a class="horizon-nav-btn" href="https://i3sey.github.io/pipensx-guide/report.html" data-i18n="support">Поддержка</a>
       </nav>
       <div class="horizon-top-controls">
         <button type="button" class="horizon-system-btn" id="langToggleBtn" data-i18n-aria="langToggleLabel" aria-label="Switch language">
@@ -320,7 +321,7 @@
           <div class="horizon-pane">
             <header class="horizon-section-head">
               <div class="horizon-section-head-row">
-                <h2 class="horizon-section-title" id="heading-sources" tabindex="-1" data-i18n="sourcesHeading">Как качать релизы</h2>
+                <h2 class="horizon-section-title" id="heading-sources" tabindex="-1" data-i18n="sourcesHeading">Источники загрузки</h2>
 
               <button type="button" class="horizon-share-btn" data-share data-i18n-aria="copyLinkAria" aria-label="Скопировать ссылку на этот раздел">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -330,52 +331,71 @@
                 <span data-i18n="copyLink">Ссылка</span>
               </button>
               </div>
-              <p class="horizon-section-desc" data-i18n="sourcesLead">pipensx берёт файлы прямо из раздачи или через сервер-посредник.</p>
+              <p class="horizon-section-desc" data-i18n="sourcesLead">Выберите источник, чтобы посмотреть инструкцию.</p>
             </header>
 
             <div class="horizon-two-col">
               <div class="horizon-choice-list" role="radiogroup" data-i18n-aria="sourcesListLabel" aria-label="Режим загрузки">
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="true" data-source="notultranx">
+                  <span class="horizon-row-title" data-i18n="srcNotultranxTitle">notUltraNX</span>
+                  <span class="horizon-badge horizon-badge-account" data-i18n="badgeAccount"></span>
+                </button>
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="direct">
+                  <span class="horizon-row-title" data-i18n="srcDirectTitle">Прямой P2P</span>
+                  <span class="horizon-badge horizon-badge-free" data-i18n="badgeFree"></span>
+                </button>
                 <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="torrserver">
                   <span class="horizon-row-title" data-i18n="srcTorrserverTitle">Свой TorrServer</span>
-                  <span class="horizon-badge horizon-badge-free" data-i18n="badgeFree">Бесплатно</span>
+                  <span class="horizon-badge horizon-badge-free" data-i18n="badgeFree"></span>
                 </button>
                 <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="realdebrid">
                   <span class="horizon-row-title" data-i18n="srcRealdebridTitle">Real-Debrid</span>
-                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid">Платно</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid"></span>
                 </button>
                 <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="alldebrid">
                   <span class="horizon-row-title" data-i18n="srcAlldebridTitle">AllDebrid</span>
-                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid">Платно</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid"></span>
                 </button>
                 <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="torbox">
                   <span class="horizon-row-title" data-i18n="srcTorboxTitle">TorBox</span>
-                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid">Платно</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid"></span>
                 </button>
-                <button type="button" class="horizon-row-card is-active" role="radio" aria-checked="true" data-source="direct">
-                  <span class="horizon-row-title" data-i18n="srcDirectTitle">Напрямую из раздачи</span>
-                  <span class="horizon-badge horizon-badge-free" data-i18n="badgeFree">Бесплатно</span>
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="debridlink">
+                  <span class="horizon-row-title" data-i18n="srcDebridlinkTitle">Debrid-Link</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid"></span>
+                </button>
+                <button type="button" class="horizon-row-card" role="radio" aria-checked="false" data-source="premiumize">
+                  <span class="horizon-row-title" data-i18n="srcPremiumizeTitle">Premiumize</span>
+                  <span class="horizon-badge horizon-badge-paid" data-i18n="badgePaid"></span>
                 </button>
               </div>
 
-              <aside class="horizon-detail">
+              <aside class="horizon-detail" aria-live="polite">
                 <p class="horizon-detail-label" data-i18n="sourcesSelected">Выбрано</p>
-                <h3 class="horizon-detail-title" id="sourceDetailTitle">Напрямую из раздачи</h3>
+                <h3 class="horizon-detail-title" id="sourceDetailTitle">notUltraNX</h3>
                 <div class="horizon-stream">
                   <div class="stream-row">
                     <span class="stream-node" data-i18n="nodeConsole">Консоль</span>
                     <span class="stream-line" aria-hidden="true"></span>
-                    <span class="stream-node" id="sourceNodeRight">Раздача</span>
+                    <span class="stream-node" id="sourceNodeRight">notUltraNX</span>
                   </div>
-                  <span class="stream-label" id="sourceStreamText">торрент P2P</span>
+                  <span class="stream-label" id="sourceStreamText">Прямое соединение · HTTPS</span>
                 </div>
-                <p class="horizon-detail-desc" id="sourceDetailDesc">Консоль входит в раздачу и качает файлы сама.</p>
+                <p class="horizon-detail-desc" id="sourceDetailDesc">Консоль получает файлы напрямую с серверов notUltraNX.</p>
+                <h4 data-i18n="sourceSetup"></h4>
+                <ol id="sourceSteps"></ol>
+                <p id="sourceNote"></p>
               </aside>
             </div>
 
-            <article class="horizon-panel">
+            <article id="cloudInfo" hidden class="horizon-panel">
               <h3 class="horizon-panel-title" data-i18n="cloudTitle"></h3>
               <p class="horizon-panel-text" data-i18n="cloudText"></p>
             </article>
+            <div class="source-support">
+              <p data-i18n="supportLead"></p>
+              <a class="action secondary" href="https://i3sey.github.io/pipensx-guide/report.html" data-i18n="support">Поддержка</a>
+            </div>
           </div>
         </section>
 
