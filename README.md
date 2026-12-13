@@ -69,3 +69,7 @@ npx serve .
 | `#help/applet` `#help/source` `#help/web` `#help/storage` `#help/updates` `#help/logs` | Конкретный вопрос из FAQ |
 
 Кнопка «Ссылка» в правом верхнем углу раздела копирует адрес текущего состояния, так что ссылку не нужно собирать вручную.
+
+## Фотография консоли
+
+[Фотография Nintendo Switch](https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.png) на главной странице — работа Evan-Amos в обработке Gunnar.offel, общественное достояние. Для сайта снимок уменьшен и сохранён в WebP.

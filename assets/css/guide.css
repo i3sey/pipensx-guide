@@ -169,21 +169,40 @@
 .primary:hover {background: #74f5df}
 .secondary {border: 1px solid var(--sw-border-light); color: inherit; background: var(--sw-card)}
 .secondary:hover {background: var(--sw-card-hover); border-color: var(--sw-text-muted)}
-.showcase {position: relative; margin-bottom: 15px}
+.showcase {position: relative; margin-bottom: 15px; container-type: inline-size}
 .device, .device:hover {
+  position: relative;
   width: 100%;
-  aspect-ratio: 1000/426;
-  background: url(../images/console.svg) center / contain no-repeat;
+  aspect-ratio: 1000 / 428;
+  overflow: visible;
+  background: transparent;
   border: 0;
   border-radius: 0;
-  transform: rotate(-7deg);
-  filter: drop-shadow(0 26px 19px #0008);
+}
+.device::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 200%;
+  aspect-ratio: 1800 / 994;
+  background: url(../images/switch.webp) center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 14px #0006);
+  /* Map the photographed LCD corners to a centered, level 16:9 rectangle.
+     Only the shell is transformed, so the browser renders slides directly. */
+  transform-origin: top left;
+  transform: perspective(100cqw) scale3d(.5, .5, .5) translate(-3.057%, 1.15078%)
+    matrix3d(1.068893, -.130333, -.054652, 0,
+             .096530, 1.003217, .016938, 0,
+             0, 0, 1, 0,
+             0, 0, 0, 1);
 }
 .device img {
-  width: 65%;
+  position: absolute;
+  inset: 0;
   margin: auto;
-  border-radius: 3px;
-  transform: translateY(-.35%);
+  width: 57.4%;
+  border-radius: 2px;
 }
 .slider {
   position: absolute;
@@ -191,7 +210,7 @@
   align-items: center;
   left: 50%;
   transform: translateX(-50%);
-  top: calc(100% + 40px);
+  top: calc(100% + 20px);
 }
 .slider button {height: 38px; width: 22px; display: grid; place-items: center; color: var(--sw-text-muted)}
 .slider [data-step] {width: 42px}
@@ -266,12 +285,12 @@
   .copy p {font-size: 17px}
 }
 @media (max-width: 790px) {
-  .intro {display: flex; flex-direction: column; padding: 32px 0 82px; gap: 50px}
+  .intro {display: flex; flex-direction: column; padding: 32px 0 72px; gap: 32px}
   .copy {text-align: center}
   .copy p {margin: auto}
   .actions {justify-content: center; margin-top: 23px}
   .showcase {width: min(95%,520px); margin: 0}
-  .slider {top: calc(100% + 26px)}
+  .slider {top: calc(100% + 6px)}
   .hero::before {inset: 42% 0 0; mask-image: none; opacity: .17}
   .features {grid-template-columns: repeat(2, 1fr)}
   .horizon-screen {padding-block: 24px}
@@ -290,8 +309,7 @@
   .horizon-top-controls {gap: 12px}
   .horizon-clock {display: none}
   .feature strong {margin-top: 13px}
-  .slider {top: calc(100% + 18px)}
-  .intro {padding-bottom: 69px; gap: 40px}
+  .intro {padding-bottom: 60px; gap: 22px}
 }
 #toggleNav {display: none}
 .horizon-panel {overflow-wrap: anywhere}

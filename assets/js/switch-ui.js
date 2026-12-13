@@ -531,7 +531,7 @@ function initModals() {
    10. Shell
    -------------------------------------------------------------------------- */
 function initOverview() {
-  const screens = ['catalog', 'detail', 'downloads', 'installed'];
+  const screens = ['guide_download_mode', 'screen_catalog', 'screen_detail', 'screen_downloads', 'screen_installed'];
   const preview = document.querySelector('.device img');
   const dots = document.querySelectorAll('[data-slide]');
   let current = 0;
@@ -541,7 +541,7 @@ function initOverview() {
       current = button.dataset.step
         ? (current + Number(button.dataset.step) + screens.length) % screens.length
         : Number(button.dataset.slide);
-      preview.src = `./assets/images/screen_${screens[current]}.jpg`;
+      preview.src = `./assets/images/${screens[current]}.jpg`;
       preview.dataset.i18nAlt = 'shot' + current;
       preview.alt = t(preview.dataset.i18nAlt);
       dots.forEach((dot, i) => dot.setAttribute('aria-pressed', i === current));
