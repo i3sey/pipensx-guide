@@ -1,9 +1,10 @@
+let refreshStart;
 // ==========================================================================
 // pipensx - Horizon OS guide logic
 // The URL hash is the only source of truth: #section/param/param
 // ==========================================================================
 
-const SECTIONS = ['overview', 'install', 'sources', 'network', 'storage', 'help'];
+const SECTIONS = ['overview', 'start', 'install', 'sources', 'network', 'storage', 'help'];
 
 const SOURCE_BASE = {
   notultranx: 'srcNotultranx',
@@ -102,6 +103,7 @@ function setLanguage(lang, persist) {
   if (!i18n[lang]) return;
   state.lang = lang;
   applyI18n();
+  refreshStart();
   if (persist) writeStore('pipensx_lang', lang);
 }
 
@@ -632,4 +634,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   applyI18n();
   renderRoute(true);
+  refreshStart = initStartGuide();
 });
