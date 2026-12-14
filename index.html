@@ -158,6 +158,79 @@
               <h3 class="horizon-notice-title" data-i18n="reqWarningTitle">Обязательное требование к запуску</h3>
               <p class="horizon-notice-text" data-i18n="reqWarningText">Запускайте pipensx только в режиме Title Override.</p>
             </div>
+
+            <div class="guide-after-install">
+              <h3 class="guide-after-title" data-i18n="afterInstallTitle">Что делать после установки: скачиваем первую игру</h3>
+              <p class="horizon-note" data-i18n="afterInstallLead">Зажмите кнопку R и запустите любую установленную игру → выберите pipensx в hbmenu. Дальше всё просто:</p>
+
+              <div class="guide-visual-steps">
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/screen_catalog.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/screen_catalog.jpg" alt="" data-i18n-alt="visualStep1Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep1Title">1. Найдите игру в каталоге</strong>
+                    <span data-i18n="visualStep1Desc">Откройте каталог, нажмите Y для поиска или выберите вкладку Retro / Homebrew.</span>
+                  </figcaption>
+                </figure>
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/screen_detail.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/screen_detail.jpg" alt="" data-i18n-alt="visualStep2Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep2Title">2. Откройте карточку и файлы</strong>
+                    <span data-i18n="visualStep2Desc">Выберите нужную версию (Base, Update, DLC) и нажмите установку.</span>
+                  </figcaption>
+                </figure>
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/guide_download_mode.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/guide_download_mode.jpg" alt="" data-i18n-alt="visualStep3Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep3Title">3. Выберите источник загрузки</strong>
+                    <span data-i18n="visualStep3Desc">Укажите удобный способ скачивания (подробности ниже) — игра начнёт ставиться сразу.</span>
+                  </figcaption>
+                </figure>
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/screen_downloads.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/screen_downloads.jpg" alt="" data-i18n-alt="visualStep4Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep4Title">4. Следите за очередью</strong>
+                    <span data-i18n="visualStep4Desc">Во вкладке загрузок видны скорость, прогресс и статус потоковой установки.</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <h3 class="guide-after-title" data-i18n="pickSourceTitle">Какой источник загрузки выбрать?</h3>
+              <div class="guide-source-cards">
+                <div class="guide-source-card is-recommended">
+                  <span class="guide-source-badge" data-i18n="pickDirectBadge">БЕСПЛАТНО • ИЗ КОРОБКИ</span>
+                  <h4 data-i18n="pickDirectTitle">Direct Swarm (прямые торренты)</h4>
+                  <p data-i18n="pickDirectDesc">Работает сразу без регистраций. Отлично подходит для РФ, СНГ, США и любых стран, где торренты не штрафуются. Скорость зависит от числа сидов.</p>
+                </div>
+                <div class="guide-source-card">
+                  <span class="guide-source-badge" data-i18n="pickNotUltraBadge">БЕСПЛАТНО • БЕЗ P2P</span>
+                  <h4 data-i18n="pickNotUltraTitle">notUltraNX (прямой HTTPS)</h4>
+                  <p data-i18n="pickNotUltraDesc">Качает напрямую с серверов по HTTPS после регистрации и QR-привязки на not.ultranx.ru. Не зависит от сидов и безопасен там, где режут или штрафуют торренты.</p>
+                </div>
+                <div class="guide-source-card">
+                  <span class="guide-source-badge" data-i18n="pickDebridBadge">МАКС. СКОРОСТЬ • ~3 €/МЕС</span>
+                  <h4 data-i18n="pickDebridTitle">TorBox / Real-Debrid</h4>
+                  <p data-i18n="pickDebridDesc">Качают торрент на свои серверы и отдают вам по HTTPS на полной скорости канала. Идеально для стран со строгими штрафами за P2P (например, Германии).</p>
+                </div>
+                <div class="guide-source-card">
+                  <span class="guide-source-badge" data-i18n="pickTorrBadge">СВОЙ СЕРВЕР</span>
+                  <h4 data-i18n="pickTorrTitle">Свой TorrServer</h4>
+                  <p data-i18n="pickTorrDesc">Если у вас уже поднят TorrServer на домашнем ПК или VPS — укажите его адрес в настройках pipensx.</p>
+                </div>
+              </div>
+
+              <div class="guide-after-actions">
+                <a class="action primary" href="#sources" data-i18n="openSourcesBtn">Подробнее про все источники →</a>
+                <a class="action secondary" href="https://i3sey.github.io/pipensx-guide/report.html" data-i18n="openWizardBtn">Подобрать вариант в помощнике →</a>
+              </div>
+            </div>
             <div class="links">
               <a href="https://github.com/i3sey/pipensx/releases/latest" data-i18n="aboutReleases"></a>
               <a href="https://t.me/pipensx">Telegram</a>
@@ -184,8 +257,13 @@
                 <span data-i18n="copyLink">Ссылка</span>
               </button>
               </div>
-              <p class="horizon-section-desc" data-i18n="installLead">Два способа поставить pipensx на консоль.</p>
+              <p class="horizon-section-desc" data-i18n="installLead">Простыми словами: что такое pipensx, как закинуть его на Switch и как скачать первую игру.</p>
             </header>
+
+            <div class="guide-intro-card">
+              <h3 class="guide-intro-title" data-i18n="whatIsTitle">Что такое pipensx простыми словами?</h3>
+              <p class="guide-intro-text" data-i18n="whatIsText">pipensx — это обычная homebrew-программа (один файл pipensx.nro) для Nintendo Switch с прошивкой Atmosphère. Она не меняет систему и не «кирпичит» консоль. Программа сама скачивает игры, обновления, DLC, фанатские порты и Retro GBA прямо на Switch и устанавливает их на лету — без двойного запаса места на карте памяти.</p>
+            </div>
 
             <div class="horizon-tabs" role="tablist" data-i18n-aria="installTabsLabel" aria-label="Способ установки">
               <button type="button" class="horizon-tab is-active" role="tab" id="tabWifi" aria-controls="panelWifi" aria-selected="true" data-tab="wifi" data-i18n="installTabWifi">По Wi-Fi (Ultra Tuner)</button>
@@ -253,12 +331,27 @@
               <div class="horizon-install-pc-steps">
                 <h3 class="horizon-block-title" data-i18n="manualHeading">Установка с ПК</h3>
                 <p class="horizon-note" data-i18n="manualLead">Файл .nro не устанавливается, а просто копируется на карту памяти.</p>
-                <ol class="horizon-plain-list">
-                  <li data-i18n="manualStep1">Скачайте свежий pipensx.nro со страницы релизов.</li>
-                  <li data-i18n="manualStep2">Подключите microSD через картридер.</li>
-                  <li data-i18n="manualStep3">Положите файл по пути SD:/switch/pipensx/pipensx.nro.</li>
-                  <li data-i18n="manualStep4">Откройте hbmenu с удержанием R.</li>
-                </ol>
+
+                <div class="guide-pc-methods">
+                  <div class="guide-pc-method">
+                    <h4 class="guide-pc-method-title" data-i18n="dbiMethodTitle">Вариант А: по кабелю через DBI (проще всего с ПК)</h4>
+                    <ol class="horizon-plain-list">
+                      <li data-i18n="dbiMethodStep1">Скачайте свежий файл pipensx.nro на компьютер.</li>
+                      <li data-i18n="dbiMethodStep2">Откройте DBI на Switch, подключите консоль кабелем USB-C к ПК и выберите «Run MTP Responder».</li>
+                      <li data-i18n="dbiMethodStep3">На ПК откройте диск Switch → «5: SD Card» (или «1: External SD Card») → папку switch.</li>
+                      <li data-i18n="dbiMethodStep4">Создайте там папку pipensx и скопируйте файл: /switch/pipensx/pipensx.nro. Нажмите X на Switch для выхода.</li>
+                    </ol>
+                  </div>
+                  <div class="guide-pc-method">
+                    <h4 class="guide-pc-method-title" data-i18n="sdMethodTitle">Вариант Б: напрямую на карту памяти (кардридер или Hekate)</h4>
+                    <ol class="horizon-plain-list">
+                      <li data-i18n="manualStep1">Скачайте свежий pipensx.nro со страницы релизов.</li>
+                      <li data-i18n="manualStep2">Подключите microSD через картридер или запустите Hekate → Tools → USB Tools → SD Card.</li>
+                      <li data-i18n="manualStep3">Положите файл по пути SD:/switch/pipensx/pipensx.nro.</li>
+                      <li data-i18n="manualStep4">Откройте hbmenu с удержанием R.</li>
+                    </ol>
+                  </div>
+                </div>
               </div>
 
               <div class="horizon-install-pc-links">
@@ -310,6 +403,79 @@
             <div class="horizon-notice-box">
               <h3 class="horizon-notice-title" data-i18n="reqWarningTitle">Обязательное требование к запуску</h3>
               <p class="horizon-notice-text" data-i18n="reqWarningText">Запускайте pipensx только в режиме Title Override.</p>
+            </div>
+
+            <div class="guide-after-install">
+              <h3 class="guide-after-title" data-i18n="afterInstallTitle">Что делать после установки: скачиваем первую игру</h3>
+              <p class="horizon-note" data-i18n="afterInstallLead">Зажмите кнопку R и запустите любую установленную игру → выберите pipensx в hbmenu. Дальше всё просто:</p>
+
+              <div class="guide-visual-steps">
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/screen_catalog.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/screen_catalog.jpg" alt="" data-i18n-alt="visualStep1Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep1Title">1. Найдите игру в каталоге</strong>
+                    <span data-i18n="visualStep1Desc">Откройте каталог, нажмите Y для поиска или выберите вкладку Retro / Homebrew.</span>
+                  </figcaption>
+                </figure>
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/screen_detail.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/screen_detail.jpg" alt="" data-i18n-alt="visualStep2Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep2Title">2. Откройте карточку и файлы</strong>
+                    <span data-i18n="visualStep2Desc">Выберите нужную версию (Base, Update, DLC) и нажмите установку.</span>
+                  </figcaption>
+                </figure>
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/guide_download_mode.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/guide_download_mode.jpg" alt="" data-i18n-alt="visualStep3Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep3Title">3. Выберите источник загрузки</strong>
+                    <span data-i18n="visualStep3Desc">Укажите удобный способ скачивания (подробности ниже) — игра начнёт ставиться сразу.</span>
+                  </figcaption>
+                </figure>
+                <figure class="guide-visual-card">
+                  <button type="button" class="horizon-figure-btn" data-zoom="./assets/images/screen_downloads.jpg" aria-label="Открыть изображение">
+                    <img src="./assets/images/screen_downloads.jpg" alt="" data-i18n-alt="visualStep4Title" loading="lazy">
+                  </button>
+                  <figcaption>
+                    <strong data-i18n="visualStep4Title">4. Следите за очередью</strong>
+                    <span data-i18n="visualStep4Desc">Во вкладке загрузок видны скорость, прогресс и статус потоковой установки.</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <h3 class="guide-after-title" data-i18n="pickSourceTitle">Какой источник загрузки выбрать?</h3>
+              <div class="guide-source-cards">
+                <div class="guide-source-card is-recommended">
+                  <span class="guide-source-badge" data-i18n="pickDirectBadge">БЕСПЛАТНО • ИЗ КОРОБКИ</span>
+                  <h4 data-i18n="pickDirectTitle">Direct Swarm (прямые торренты)</h4>
+                  <p data-i18n="pickDirectDesc">Работает сразу без регистраций. Отлично подходит для РФ, СНГ, США и любых стран, где торренты не штрафуются. Скорость зависит от числа сидов.</p>
+                </div>
+                <div class="guide-source-card">
+                  <span class="guide-source-badge" data-i18n="pickNotUltraBadge">БЕСПЛАТНО • БЕЗ P2P</span>
+                  <h4 data-i18n="pickNotUltraTitle">notUltraNX (прямой HTTPS)</h4>
+                  <p data-i18n="pickNotUltraDesc">Качает напрямую с серверов по HTTPS после регистрации и QR-привязки на not.ultranx.ru. Не зависит от сидов и безопасен там, где режут или штрафуют торренты.</p>
+                </div>
+                <div class="guide-source-card">
+                  <span class="guide-source-badge" data-i18n="pickDebridBadge">МАКС. СКОРОСТЬ • ~3 €/МЕС</span>
+                  <h4 data-i18n="pickDebridTitle">TorBox / Real-Debrid</h4>
+                  <p data-i18n="pickDebridDesc">Качают торрент на свои серверы и отдают вам по HTTPS на полной скорости канала. Идеально для стран со строгими штрафами за P2P (например, Германии).</p>
+                </div>
+                <div class="guide-source-card">
+                  <span class="guide-source-badge" data-i18n="pickTorrBadge">СВОЙ СЕРВЕР</span>
+                  <h4 data-i18n="pickTorrTitle">Свой TorrServer</h4>
+                  <p data-i18n="pickTorrDesc">Если у вас уже поднят TorrServer на домашнем ПК или VPS — укажите его адрес в настройках pipensx.</p>
+                </div>
+              </div>
+
+              <div class="guide-after-actions">
+                <a class="action primary" href="#sources" data-i18n="openSourcesBtn">Подробнее про все источники →</a>
+                <a class="action secondary" href="https://i3sey.github.io/pipensx-guide/report.html" data-i18n="openWizardBtn">Подобрать вариант в помощнике →</a>
+              </div>
             </div>
           </div>
         </section>
