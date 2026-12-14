@@ -42,9 +42,13 @@ const reportI18n = {
     tabDirectForm: "Отправить отчёт",
     wizardBack: "Назад",
     wizardRestart: "Сначала",
-    wizardRootCrumb: "Выбор проблемы",
+    wizardRootCrumb: "Старт",
     wizardSolutionBadge: "ГОТОВОЕ РЕШЕНИЕ",
+    wizardGuideBadge: "ГАЙДЛАЙН И НАСТРОЙКА",
     wizardActionBadge: "ЗАПРОС РАЗРАБОТЧИКУ",
+    wizardChecklistTitle: "Пошаговый чеклист (отметьте выполненное):",
+    wizardTableTitle: "Сравнение всех источников загрузки",
+    wizardCheckedPrefix: "Отмечено шагов:",
     wizardOpenGuide: "Открыть раздел в руководстве →",
     wizardStillBroken: "Не помогло — отправить баг-репорт",
     contextPathLabel: "Ветка помощника:",
@@ -162,9 +166,13 @@ const reportI18n = {
     tabDirectForm: "Send a report",
     wizardBack: "Back",
     wizardRestart: "Start over",
-    wizardRootCrumb: "Choose issue",
+    wizardRootCrumb: "Start",
     wizardSolutionBadge: "QUICK FIX",
+    wizardGuideBadge: "SETUP GUIDE",
     wizardActionBadge: "REQUEST TO DEVELOPER",
+    wizardChecklistTitle: "Step-by-step checklist (tick completed steps):",
+    wizardTableTitle: "Download sources comparison",
+    wizardCheckedPrefix: "Completed steps:",
     wizardOpenGuide: "Open relevant guide section →",
     wizardStillBroken: "Didn't help — send a bug report",
     contextPathLabel: "Assistant path:",
@@ -274,19 +282,264 @@ const reportI18n = {
   }
 };
 
+const SOURCE_COMPARISON = {
+  ru: {
+    headers: ["Источник", "ЕС / США (P2P)", "Цена", "Скорость", "Сложность"],
+    rows: [
+      ["Direct Swarm", "Опасно (светит IP)", "Бесплатно", "Зависит от сидов", "Из коробки"],
+      ["notUltraNX", "Безопасно (HTTPS)", "Бесплатно", "Высокая", "Регистрация + QR"],
+      ["TorBox", "Безопасно (HTTPS)", "~3 $/мес", "Максимальная", "API-токен"],
+      ["Real-Debrid", "Безопасно (HTTPS)", "~3 €/мес", "Максимальная", "API-токен"],
+      ["Свой TorrServer", "Зависит от VPS", "Цена VPS / 0 ₽", "Высокая", "Нужен свой сервер"]
+    ]
+  },
+  en: {
+    headers: ["Source", "US / EU (P2P)", "Price", "Speed", "Setup"],
+    rows: [
+      ["Direct Swarm", "Risky (exposes IP)", "Free", "Depends on seeds", "Out of the box"],
+      ["notUltraNX", "Safe (HTTPS)", "Free", "Fast", "Sign up + QR"],
+      ["TorBox", "Safe (HTTPS)", "~$3/mo", "Max line speed", "API token"],
+      ["Real-Debrid", "Safe (HTTPS)", "~€3/mo", "Max line speed", "API token"],
+      ["Self-hosted TorrServer", "Depends on VPS", "VPS cost / Free", "Fast", "Requires own server"]
+    ]
+  }
+};
+
 const WIZARD_TREE = {
   ru: {
     root: {
-      question: "Что случилось?",
+      question: "Что вам сейчас нужно?",
+      hint: "Если вы только установили pipensx — выберите гайдлайн с нуля. Мы спросим про страну и задачи и подберём безопасный рабочий вариант.",
       options: [
-        { icon: "install", label: "Установка игры", description: "Ошибка установки или игра не появилась в меню", next: "install_type" },
-        { icon: "download", label: "Загрузка", description: "Скачивание остановилось или источник недоступен", next: "download_source" },
-        { icon: "crash", label: "Вылеты и зависания", description: "Приложение закрывается или не отвечает", next: "crash_mode" },
-        { icon: "catalog", label: "Каталог и обновления", description: "Поиск игр, обновления и веб-компаньон", next: "catalog_update" },
+        { label: "Настроить pipensx с нуля (Гайдлайн новичка)", next: "onboard_region" },
+        { label: "У меня уже есть ошибка или проблема", next: "trouble_root" },
+        { label: "Запросить игру в каталог или отправить фидбэк", next: "catalog_or_feedback" }
+      ]
+    },
+    catalog_or_feedback: {
+      question: "Что хотите отправить?",
+      options: [
         {
-          icon: "feedback", label: "Другой вопрос", description: "Предложить идею или оставить отзыв",
+          label: "Запрос на добавление игры или нового DLC в каталог",
+          action: {
+            title: "Запрос на добавление игры или DLC",
+            text: "Каталог синхронизируется с трекерами автоматически: свежие релизы и DLC обычно появляются в течение ~1 дня после выхода. Если игры всё ещё нет — отправьте запрос, логи не требуются.",
+            buttonLabel: "Создать запрос в каталог",
+            reportTemplate: {
+              type: "catalog_request",
+              category: "catalog_missing",
+              requireGame: true
+            }
+          }
+        },
+        {
+          label: "Идея, предложение или общий вопрос",
           reportTemplate: { type: "feedback", category: "feedback" }
         }
+      ]
+    },
+    onboard_region: {
+      question: "Где вы находитесь и как у вас обстоят дела с торрентами?",
+      hint: "От этого зависит, можно ли безопасно качать прямые торренты (Direct Swarm) без риска штрафов или блокировок.",
+      options: [
+        { label: "Торренты разрешены и работают (РФ, СНГ и т.д.)", next: "onboard_priority_free_ok" },
+        { label: "Страна со штрафами за P2P (Германия, США, часть ЕС)", next: "onboard_priority_strict" },
+        { label: "Провайдер режет P2P или я не уверен, что выбрать", next: "onboard_priority_strict" }
+      ]
+    },
+    onboard_priority_free_ok: {
+      question: "Что для вас важнее при скачивании?",
+      options: [
+        { label: "Бесплатно и без лишних регистраций", next: "onboard_content_open_free" },
+        { label: "Максимальная скорость без ожидания сидов (Debrid, ~3 €/мес)", next: "onboard_content_debrid" },
+        {
+          label: "У меня уже есть свой ПК или VPS для TorrServer",
+          solution: {
+            isGuide: true,
+            title: "Ваш вариант: свой TorrServer + Direct Swarm в резерв",
+            text: "Поднимите TorrServer на своём ПК в локальной сети или на VPS и укажите его адрес в Настройки → Источник загрузки. Если сервер выключен — всегда можно переключиться на Direct Swarm или notUltraNX.",
+            guideKey: "sources",
+            showSourceTable: true,
+            checklist: [
+              "Запускайте pipensx только через Title Takeover (удерживая R на любой игре), а не через Альбом",
+              "Укажите URL вашего TorrServer в Настройки → Источник загрузки (удобно через Веб-компаньон: 1× Минус)",
+              "Если каталог или обновления не грузятся в РФ — включите зеркало (GitLab/GitVerse) или прокси в настройках"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_priority_strict: {
+      question: "Какой безопасный способ без прямого P2P вам подходит?",
+      hint: "Direct Swarm светит ваш IP в торрент-рое. Ниже — только варианты, где консоль качает по защищённому HTTPS.",
+      options: [
+        { label: "Бесплатно по HTTPS (notUltraNX)", next: "onboard_content_strict_free" },
+        { label: "Максимальный выбор игр и скорость (TorBox / Real-Debrid, ~3 €/мес)", next: "onboard_content_debrid" },
+        {
+          label: "Свой TorrServer на зарубежном VPS",
+          solution: {
+            isGuide: true,
+            title: "Ваш вариант: свой TorrServer на VPS",
+            warning: "Важно: сам VPS должен находиться в юрисдикции без жёстких P2P-штрафов (или с VPN на сервере), иначе жалобы придут хостеру. Консоль при этом общается с VPS по HTTP/HTTPS.",
+            text: "Установите TorrServer на ваш VPS, защитите его паролем и пропишите адрес в Настройки → Источник загрузки в pipensx.",
+            guideKey: "sources",
+            showSourceTable: true,
+            checklist: [
+              "Запускайте pipensx через Title Takeover (удерживая R на любой игре)",
+              "Пропишите адрес VPS и логин/пароль TorrServer через Веб-компаньон (1× Минус)",
+              "Проверьте, что Direct Swarm отключён в настройках, чтобы случайно не выйти в P2P напрямую"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_content_open_free: {
+      question: "Что вы планируете скачивать чаще всего?",
+      options: [
+        {
+          label: "Обычные игры Switch, обновления и DLC",
+          solution: {
+            isGuide: true,
+            title: "Рекомендуемая связка: Direct Swarm + notUltraNX",
+            text: "Для обычных игр отлично работает встроенный Direct Swarm (бесплатно и без регистраций). Дополнительно подключите notUltraNX — он качает по прямому HTTPS, часто быстрее торрентов и не зависит от сидов. В настройках можно выбрать режим «Спрашивать каждый раз».",
+            guideKey: "notultranx",
+            showSourceTable: true,
+            checklist: [
+              "Запускайте pipensx через Title Takeover (удерживая R при запуске любой игры), НЕ через Альбом",
+              "Для Direct Swarm ничего настраивать не нужно — просто выберите игру и нажмите скачать",
+              "Для notUltraNX: зарегистрируйтесь на not.ultranx.ru и отсканируйте QR-код справа в Настройки → Источник",
+              "Если в РФ не грузится каталог или обновления — переключите зеркало (GitLab/GitVerse) или настройте прокси"
+            ]
+          }
+        },
+        {
+          label: "Фанатские порты, моды и переводы (GTA, Pokopia и т.д.)",
+          solution: {
+            isGuide: true,
+            title: "Для портов и модов используйте Direct Swarm + DBI",
+            text: "Большинство фанатских портов и сборок с переводами есть только на торрент-трекерах, поэтому выбирайте Direct Swarm. Важно: порты и архивы не ставятся автоматически как обычные .nsp.",
+            guideKey: "ports",
+            showSourceTable: true,
+            checklist: [
+              "Запускайте pipensx через Title Takeover (R + любая игра)",
+              "Скачайте порт через Direct Swarm — файлы сохранятся в /switch/pipensx/downloads/",
+              "Подключите Switch к ПК через DBI → Run MTP Responder и распакуйте архив в корень SD-карты"
+            ]
+          }
+        },
+        {
+          label: "Retro GBA и Homebrew-приложения",
+          solution: {
+            isGuide: true,
+            title: "Для Retro GBA и Homebrew торренты не нужны",
+            text: "Начиная с версии 1.8.0, в pipensx есть отдельные вкладки Retro и Homebrew. Они работают напрямую по HTTPS: можно скачивать GBA-игры, запускать встроенный эмулятор, создавать иконки для главного экрана и ставить homebrew-утилиты.",
+            guideKey: "sources",
+            checklist: [
+              "Запускайте pipensx через Title Takeover (R + любая игра)",
+              "Откройте вкладку Retro для GBA-игр или Homebrew для системных утилит",
+              "При удалении GBA-игры из библиотеки можно удалить только ROM и ярлык, сохранив файлы сохранений"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_content_strict_free: {
+      question: "Что вы планируете скачивать чаще всего?",
+      options: [
+        {
+          label: "Обычные игры Switch, обновления и DLC",
+          solution: {
+            isGuide: true,
+            title: "Безопасный бесплатный старт: notUltraNX",
+            warning: "Не включайте Direct Swarm в странах со штрафами за торренты — он открывает ваш реальный IP в P2P-сети.",
+            text: "notUltraNX отдаёт игры, обновления и DLC напрямую по HTTPS — ваш провайдер видит только обычный веб-трафик. Если нужной игры не окажется в базе notUltraNX, рассмотрите недорогой Debrid (TorBox или Real-Debrid).",
+            guideKey: "notultranx",
+            showSourceTable: true,
+            checklist: [
+              "Запускайте pipensx через Title Takeover (R + любая игра)",
+              "Зарегистрируйтесь на not.ultranx.ru и привяжите аккаунт по QR-коду в Настройки → Источник",
+              "Выберите режим «Всегда notUltraNX», чтобы случайно не запустить прямой торрент",
+              "Используйте фильтры Base / Base + Update / All + DLC прямо в карточке игры"
+            ]
+          }
+        },
+        {
+          label: "Фанатские порты, моды и переводы",
+          solution: {
+            isGuide: true,
+            title: "Для портов в стране с баном P2P лучше Debrid (TorBox)",
+            warning: "В бесплатном notUltraNX почти нет фанатских портов, а Direct Swarm в вашей стране небезопасен.",
+            text: "Для безопасного скачивания портов и редких раздач подключите TorBox (~3 $/мес) или Real-Debrid. Сервис сам скачает торрент на свои серверы, а вы заберёте файлы по защищённому HTTPS. Для портов предпочтительнее TorBox (Real-Debrid иногда упаковывает их в .rar).",
+            guideKey: "debrid",
+            showSourceTable: true,
+            checklist: [
+              "Зарегистрируйтесь в TorBox (или Real-Debrid) и скопируйте API-токен",
+              "Нажмите 1× Минус в pipensx, откройте Веб-компаньон на телефоне и вставьте токен без ручного ввода",
+              "Скачанные порты из /switch/pipensx/downloads/ установите/распакуйте через DBI"
+            ]
+          }
+        },
+        {
+          label: "Retro GBA и Homebrew-приложения",
+          solution: {
+            isGuide: true,
+            title: "Retro GBA и Homebrew безопасны без торрентов",
+            text: "Вкладки Retro и Homebrew в pipensx 1.8.0+ скачивают файлы по обычному HTTPS, не используя BitTorrent/P2P. Можно пользоваться сразу после установки без VPN и Debrid.",
+            guideKey: "sources",
+            checklist: [
+              "Запускайте pipensx через Title Takeover (R + любая игра)",
+              "Откройте вкладку Retro (GBA) или Homebrew и выберите нужный релиз",
+              "Для GBA можно сгенерировать форвардер прямо на главный экран Switch"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_content_debrid: {
+      question: "Что вы планируете скачивать чаще всего?",
+      options: [
+        {
+          label: "Обычные игры Switch, обновления и DLC",
+          solution: {
+            isGuide: true,
+            title: "Максимальный комфорт: TorBox или Real-Debrid",
+            text: "Debrid-сервисы (~3 €/мес) кэшируют популярные торренты на своих серверах и отдают их консоли по HTTPS на полной скорости канала. В TorBox дополнительно сохраняются незавершённые фоновые задачи даже после выхода из pipensx.",
+            guideKey: "debrid",
+            showSourceTable: true,
+            checklist: [
+              "Запускайте pipensx через Title Takeover (R + любая игра)",
+              "Получите API-токен в личном кабинете TorBox или Real-Debrid",
+              "Нажмите 1× Минус в pipensx, откройте Веб-компаньон с телефона и вставьте API-токен",
+              "В Настройки → Источник выберите ваш Debrid-сервис"
+            ]
+          }
+        },
+        {
+          label: "Фанатские порты, моды и всё подряд",
+          solution: {
+            isGuide: true,
+            title: "Связка для всего: TorBox + встроенные Retro/Homebrew",
+            text: "Для портов и многофайловых раздач лучше выбрать TorBox — Real-Debrid иногда отдаёт их в виде архива .rar или зависает на fetching 100%. Вкладки Retro GBA и Homebrew работают параллельно по HTTPS.",
+            guideKey: "debrid",
+            showSourceTable: true,
+            checklist: [
+              "Настройте TorBox через Веб-компаньон (1× Минус)",
+              "Если через Real-Debrid скачался .rar — распакуйте его на ПК и перенесите на SD через DBI",
+              "Для обычных игр используйте потоковую установку; порты забирайте из /switch/pipensx/downloads/"
+            ]
+          }
+        }
+      ]
+    },
+    trouble_root: {
+      question: "С какой проблемой вы столкнулись?",
+      hint: "Выберите подходящий вариант — помощник сразу предложит решение или подготовит нужную анкету.",
+      options: [
+        { label: "Игра не устанавливается / не появилась / архивация", next: "install_type" },
+        { label: "Не скачивается / ошибка источника / скорость 0%", next: "download_source" },
+        { label: "Приложение вылетает или зависает", next: "crash_mode" },
+        { label: "Retro GBA или Homebrew-каталог (1.8.0+)", next: "retro_homebrew" },
+        { label: "Каталог, зеркала, обновления и веб-компаньон", next: "catalog_update" }
       ]
     },
     install_type: {
@@ -295,11 +548,35 @@ const WIZARD_TREE = {
         { label: "Скачалось 100%, но игры нет на главном экране", next: "install_missing_game" },
         { label: "Ошибка при установке (напр. unable to open CNMT NCA)", next: "install_cnmt_error" },
         {
+          label: "Не восстанавливается заархивированная игра из заглушки (1.8.0+)",
+          solution: {
+            title: "Проверьте источник и сеть при восстановлении заглушки",
+            text: "Заглушка (Restore Stub) на главном экране запускает повторное скачивание игры. Убедитесь, что в pipensx настроен активный источник (notUltraNX, Debrid или Direct Swarm) и хватает места на SD/NAND.",
+            guideKey: "troubleshooting",
+            checklist: [
+              "Проверьте подключение Switch к Wi-Fi и актуальность источника в Настройки → Источник",
+              "Убедитесь, что на SD/NAND достаточно места для повторной установки",
+              "Если заглушка всё равно падает — приложите логи (3× Минус) к баг-репорту"
+            ],
+            fallbackReport: {
+              type: "bug",
+              category: "archive_restore",
+              stage: "Installing (start / ~1 MB)",
+              requireGame: true
+            }
+          }
+        },
+        {
           label: "Не хватает места на SD-карте / ошибка записи",
           solution: {
             title: "Очистите «осиротевшие» файлы и старые загрузки",
             text: "Прерванные установки оставляют мусор на SD-карте. Откройте DBI → Tools → Cleaning system from rubbish → Delete orphaned content from SD, а также очистите папку /switch/pipensx/downloads/.",
             guideKey: "storage",
+            checklist: [
+              "Выполните Delete orphaned content from SD в DBI → Tools",
+              "Очистите ненужные архивы в /switch/pipensx/downloads/",
+              "При удалении задачи в pipensx 1.8.0+ выбирайте удаление вместе с файлами"
+            ],
             fallbackReport: {
               type: "bug",
               category: "install_storage",
@@ -318,6 +595,10 @@ const WIZARD_TREE = {
             title: "Порты и моды устанавливаются вручную",
             text: "Порты и архивы не ставятся автоматически как обычные NSP. Подключите Switch к ПК через DBI → Run MTP Responder, откройте 5: SD Card/switch/pipensx/downloads/ и распакуйте архив в корень SD-карты (или установите .nsp через DBI).",
             guideKey: "ports",
+            checklist: [
+              "Открыл /switch/pipensx/downloads/ через DBI → Run MTP Responder",
+              "Распаковал архив в корень SD-карты (или установил .nsp через DBI)"
+            ],
             primaryAction: {
               label: "Сгенерировать запрос на проверку авторазвёртывания",
               reportTemplate: {
@@ -341,6 +622,10 @@ const WIZARD_TREE = {
             title: "Проверьте папку downloads через DBI",
             text: "Откройте DBI → Browse SD Card → /switch/pipensx/downloads/. Если файлы .nsp/.nsz/.xci лежат там — установите их вручную через DBI. Если автоустановка должна была сработать для этой раздачи, отправьте запрос на проверку авторазвёртывания.",
             guideKey: "troubleshooting",
+            checklist: [
+              "Проверил папку /switch/pipensx/downloads/ через DBI",
+              "Убедился, что запускал pipensx через Title Takeover (R + игра)"
+            ],
             primaryAction: {
               label: "Запросить проверку авторазвёртывания игры",
               reportTemplate: {
@@ -369,6 +654,10 @@ const WIZARD_TREE = {
             title: "Обновите прошивку и ключи (sigpatches / sys-patch)",
             text: "Ошибка unable to open CNMT NCA и сбои при установке свежих патчей/DLC почти всегда вызваны устаревшей версией HOS, Atmosphère или ключей. Обновите систему и попробуйте снова.",
             guideKey: "troubleshooting",
+            checklist: [
+              "Обновил Atmosphère и sigpatches / sys-patch",
+              "Обновил HOS (если патч игры требует более новую версию)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "install_cnmt",
@@ -397,9 +686,14 @@ const WIZARD_TREE = {
         {
           label: "notUltraNX",
           solution: {
-            title: "Проверьте регистрацию и QR на not.ultranx.ru",
-            text: "Для notUltraNX нужно зарегистрироваться на not.ultranx.ru и отсканировать QR-код справа на сайте в настройках pipensx. Если сервис не нужен — переключите источник на Direct Swarm.",
+            title: "Проверьте регистрацию, QR и индекс каталога notUltraNX",
+            text: "Для notUltraNX нужно зарегистрироваться на not.ultranx.ru и отсканировать QR-код справа на сайте в настройках pipensx. В 1.8.0+ также можно вручную обновить индекс каталога notUltraNX в настройках источника.",
             guideKey: "notultranx",
+            checklist: [
+              "Зарегистрировался на not.ultranx.ru и привязал QR-код",
+              "Обновил индекс каталога notUltraNX в Настройки → Источник",
+              "Проверил, что выбран нужный пресет (Base / Update / All + DLC)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "source_notultranx",
@@ -441,8 +735,12 @@ const WIZARD_TREE = {
           label: "Висит fetching 100% на порте или скачался .rar",
           solution: {
             title: "Ограничение Debrid на портах и архивах",
-            text: "Real-Debrid и другие Debrid-сервисы иногда отдают многофайловые порты в .rar или зависают на fetching 100%. Для таких раздач временно переключитесь на Direct Swarm или распакуйте .rar на ПК через DBI.",
+            text: "Real-Debrid иногда отдаёт многофайловые порты в .rar или зависает на fetching 100%. Для таких раздач используйте TorBox, временно переключитесь на Direct Swarm (если в вашей стране P2P не запрещён) или распакуйте .rar на ПК через DBI.",
             guideKey: "debrid",
+            checklist: [
+              "Проверил, не скачался ли .rar в /switch/pipensx/downloads/",
+              "Попробовал TorBox или Direct Swarm (если разрешён P2P)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "debrid_rar_fetch",
@@ -453,11 +751,15 @@ const WIZARD_TREE = {
           }
         },
         {
-          label: "Ошибка токена или «torrenting is off»",
+          label: "Ошибка токена, «torrenting is off» или не подхватывается кэш TorBox",
           solution: {
             title: "Перепроверьте API-токен и переключите источник",
-            text: "Проверьте API-токен в настройках (удобно вставлять через веб-компаньон). Если появляется «torrenting is off», выберите в настройках другой источник и верните обратно, либо включите Direct BitTorrent.",
+            text: "Проверьте API-токен в настройках (удобно вставлять через веб-компаньон). Если появляется «torrenting is off», выберите в настройках другой источник и верните обратно, либо включите Direct BitTorrent. В TorBox 1.8.0+ некэшированные задачи сохраняются и подхватываются после готовности кэша.",
             guideKey: "debrid",
+            checklist: [
+              "Перевставил API-токен через Веб-компаньон (1× Минус)",
+              "Переключил источник туда-обратно в настройках"
+            ],
             fallbackReport: {
               type: "bug",
               category: "debrid_token",
@@ -474,9 +776,10 @@ const WIZARD_TREE = {
         {
           label: "В стране с блокировкой / штрафами за P2P",
           solution: {
-            title: "Используйте Debrid-сервис или свой TorrServer на VPS",
-            text: "Direct Swarm использует прямые торренты и светит ваш IP. В странах с жёстким контролем P2P подключите TorBox, Real-Debrid или свой TorrServer на VPS.",
-            guideKey: "debrid"
+            title: "Используйте Debrid-сервис, notUltraNX или свой TorrServer на VPS",
+            text: "Direct Swarm использует прямые торренты и светит ваш IP. В странах с жёстким контролем P2P подключите notUltraNX, TorBox, Real-Debrid или свой TorrServer на VPS.",
+            guideKey: "debrid",
+            showSourceTable: true
           }
         },
         {
@@ -500,6 +803,10 @@ const WIZARD_TREE = {
             title: "Запускайте через Title Takeover (R + любая игра)",
             text: "В Applet Mode (через Альбом) приложению не хватает оперативной памяти — отсюда вылеты при скачивании и установке. Удерживайте кнопку R при запуске любой установленной игры, чтобы открыть hbmenu с полным доступом к RAM.",
             guideKey: "applet",
+            checklist: [
+              "Закрыл pipensx и запустил hbmenu через удержание R на любой игре",
+              "Проверил, повторяется ли вылет в режиме полного RAM"
+            ],
             fallbackReport: {
               type: "bug",
               category: "crash_applet",
@@ -541,6 +848,47 @@ const WIZARD_TREE = {
         }
       ]
     },
+    retro_homebrew: {
+      question: "С чем именно возникла проблема в Retro GBA или Homebrew?",
+      options: [
+        {
+          label: "GBA-игра не запускается / ошибка форвардера на главном экране",
+          solution: {
+            title: "Проверьте запуск в Title Takeover и пересоздайте форвардер",
+            text: "Убедитесь, что pipensx запущен через Title Takeover (R + игра). Если не работает иконка на главном экране — удалите ярлык через библиотеку Retro (не удаляя сохранения!) и сгенерируйте форвардер заново.",
+            guideKey: "troubleshooting",
+            checklist: [
+              "Запустил pipensx через Title Takeover (R + игра)",
+              "Пересоздал HOME-форвардер без удаления сохранений"
+            ],
+            fallbackReport: {
+              type: "bug",
+              category: "retro_gba",
+              stage: "Crash / UI freeze",
+              requireGame: true
+            }
+          }
+        },
+        {
+          label: "Не устанавливается / не обновляется приложение из вкладки Homebrew",
+          solution: {
+            title: "Проверьте сеть, зеркала и свободное место",
+            text: "Homebrew-каталог качает релизы напрямую. Если GitHub заблокирован провайдером, включите прокси или переключите зеркало каталога в настройках pipensx.",
+            guideKey: "updates",
+            checklist: [
+              "Проверил Wi-Fi и свободное место на SD-карте",
+              "Проверил настройки прокси / зеркал каталога"
+            ],
+            fallbackReport: {
+              type: "bug",
+              category: "homebrew_catalog",
+              stage: "Downloading",
+              requireGame: true
+            }
+          }
+        }
+      ]
+    },
     catalog_update: {
       question: "Что именно не работает?",
       options: [
@@ -558,11 +906,15 @@ const WIZARD_TREE = {
           }
         },
         {
-          label: "pipensx не обновляется сам (ошибка GitHub)",
+          label: "Каталог пустой / не грузятся обложки / pipensx не обновляется (GitHub)",
           solution: {
-            title: "Включите прокси или обновите .nro вручную",
-            text: "Если провайдер блокирует GitHub, включите прокси в настройках pipensx или скачайте свежий pipensx.nro на ПК и скопируйте в /switch/pipensx/ через DBI.",
+            title: "Переключите зеркало каталога (GitLab / GitVerse) или включите прокси",
+            text: "Если провайдер блокирует GitHub, в pipensx 1.8.0+ есть резервные зеркала каталога (GitLab и GitVerse), а также настройки прокси. Для обновления самого приложения можно также скачать свежий pipensx.nro на ПК и скопировать в /switch/pipensx/ через DBI.",
             guideKey: "updates",
+            checklist: [
+              "Проверил переключение зеркала каталога (GitLab / GitVerse) или прокси",
+              "Попробовал обновить pipensx.nro вручную через DBI при ошибке GitHub"
+            ],
             fallbackReport: {
               type: "bug",
               category: "self_update",
@@ -576,6 +928,10 @@ const WIZARD_TREE = {
             title: "Проверьте Wi-Fi сеть и VPN на телефоне",
             text: "Телефон и Switch должны быть в одной Wi-Fi сети без VPN и изоляции клиентов (AP Isolation / гостевой Wi-Fi).",
             guideKey: "web",
+            checklist: [
+              "Отключил VPN на телефоне",
+              "Убедился, что Switch и телефон в одной Wi-Fi подсети (не гостевая сеть)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "web_companion"
@@ -587,16 +943,238 @@ const WIZARD_TREE = {
   },
   en: {
     root: {
-      question: "What happened?",
+      question: "What do you need right now?",
+      hint: "New to pipensx? Start with the Beginner Setup Guide — we'll ask about your region and goals and recommend the safest working source.",
       options: [
-        { icon: "install", label: "Installation", description: "Install failed or the game is missing from Home", next: "install_type" },
-        { icon: "download", label: "Downloads", description: "Download stalled or source unavailable", next: "download_source" },
-        { icon: "crash", label: "Crashes and freezes", description: "The app closes or stops responding", next: "crash_mode" },
-        { icon: "catalog", label: "Catalog and updates", description: "Game search, updates and Web Companion", next: "catalog_update" },
+        { label: "Set up pipensx from scratch (Beginner Guide)", next: "onboard_region" },
+        { label: "I already have an error or issue", next: "trouble_root" },
+        { label: "Request a game in catalog or send feedback", next: "catalog_or_feedback" }
+      ]
+    },
+    catalog_or_feedback: {
+      question: "What would you like to send?",
+      options: [
         {
-          icon: "feedback", label: "Something else", description: "Ask a question or share feedback",
+          label: "Request a missing game or new DLC in the catalog",
+          action: {
+            title: "Request a game or DLC for the catalog",
+            text: "The catalog syncs automatically and new releases/DLCs usually appear within ~1 day. If it's still missing, send a catalog request — no logs required.",
+            buttonLabel: "Create catalog request",
+            reportTemplate: {
+              type: "catalog_request",
+              category: "catalog_missing",
+              requireGame: true
+            }
+          }
+        },
+        {
+          label: "Idea, feedback, or general question",
           reportTemplate: { type: "feedback", category: "feedback" }
         }
+      ]
+    },
+    onboard_region: {
+      question: "Where are you located and how are torrents treated there?",
+      hint: "This determines whether direct BitTorrent (Direct Swarm) is safe to use without P2P fines or ISP throttling.",
+      options: [
+        { label: "Torrents are allowed and work fine", next: "onboard_priority_free_ok" },
+        { label: "Country with P2P fines / copyright notices (Germany, US, parts of EU)", next: "onboard_priority_strict" },
+        { label: "ISP blocks/throttles P2P, or I'm not sure", next: "onboard_priority_strict" }
+      ]
+    },
+    onboard_priority_free_ok: {
+      question: "What matters most to you when downloading?",
+      options: [
+        { label: "Free and zero extra sign-ups", next: "onboard_content_open_free" },
+        { label: "Max speed without waiting for seeds (Debrid, ~€3/mo)", next: "onboard_content_debrid" },
+        {
+          label: "I already run my own PC or VPS for TorrServer",
+          solution: {
+            isGuide: true,
+            title: "Your setup: Self-hosted TorrServer + Direct Swarm backup",
+            text: "Run TorrServer on your PC or VPS and enter its URL in Settings → Download source. Whenever your server is offline, you can switch to Direct Swarm or notUltraNX.",
+            guideKey: "sources",
+            showSourceTable: true,
+            checklist: [
+              "Always launch pipensx via Title Takeover (hold R + any game), NOT via Album",
+              "Enter your TorrServer URL in Settings → Download source (easiest via Web Companion: 1× Minus)",
+              "If GitHub/catalog is blocked by your ISP, switch to a GitLab/GitVerse mirror or proxy in settings"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_priority_strict: {
+      question: "Which safe non-P2P option fits you best?",
+      hint: "Direct Swarm exposes your IP address in the torrent swarm. The options below download strictly over HTTPS.",
+      options: [
+        { label: "Free over HTTPS (notUltraNX)", next: "onboard_content_strict_free" },
+        { label: "Widest game selection & max speed (TorBox / Real-Debrid, ~€3/mo)", next: "onboard_content_debrid" },
+        {
+          label: "Self-hosted TorrServer on an offshore/VPN VPS",
+          solution: {
+            isGuide: true,
+            title: "Your setup: Self-hosted TorrServer on VPS",
+            warning: "Important: your VPS must be in a P2P-safe jurisdiction (or behind a VPN on the server), otherwise DMCA notices go to your host. Your Switch only talks to the VPS over HTTP/HTTPS.",
+            text: "Install TorrServer on your VPS, enable authentication, and enter its address in pipensx Settings → Download source.",
+            guideKey: "sources",
+            showSourceTable: true,
+            checklist: [
+              "Launch pipensx via Title Takeover (hold R + any game)",
+              "Enter your VPS URL and credentials via Web Companion (1× Minus)",
+              "Make sure Direct Swarm is disabled in settings so you never accidentally join a P2P swarm"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_content_open_free: {
+      question: "What do you plan to download most often?",
+      options: [
+        {
+          label: "Standard Switch games, updates, and DLCs",
+          solution: {
+            isGuide: true,
+            title: "Recommended combo: Direct Swarm + notUltraNX",
+            text: "For standard games, built-in Direct Swarm works out of the box for free. You can also link notUltraNX — it downloads over direct HTTPS, often faster than torrents and without relying on seeds. Set source mode to 'Ask every time' in settings.",
+            guideKey: "notultranx",
+            showSourceTable: true,
+            checklist: [
+              "Launch pipensx via Title Takeover (hold R while starting any game), NOT via Album",
+              "Direct Swarm needs zero setup — just pick a game and start downloading",
+              "For notUltraNX: sign up at not.ultranx.ru and scan the QR code in Settings → Source",
+              "If catalog/updates fail to load, try switching catalog mirror (GitLab/GitVerse) or proxy in settings"
+            ]
+          }
+        },
+        {
+          label: "Fan ports, mods, and translations (GTA, Pokopia, etc.)",
+          solution: {
+            isGuide: true,
+            title: "For ports & mods, use Direct Swarm + DBI",
+            text: "Most fan ports and modded packs live only on torrent trackers, so choose Direct Swarm. Note: ports and archives are not auto-installed like standard .nsp packages.",
+            guideKey: "ports",
+            showSourceTable: true,
+            checklist: [
+              "Launch pipensx via Title Takeover (R + any game)",
+              "Download the port via Direct Swarm — files are saved to /switch/pipensx/downloads/",
+              "Connect Switch to PC via DBI → Run MTP Responder and extract the archive to your SD root"
+            ]
+          }
+        },
+        {
+          label: "Retro GBA & Homebrew apps",
+          solution: {
+            isGuide: true,
+            title: "Retro GBA & Homebrew don't need torrents at all",
+            text: "Starting with 1.8.0, pipensx includes dedicated Retro and Homebrew tabs. Both work over standard HTTPS: download GBA ROMs, play via the built-in emulator flow, create Home menu forwarders, and install homebrew apps.",
+            guideKey: "sources",
+            checklist: [
+              "Launch pipensx via Title Takeover (R + any game)",
+              "Open the Retro tab for GBA titles or the Homebrew tab for Switch utilities",
+              "When removing a GBA title, you can delete only the ROM/shortcut while keeping your saves"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_content_strict_free: {
+      question: "What do you plan to download most often?",
+      options: [
+        {
+          label: "Standard Switch games, updates, and DLCs",
+          solution: {
+            isGuide: true,
+            title: "Safe free start: notUltraNX",
+            warning: "Do NOT enable Direct Swarm in countries with P2P fines — it exposes your real IP in the torrent swarm.",
+            text: "notUltraNX serves games, updates, and DLCs directly over HTTPS — your ISP only sees regular web traffic. If a title isn't on notUltraNX, consider a low-cost Debrid provider (TorBox or Real-Debrid).",
+            guideKey: "notultranx",
+            showSourceTable: true,
+            checklist: [
+              "Launch pipensx via Title Takeover (R + any game)",
+              "Sign up at not.ultranx.ru and link your account via QR in Settings → Source",
+              "Set source mode to 'Always notUltraNX' so you never accidentally start a direct torrent",
+              "Use Base / Base + Update / All + DLC presets directly on the game page"
+            ]
+          }
+        },
+        {
+          label: "Fan ports, mods, and translations",
+          solution: {
+            isGuide: true,
+            title: "For ports in P2P-restricted countries, use Debrid (TorBox)",
+            warning: "Free notUltraNX has very few fan ports, and Direct Swarm is unsafe in your region.",
+            text: "To safely download ports and niche torrents, use TorBox (~$3/mo) or Real-Debrid. The service fetches the torrent on its own servers and delivers files over encrypted HTTPS. TorBox is preferred for ports (Real-Debrid sometimes packs them as .rar).",
+            guideKey: "debrid",
+            showSourceTable: true,
+            checklist: [
+              "Sign up for TorBox (or Real-Debrid) and copy your API token",
+              "Press 1× Minus in pipensx, open Web Companion on your phone, and paste the token easily",
+              "Extract/install downloaded ports from /switch/pipensx/downloads/ via DBI"
+            ]
+          }
+        },
+        {
+          label: "Retro GBA & Homebrew apps",
+          solution: {
+            isGuide: true,
+            title: "Retro GBA & Homebrew are safe without torrents",
+            text: "The Retro and Homebrew tabs in pipensx 1.8.0+ download over standard HTTPS with zero BitTorrent/P2P traffic. Ready to use immediately without VPN or Debrid.",
+            guideKey: "sources",
+            checklist: [
+              "Launch pipensx via Title Takeover (R + any game)",
+              "Open the Retro (GBA) or Homebrew tab and pick a release",
+              "For GBA games, you can generate a Home menu forwarder directly from the library"
+            ]
+          }
+        }
+      ]
+    },
+    onboard_content_debrid: {
+      question: "What do you plan to download most often?",
+      options: [
+        {
+          label: "Standard Switch games, updates, and DLCs",
+          solution: {
+            isGuide: true,
+            title: "Maximum convenience: TorBox or Real-Debrid",
+            text: "Debrid services (~€3/mo) cache popular torrents on their servers and stream them to your Switch over HTTPS at full line speed. TorBox 1.8.0+ also retains uncached background transfers across app exits.",
+            guideKey: "debrid",
+            showSourceTable: true,
+            checklist: [
+              "Launch pipensx via Title Takeover (R + any game)",
+              "Grab your API token from your TorBox or Real-Debrid dashboard",
+              "Press 1× Minus in pipensx, open Web Companion on your phone, and paste the token",
+              "Select your Debrid provider in Settings → Source"
+            ]
+          }
+        },
+        {
+          label: "Fan ports, mods, and everything else",
+          solution: {
+            isGuide: true,
+            title: "All-in-one setup: TorBox + built-in Retro/Homebrew",
+            text: "For ports and multi-file torrents, TorBox is recommended — Real-Debrid sometimes serves them as .rar archives or stalls at fetching 100%. Retro GBA and Homebrew tabs work alongside over HTTPS.",
+            guideKey: "debrid",
+            showSourceTable: true,
+            checklist: [
+              "Configure TorBox via Web Companion (1× Minus)",
+              "If Real-Debrid gives you a .rar, unpack it on PC and copy to SD via DBI",
+              "Standard games auto-install; find ports in /switch/pipensx/downloads/"
+            ]
+          }
+        }
+      ]
+    },
+    trouble_root: {
+      question: "What issue are you running into?",
+      hint: "Pick the closest option — the assistant will show a quick fix or pre-fill the right form.",
+      options: [
+        { label: "Game won't install / missing / archive restore", next: "install_type" },
+        { label: "Won't download / source error / 0% speed", next: "download_source" },
+        { label: "App crashes or freezes", next: "crash_mode" },
+        { label: "Retro GBA or Homebrew catalog (1.8.0+)", next: "retro_homebrew" },
+        { label: "Catalog, mirrors, updates & Web Companion", next: "catalog_update" }
       ]
     },
     install_type: {
@@ -605,11 +1183,35 @@ const WIZARD_TREE = {
         { label: "Downloaded 100%, but the game isn't on Home", next: "install_missing_game" },
         { label: "Install error (e.g. unable to open CNMT NCA)", next: "install_cnmt_error" },
         {
+          label: "Archived game fails to restore from Home stub (1.8.0+)",
+          solution: {
+            title: "Check active source and storage for Restore Stub",
+            text: "A Home restore stub triggers a fresh download of the archived title. Make sure an active source (notUltraNX, Debrid, or Direct Swarm) is configured in pipensx and you have enough free SD/NAND space.",
+            guideKey: "troubleshooting",
+            checklist: [
+              "Verified Wi-Fi connection and active download source in Settings → Source",
+              "Verified enough free SD/NAND space for re-installation",
+              "If it still fails, attach logs (3× Minus) to a bug report"
+            ],
+            fallbackReport: {
+              type: "bug",
+              category: "archive_restore",
+              stage: "Installing (start / ~1 MB)",
+              requireGame: true
+            }
+          }
+        },
+        {
           label: "Not enough SD space / write error",
           solution: {
             title: "Clean orphaned content and old downloads",
             text: "Interrupted installs leave orphaned files on the SD card. Open DBI → Tools → Cleaning system from rubbish → Delete orphaned content from SD, and clear /switch/pipensx/downloads/.",
             guideKey: "storage",
+            checklist: [
+              "Ran Delete orphaned content from SD in DBI → Tools",
+              "Cleared unused files in /switch/pipensx/downloads/",
+              "In pipensx 1.8.0+, choose to remove both the task and downloaded files when deleting"
+            ],
             fallbackReport: {
               type: "bug",
               category: "install_storage",
@@ -628,6 +1230,10 @@ const WIZARD_TREE = {
             title: "Ports and mods require manual extraction",
             text: "Ports and archives are not auto-installed like standard NSPs. Connect Switch to PC via DBI → Run MTP Responder, open 5: SD Card/switch/pipensx/downloads/ and extract the archive to the SD root (or install .nsp via DBI).",
             guideKey: "ports",
+            checklist: [
+              "Opened /switch/pipensx/downloads/ via DBI → Run MTP Responder",
+              "Extracted archive to SD root (or installed .nsp via DBI)"
+            ],
             primaryAction: {
               label: "Generate auto-install check request",
               reportTemplate: {
@@ -651,6 +1257,10 @@ const WIZARD_TREE = {
             title: "Check /switch/pipensx/downloads/ in DBI",
             text: "Open DBI → Browse SD Card → /switch/pipensx/downloads/. If .nsp/.nsz/.xci files are there, install them manually via DBI. If auto-install should have worked for this release, send an auto-install check request.",
             guideKey: "troubleshooting",
+            checklist: [
+              "Checked /switch/pipensx/downloads/ via DBI",
+              "Confirmed pipensx was launched via Title Takeover (R + game)"
+            ],
             primaryAction: {
               label: "Request auto-install check for this game",
               reportTemplate: {
@@ -679,6 +1289,10 @@ const WIZARD_TREE = {
             title: "Update HOS, Atmosphère, and sigpatches",
             text: "The 'unable to open CNMT NCA' error on new updates/DLCs is almost always caused by outdated firmware or keys. Update HOS, Atmosphère, and sigpatches/sys-patch, then try again.",
             guideKey: "troubleshooting",
+            checklist: [
+              "Updated Atmosphère and sigpatches / sys-patch",
+              "Updated HOS (if the game update requires a newer firmware)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "install_cnmt",
@@ -707,9 +1321,14 @@ const WIZARD_TREE = {
         {
           label: "notUltraNX",
           solution: {
-            title: "Check registration & QR on not.ultranx.ru",
-            text: "Sign up on not.ultranx.ru and scan the QR code on the right side of the page inside pipensx settings. If you don't need it, switch to Direct Swarm.",
+            title: "Check registration, QR & notUltraNX catalog index",
+            text: "Sign up on not.ultranx.ru and scan the QR code on the right side of the page inside pipensx settings. In 1.8.0+, you can also refresh the notUltraNX catalog index on demand in Settings → Source.",
             guideKey: "notultranx",
+            checklist: [
+              "Signed up on not.ultranx.ru and linked QR code",
+              "Refreshed notUltraNX catalog index in Settings → Source",
+              "Checked selected install preset (Base / Update / All + DLC)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "source_notultranx",
@@ -751,8 +1370,12 @@ const WIZARD_TREE = {
           label: "Stuck at fetching 100% on a port or downloaded .rar",
           solution: {
             title: "Debrid limitation on ports & archives",
-            text: "Debrid services sometimes serve multi-file ports as .rar archives or stall at fetching 100%. Temporarily switch to Direct Swarm for ports, or unpack the .rar on PC via DBI.",
+            text: "Real-Debrid sometimes serves multi-file ports as .rar archives or stalls at fetching 100%. Use TorBox, temporarily switch to Direct Swarm (if P2P is safe in your country), or unpack the .rar on PC via DBI.",
             guideKey: "debrid",
+            checklist: [
+              "Checked if a .rar was saved in /switch/pipensx/downloads/",
+              "Tried TorBox or Direct Swarm (if P2P is allowed)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "debrid_rar_fetch",
@@ -763,11 +1386,15 @@ const WIZARD_TREE = {
           }
         },
         {
-          label: "Token error or 'torrenting is off'",
+          label: "Token error, 'torrenting is off', or TorBox cache not resuming",
           solution: {
             title: "Re-check API token & toggle source",
-            text: "Verify your API token (easiest via Web Companion). If you see 'torrenting is off', switch to another source and back, or enable Direct BitTorrent in settings.",
+            text: "Verify your API token (easiest via Web Companion). If you see 'torrenting is off', switch to another source and back, or enable Direct BitTorrent in settings. In TorBox 1.8.0+, uncached transfers are retained and resume automatically when cached.",
             guideKey: "debrid",
+            checklist: [
+              "Re-pasted API token via Web Companion (1× Minus)",
+              "Toggled download source off and back on in settings"
+            ],
             fallbackReport: {
               type: "bug",
               category: "debrid_token",
@@ -784,9 +1411,10 @@ const WIZARD_TREE = {
         {
           label: "In a country with P2P bans / fines",
           solution: {
-            title: "Use a Debrid service or self-hosted TorrServer",
-            text: "Direct Swarm connects directly to BitTorrent peers. Use TorBox, Real-Debrid, or a VPS TorrServer to avoid exposing your IP.",
-            guideKey: "debrid"
+            title: "Use notUltraNX, a Debrid service, or self-hosted TorrServer",
+            text: "Direct Swarm connects directly to BitTorrent peers. Use notUltraNX, TorBox, Real-Debrid, or a VPS TorrServer to avoid exposing your IP.",
+            guideKey: "debrid",
+            showSourceTable: true
           }
         },
         {
@@ -810,6 +1438,10 @@ const WIZARD_TREE = {
             title: "Use Title Takeover (hold R + any game)",
             text: "Applet Mode limits available RAM and causes crashes during downloads/installs. Hold R while launching any installed game to open hbmenu with full memory access.",
             guideKey: "applet",
+            checklist: [
+              "Closed pipensx and launched hbmenu by holding R on any game",
+              "Verified whether the crash still happens in full RAM mode"
+            ],
             fallbackReport: {
               type: "bug",
               category: "crash_applet",
@@ -851,6 +1483,47 @@ const WIZARD_TREE = {
         }
       ]
     },
+    retro_homebrew: {
+      question: "What went wrong in Retro GBA or Homebrew?",
+      options: [
+        {
+          label: "GBA game won't launch / Home forwarder error",
+          solution: {
+            title: "Use Title Takeover and recreate the Home forwarder",
+            text: "Make sure pipensx is launched via Title Takeover (R + game). If a Home forwarder fails, remove the shortcut from the Retro library (keeping your saves!) and regenerate the forwarder.",
+            guideKey: "troubleshooting",
+            checklist: [
+              "Launched pipensx via Title Takeover (R + game)",
+              "Recreated Home forwarder without deleting saves"
+            ],
+            fallbackReport: {
+              type: "bug",
+              category: "retro_gba",
+              stage: "Crash / UI freeze",
+              requireGame: true
+            }
+          }
+        },
+        {
+          label: "Homebrew app won't install or update",
+          solution: {
+            title: "Check network, catalog mirrors, and SD space",
+            text: "The Homebrew tab downloads releases over HTTPS. If GitHub is blocked by your ISP, enable a proxy or switch catalog mirrors in pipensx settings.",
+            guideKey: "updates",
+            checklist: [
+              "Checked Wi-Fi connection and free SD card space",
+              "Checked proxy / catalog mirror settings"
+            ],
+            fallbackReport: {
+              type: "bug",
+              category: "homebrew_catalog",
+              stage: "Downloading",
+              requireGame: true
+            }
+          }
+        }
+      ]
+    },
     catalog_update: {
       question: "What isn't working?",
       options: [
@@ -868,11 +1541,15 @@ const WIZARD_TREE = {
           }
         },
         {
-          label: "pipensx self-update fails (GitHub error)",
+          label: "Catalog empty / covers missing / self-update fails (GitHub)",
           solution: {
-            title: "Use a proxy or update .nro manually",
-            text: "If GitHub is blocked or unreachable from your Switch, configure a proxy in pipensx settings or download the latest pipensx.nro on PC and copy it to /switch/pipensx/ via DBI.",
+            title: "Switch catalog mirror (GitLab / GitVerse) or use a proxy",
+            text: "If GitHub is blocked or unreachable from your Switch, pipensx 1.8.0+ includes GitLab and GitVerse catalog mirrors as well as proxy settings. For app updates, you can also download pipensx.nro on PC and copy it to /switch/pipensx/ via DBI.",
             guideKey: "updates",
+            checklist: [
+              "Tried switching catalog mirror (GitLab / GitVerse) or proxy",
+              "Tried updating pipensx.nro manually via DBI if GitHub is blocked"
+            ],
             fallbackReport: {
               type: "bug",
               category: "self_update",
@@ -886,6 +1563,10 @@ const WIZARD_TREE = {
             title: "Check Wi-Fi network & phone VPN",
             text: "Your phone and Switch must be on the same Wi-Fi network with VPN disabled and no AP/client isolation.",
             guideKey: "web",
+            checklist: [
+              "Disabled VPN on phone",
+              "Confirmed Switch and phone are on the same Wi-Fi subnet (not guest Wi-Fi)"
+            ],
             fallbackReport: {
               type: "bug",
               category: "web_companion"
@@ -902,6 +1583,7 @@ let currentMode = "wizard"; // "wizard" | "form"
 let wizardHistory = [{ nodeId: "root", choiceLabel: null }];
 let activeResult = null; // { kind: "solution" | "action", data, choiceLabel }
 let activeTemplate = null; // active reportTemplate from wizard
+let checkedSteps = new Set(); // completed checklist indices on activeResult
 let attachedFiles = []; // [{ id, file, status: "checking"|"ok"|"warn"|"error", msgKey, msgParams, summary }]
 let nextFileId = 1;
 
@@ -945,6 +1627,10 @@ function applyLanguage(lang) {
   const langLabel = document.getElementById("langLabel");
   if (langLabel) langLabel.textContent = currentLang.toUpperCase();
 
+  document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+  });
+
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (reportI18n[currentLang][key]) {
@@ -968,6 +1654,15 @@ function applyLanguage(lang) {
   renderWizard();
   updateFormForType();
   renderFileList();
+}
+
+function updateClock() {
+  const clockEl = document.getElementById("horizonClock");
+  if (!clockEl) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  clockEl.textContent = `${hh}:${mm}`;
 }
 
 function formatBytes(bytes) {
@@ -1047,8 +1742,6 @@ function setMode(mode) {
   const wizardTab = document.getElementById("mode-wizard-btn");
   const formTab = document.getElementById("mode-form-btn");
 
-  wizardTab.tabIndex = currentMode === "wizard" ? 0 : -1;
-  formTab.tabIndex = currentMode === "form" ? 0 : -1;
   wizardSec.hidden = currentMode !== "wizard";
   formSec.hidden = currentMode !== "form";
   wizardTab.classList.toggle("active", currentMode === "wizard");
@@ -1078,6 +1771,11 @@ function openFormWithTemplate(template, extraCrumb) {
 
   const pathLabels = getWizardPathLabels();
   if (extraCrumb) pathLabels.push(extraCrumb);
+  if (activeResult && activeResult.data && Array.isArray(activeResult.data.checklist) && checkedSteps.size > 0) {
+    const doneCount = checkedSteps.size;
+    const totalCount = activeResult.data.checklist.length;
+    pathLabels.push(`${t("wizardCheckedPrefix")} ${doneCount}/${totalCount}`);
+  }
   const contextBar = document.getElementById("form-context-bar");
   const contextPath = document.getElementById("form-context-path");
   if (pathLabels.length > 0) {
@@ -1173,18 +1871,9 @@ function renderBreadcrumbs() {
   });
 
   const hasHistory = wizardHistory.length > 1 || Boolean(activeResult);
-  crumbsEl.closest(".wizard-header").hidden = !hasHistory;
   backBtn.hidden = !hasHistory;
   resetBtn.hidden = !hasHistory;
 }
-
-const topicIcons = {
-  install: "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
-  download: "M12 3v12m-5-5 5 5 5-5 M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
-  crash: "M12 9v4m0 4h.01 M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3z",
-  catalog: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
-  feedback: "M20 11.5a8.5 8.5 0 0 1-12 8L3 21l1.5-5A8.5 8.5 0 1 1 20 11.5z M8 12h.1m3.4 0h.1m3.4 0h.1"
-};
 
 function renderWizard() {
   const body = document.getElementById("wizard-body");
@@ -1194,13 +1883,19 @@ function renderWizard() {
 
   if (activeResult) {
     const card = document.createElement("div");
-    card.className =
-      activeResult.kind === "action" ? "wizard-result-card is-action" : "wizard-result-card";
+    const cardClasses = ["wizard-result-card"];
+    if (activeResult.kind === "action") cardClasses.push("is-action");
+    if (activeResult.data.isGuide) cardClasses.push("is-guide");
+    card.className = cardClasses.join(" ");
 
     const badge = document.createElement("div");
     badge.className = "wizard-result-badge";
     badge.textContent =
-      activeResult.kind === "action" ? t("wizardActionBadge") : t("wizardSolutionBadge");
+      activeResult.kind === "action"
+        ? t("wizardActionBadge")
+        : activeResult.data.isGuide
+          ? t("wizardGuideBadge")
+          : t("wizardSolutionBadge");
     card.appendChild(badge);
 
     const title = document.createElement("h2");
@@ -1208,10 +1903,91 @@ function renderWizard() {
     title.textContent = activeResult.data.title;
     card.appendChild(title);
 
+    if (activeResult.data.warning) {
+      const warnBox = document.createElement("div");
+      warnBox.className = "wizard-warning-box";
+      warnBox.textContent = activeResult.data.warning;
+      card.appendChild(warnBox);
+    }
+
     const text = document.createElement("p");
     text.className = "wizard-result-text";
     text.textContent = activeResult.data.text;
     card.appendChild(text);
+
+    if (Array.isArray(activeResult.data.checklist) && activeResult.data.checklist.length > 0) {
+      const clWrap = document.createElement("div");
+      clWrap.className = "wizard-checklist";
+
+      const clTitle = document.createElement("div");
+      clTitle.className = "wizard-checklist-title";
+      clTitle.textContent = t("wizardChecklistTitle");
+      clWrap.appendChild(clTitle);
+
+      activeResult.data.checklist.forEach((stepText, idx) => {
+        const label = document.createElement("label");
+        label.className = "wizard-checklist-item";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = checkedSteps.has(idx);
+        cb.addEventListener("change", () => {
+          if (cb.checked) checkedSteps.add(idx);
+          else checkedSteps.delete(idx);
+          label.classList.toggle("is-checked", cb.checked);
+        });
+        label.classList.toggle("is-checked", cb.checked);
+
+        const span = document.createElement("span");
+        span.textContent = stepText;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        clWrap.appendChild(label);
+      });
+
+      card.appendChild(clWrap);
+    }
+
+    if (activeResult.data.showSourceTable) {
+      const cmp = SOURCE_COMPARISON[currentLang] || SOURCE_COMPARISON.ru;
+      const tblWrap = document.createElement("div");
+      tblWrap.className = "wizard-source-table-wrap";
+
+      const tblTitle = document.createElement("div");
+      tblTitle.className = "wizard-source-table-title";
+      tblTitle.textContent = t("wizardTableTitle");
+      tblWrap.appendChild(tblTitle);
+
+      const tbl = document.createElement("table");
+      tbl.className = "wizard-source-table";
+
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      cmp.headers.forEach((h) => {
+        const th = document.createElement("th");
+        th.textContent = h;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      tbl.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      cmp.rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        row.forEach((cell, i) => {
+          const td = document.createElement("td");
+          if (i === 0) td.className = "source-name";
+          td.textContent = cell;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+
+      tblWrap.appendChild(tbl);
+      card.appendChild(tblWrap);
+    }
 
     if (activeResult.data.guideKey && GUIDE_LINKS[activeResult.data.guideKey]) {
       const guideLink = document.createElement("a");
@@ -1294,30 +2070,18 @@ function renderWizard() {
 
     const labelSpan = document.createElement("span");
     labelSpan.textContent = opt.label;
-    if (opt.icon) {
-      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.setAttribute("class", "topic-icon " + opt.icon);
-      icon.setAttribute("viewBox", "0 0 24 24");
-      icon.setAttribute("aria-hidden", "true");
-      const path = document.createElementNS(icon.namespaceURI, "path");
-      path.setAttribute("d", topicIcons[opt.icon]);
-      icon.appendChild(path);
-      btn.appendChild(icon);
-      const description = document.createElement("small");
-      description.textContent = opt.description;
-      labelSpan.appendChild(description);
-    }
 
     const arrowSpan = document.createElement("span");
     arrowSpan.className = "wizard-option-arrow";
     arrowSpan.setAttribute("aria-hidden", "true");
-    arrowSpan.textContent = "›";
+    arrowSpan.textContent = "→";
 
     btn.appendChild(labelSpan);
     btn.appendChild(arrowSpan);
 
     btn.addEventListener("click", () => {
       clearStatus();
+      checkedSteps = new Set();
       if (opt.next) {
         wizardHistory.push({ nodeId: opt.next, choiceLabel: opt.label });
         activeResult = null;
@@ -1686,34 +2450,38 @@ function renderFileList() {
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  let savedLang = "ru";
+  let savedLang = "en";
   let savedTheme = "dark";
   try {
-    savedLang = localStorage.getItem("pipensx_lang") || "ru";
+    savedLang = localStorage.getItem("pipensx_lang") || "en";
     savedTheme = localStorage.getItem("pipensx_theme") || "dark";
   } catch (e) { /* ignore */ }
 
   applyTheme(savedTheme);
   applyLanguage(savedLang);
+  updateClock();
+  setInterval(updateClock, 30000);
 
-  document.getElementById("langToggleBtn").addEventListener("click", () => {
-    applyLanguage(currentLang === "ru" ? "en" : "ru");
+  const langToggleBtn = document.getElementById("langToggleBtn");
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "ru" ? "en" : "ru");
+    });
+  }
+
+  document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.getAttribute("data-lang"));
+    });
   });
 
-  document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") || "dark";
-    applyTheme(cur === "dark" ? "light" : "dark");
-  });
-
-  document.querySelector(".report-mode-switch").addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const tabs = event.currentTarget.querySelectorAll('[role="tab"]');
-    const target = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[1]
-      : event.target === tabs[0] ? tabs[1] : tabs[0];
-    target.focus();
-    if (target.getAttribute("aria-selected") !== "true") target.click();
-  });
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
 
   document.getElementById("mode-wizard-btn").addEventListener("click", () => {
     clearStatus();
@@ -1735,6 +2503,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("wizard-back-btn").addEventListener("click", () => {
     clearStatus();
+    checkedSteps = new Set();
     if (activeResult) {
       activeResult = null;
     } else if (wizardHistory.length > 1) {
@@ -1745,6 +2514,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("wizard-reset-btn").addEventListener("click", () => {
     clearStatus();
+    checkedSteps = new Set();
     wizardHistory = [{ nodeId: "root", choiceLabel: null }];
     activeResult = null;
     renderWizard();
